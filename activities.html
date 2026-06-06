@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กิจกรรม — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .act-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: all .2s;
+    }
+    .act-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .act-banner {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+    .act-status {
+      position: absolute;
+      top: .75rem; right: .75rem;
+      padding: .25rem .75rem;
+      border-radius: 50px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .status-open  { background: #dcfce7; color: #15803d; }
+    .status-soon  { background: #fef9c3; color: #a16207; }
+    .status-full  { background: #fee2e2; color: #991b1b; }
+    .act-body { padding: 1.5rem; }
+    .act-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; line-height: 1.4; }
+    .act-body p  { font-size: .875rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+    .act-meta { display: flex; flex-direction: column; gap: .35rem; font-size: .825rem; color: var(--text-muted); }
+    .act-meta span { display: flex; align-items: center; gap: .4rem; }
+    .act-tag {
+      display: inline-block;
+      background: rgba(30,58,138,.08);
+      color: var(--primary);
+      padding: .2rem .7rem;
+      border-radius: 50px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-bottom: .75rem;
+    }
+    .filter-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .f-btn {
+      padding: .4rem 1.1rem;
+      border-radius: 50px;
+      font-size: .875rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Sarabun', sans-serif;
+    }
+    .f-btn.active, .f-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .register-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: .875rem;
+      padding: .5rem 1.1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      transition: all .2s;
+      font-family: 'Sarabun', sans-serif;
+      border: none;
+      cursor: pointer;
+    }
+    .register-btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .register-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html">ข่าวสาร</a></li>
+        <li><a href="daily-news.html">ข่าวรายวัน</a></li>
+        <li><a href="activities.html" class="active">กิจกรรม</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="shares.html">หุ้น</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>🎉 กิจกรรม</h2>
+  <p>กิจกรรมสำหรับสมาชิกและครอบครัว ตลอดทั้งปี 2568</p>
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <span>กิจกรรม</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar">
+      <button class="f-btn active">ทั้งหมด</button>
+      <button class="f-btn">ประชุม</button>
+      <button class="f-btn">อบรม</button>
+      <button class="f-btn">CSR</button>
+      <button class="f-btn">ท่องเที่ยว</button>
+      <button class="f-btn">กีฬา</button>
+      <button class="f-btn">สังสรรค์</button>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,var(--primary),var(--primary-light))">
+          🏛️
+          <span class="act-status status-open">เปิดรับสมัคร</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">ประชุม</span>
+          <h3>ประชุมใหญ่สามัญประจำปี 2568</h3>
+          <p>เชิญสมาชิกทุกท่านเข้าร่วมรับทราบผลการดำเนินงาน ลงคะแนนเลือกตั้งกรรมการ และรับเงินปันผล</p>
+          <div class="act-meta">
+            <span>📅 20 มิถุนายน 2568</span>
+            <span>🕘 09.00–12.00 น.</span>
+            <span>📍 ห้องประชุมใหญ่ ชั้น 5</span>
+            <span>👥 สมาชิกทุกท่าน (ไม่ต้องสมัคร)</span>
+          </div>
+          <button class="register-btn" disabled>เข้าร่วมอัตโนมัติ</button>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,#059669,#10b981)">
+          📚
+          <span class="act-status status-open">เปิดรับสมัคร</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">อบรม</span>
+          <h3>โครงการอบรมการออมเพื่อวัยเกษียณ</h3>
+          <p>ให้ความรู้การวางแผนการเงินและการออมสำหรับวัยเกษียณ โดยวิทยากรผู้เชี่ยวชาญ ไม่เสียค่าใช้จ่าย</p>
+          <div class="act-meta">
+            <span>📅 5 กรกฎาคม 2568</span>
+            <span>🕘 08.30–16.30 น.</span>
+            <span>📍 ห้องอบรม 201</span>
+            <span>👥 รับ 80 คน</span>
+          </div>
+          <button class="register-btn" onclick="alert('ระบบลงทะเบียนออนไลน์กำลังเปิดให้บริการเร็วๆ นี้')">📝 ลงทะเบียน</button>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,#dc2626,#f87171)">
+          ❤️
+          <span class="act-status status-soon">เร็วๆ นี้</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">CSR</span>
+          <h3>กิจกรรม CSR บำเพ็ญประโยชน์ประจำปี 2568</h3>
+          <p>ร่วมกิจกรรมจิตอาสาพัฒนาชุมชน มอบทุนการศึกษา และสิ่งของจำเป็นแก่ผู้ขาดแคลน</p>
+          <div class="act-meta">
+            <span>📅 15 กรกฎาคม 2568</span>
+            <span>🕘 08.00–15.00 น.</span>
+            <span>📍 โรงเรียนใกล้เคียง</span>
+            <span>👥 รับ 150 คน</span>
+          </div>
+          <button class="register-btn" onclick="alert('ระบบลงทะเบียนออนไลน์กำลังเปิดให้บริการเร็วๆ นี้')">📝 ลงทะเบียน</button>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+          ✈️
+          <span class="act-status status-soon">เร็วๆ นี้</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">ท่องเที่ยว</span>
+          <h3>ทัศนศึกษาสมาชิก เชียงใหม่ 3 วัน 2 คืน</h3>
+          <p>โครงการทัศนศึกษาสำหรับสมาชิกและครอบครัว พร้อมกิจกรรมสันทนาการและชมสถานที่สำคัญ</p>
+          <div class="act-meta">
+            <span>📅 10–12 สิงหาคม 2568</span>
+            <span>💰 2,500 บาท/คน</span>
+            <span>📍 เชียงใหม่</span>
+            <span>👥 รับ 100 คน</span>
+          </div>
+          <button class="register-btn" onclick="alert('ระบบลงทะเบียนออนไลน์กำลังเปิดให้บริการเร็วๆ นี้')">📝 ลงทะเบียน</button>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,#f59e0b,#fcd34d)">
+          ⚽
+          <span class="act-status status-soon">เร็วๆ นี้</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">กีฬา</span>
+          <h3>กีฬาสหกรณ์สัมพันธ์ประจำปี 2568</h3>
+          <p>งานกีฬาสัมพันธ์สำหรับสมาชิกและครอบครัว มีการแข่งขันหลากหลายประเภท พร้อมรางวัลมากมาย</p>
+          <div class="act-meta">
+            <span>📅 20 กันยายน 2568</span>
+            <span>🕘 07.30–17.00 น.</span>
+            <span>📍 สนามกีฬา</span>
+            <span>👥 สมาชิกทุกท่าน ฟรี</span>
+          </div>
+          <button class="register-btn" onclick="alert('ระบบลงทะเบียนออนไลน์กำลังเปิดให้บริการเร็วๆ นี้')">📝 ลงทะเบียน</button>
+        </div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-banner" style="background:linear-gradient(135deg,#0891b2,#06b6d4)">
+          🎊
+          <span class="act-status status-full">เต็มแล้ว</span>
+        </div>
+        <div class="act-body">
+          <span class="act-tag">สังสรรค์</span>
+          <h3>งานเลี้ยงปีใหม่สมาชิก 2568</h3>
+          <p>งานเลี้ยงสังสรรค์ส่งท้ายปีเก่าต้อนรับปีใหม่ มอบรางวัลสมาชิกดีเด่น พร้อมกิจกรรมบันเทิง</p>
+          <div class="act-meta">
+            <span>📅 26 ธันวาคม 2568</span>
+            <span>🕘 18.00–22.00 น.</span>
+            <span>📍 โรงแรมใจกลางเมือง</span>
+            <span>👥 รับ 500 คน (เต็มแล้ว)</span>
+          </div>
+          <button class="register-btn" disabled>เต็มแล้ว</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div><p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p></div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.f-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

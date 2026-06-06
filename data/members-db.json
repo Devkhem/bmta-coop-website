@@ -1,0 +1,96 @@
+{
+  "members": [
+    {
+      "id": "M-00142",
+      "name": "นายพิทวัส จันทร์เรือง",
+      "dept": "เขตการเดินรถที่ 2",
+      "role": "พนักงานขับรถ",
+      "salary": 18500,
+      "membership_years": 12.5,
+      "shares": 85000,
+      "existing_loans": [
+        { "type": "สามัญ", "balance": 210000, "monthly": 3200, "on_time_percent": 100, "months_paid": 36 }
+      ],
+      "guarantor_defaults": 0,
+      "late_payments_last_24m": 0,
+      "loan_history": [
+        { "type": "สามัญ", "amount": 150000, "status": "ปิดแล้ว", "on_time": true },
+        { "type": "ฉุกเฉิน", "amount": 10000, "status": "ปิดแล้ว", "on_time": true }
+      ],
+      "requested_loan": { "type": "สามัญ", "amount": 350000, "purpose": "ซ่อมบ้าน" }
+    },
+    {
+      "id": "M-00287",
+      "name": "นางสาวรัตนา พึ่งพิง",
+      "dept": "ฝ่ายบัญชีและการเงิน",
+      "role": "พนักงานธุรการ",
+      "salary": 24000,
+      "membership_years": 7.2,
+      "shares": 120000,
+      "existing_loans": [
+        { "type": "สามัญ", "balance": 320000, "monthly": 4800, "on_time_percent": 98, "months_paid": 24 },
+        { "type": "พิเศษ", "balance": 45000, "monthly": 2500, "on_time_percent": 100, "months_paid": 8 }
+      ],
+      "guarantor_defaults": 0,
+      "late_payments_last_24m": 1,
+      "loan_history": [
+        { "type": "สามัญ", "amount": 400000, "status": "กำลังชำระ", "on_time": true }
+      ],
+      "requested_loan": { "type": "สามัญ", "amount": 200000, "purpose": "ค่าเล่าเรียนบุตร" }
+    },
+    {
+      "id": "M-00391",
+      "name": "นายวิชัย ตั้งมั่น",
+      "dept": "เขตการเดินรถที่ 5",
+      "role": "พนักงานขับรถ",
+      "salary": 16800,
+      "membership_years": 3.1,
+      "shares": 22000,
+      "existing_loans": [
+        { "type": "พิเศษ", "balance": 80000, "monthly": 4444, "on_time_percent": 72, "months_paid": 9 }
+      ],
+      "guarantor_defaults": 1,
+      "late_payments_last_24m": 5,
+      "loan_history": [
+        { "type": "ฉุกเฉิน", "amount": 10000, "status": "ปิดแล้ว", "on_time": false }
+      ],
+      "requested_loan": { "type": "สามัญ", "amount": 300000, "purpose": "ซื้อรถยนต์" }
+    },
+    {
+      "id": "M-00458",
+      "name": "นางพรทิพย์ สกุลดี",
+      "dept": "กลุ่มงานบริหารทั่วไป",
+      "role": "พนักงานธุรการ",
+      "salary": 32000,
+      "membership_years": 18.3,
+      "shares": 280000,
+      "existing_loans": [],
+      "guarantor_defaults": 0,
+      "late_payments_last_24m": 0,
+      "loan_history": [
+        { "type": "สามัญ", "amount": 500000, "status": "ปิดแล้ว", "on_time": true },
+        { "type": "สามัญ", "amount": 350000, "status": "ปิดแล้ว", "on_time": true },
+        { "type": "พิเศษ", "amount": 100000, "status": "ปิดแล้ว", "on_time": true }
+      ],
+      "requested_loan": { "type": "สามัญ", "amount": 600000, "purpose": "ซ่อมแซมที่อยู่อาศัย" }
+    },
+    {
+      "id": "M-00512",
+      "name": "นายประยุทธ์ เดินดี",
+      "dept": "เขตการเดินรถที่ 7",
+      "role": "พนักงานขับรถ",
+      "salary": 19200,
+      "membership_years": 5.8,
+      "shares": 45000,
+      "existing_loans": [
+        { "type": "สามัญ", "balance": 180000, "monthly": 2700, "on_time_percent": 94, "months_paid": 18 }
+      ],
+      "guarantor_defaults": 0,
+      "late_payments_last_24m": 3,
+      "loan_history": [
+        { "type": "สามัญ", "amount": 200000, "status": "กำลังชำระ", "on_time": true }
+      ],
+      "requested_loan": { "type": "พิเศษ", "amount": 80000, "purpose": "ค่าใช้จ่ายฉุกเฉิน" }
+    }
+  ]
+}

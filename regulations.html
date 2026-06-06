@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระเบียบข้อบังคับ - สหกรณ์ออมทรัพย์ ขสมก.</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Sarabun', sans-serif; background: #0e1f40; color: #e2e8f0; min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(14,31,64,0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(240,165,0,0.2);
+      padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 40px; width: 40px; border-radius: 50%; object-fit: cover; }
+    .nav-logo span { color: #f0a500; font-weight: 700; font-size: 1rem; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .nav-links a:hover { color: #f0a500; }
+
+    /* HERO */
+    .hero {
+      margin-top: 64px; padding: 4rem 2rem 2rem;
+      background: linear-gradient(135deg, #0e1f40 0%, #1a3a6b 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(240,165,0,0.08) 0%, transparent 70%);
+    }
+    .hero h1 { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; position: relative; }
+    .hero p { color: #94a3b8; font-size: 1rem; position: relative; }
+    .hero-badge {
+      display: inline-block; background: rgba(240,165,0,0.15); border: 1px solid rgba(240,165,0,0.4);
+      color: #f0a500; padding: 4px 16px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 1rem;
+    }
+
+    /* LAYOUT */
+    .container { max-width: 1300px; margin: 0 auto; padding: 2rem; }
+    .grid-layout { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: start; }
+
+    /* SIDEBAR */
+    .sidebar { position: sticky; top: 80px; }
+    .card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 0.75rem; font-weight: 600; color: #f0a500; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* SEARCH */
+    .search-box {
+      position: relative; margin-bottom: 1rem;
+    }
+    .search-box input {
+      width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 10px 16px 10px 40px; color: #e2e8f0; font-family: 'Sarabun', sans-serif;
+      font-size: 0.9rem; outline: none; transition: border-color .2s;
+    }
+    .search-box input:focus { border-color: #f0a500; }
+    .search-box input::placeholder { color: #475569; }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 0.9rem; }
+
+    /* FILTER TABS */
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filter-tab {
+      padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
+      color: #94a3b8; background: transparent; transition: all .2s; font-family: 'Sarabun', sans-serif;
+    }
+    .filter-tab.active, .filter-tab:hover { background: rgba(240,165,0,0.15); border-color: #f0a500; color: #f0a500; }
+
+    /* REGULATION LIST */
+    .reg-list { max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .reg-list::-webkit-scrollbar { width: 4px; }
+    .reg-list::-webkit-scrollbar-track { background: transparent; }
+    .reg-list::-webkit-scrollbar-thumb { background: rgba(240,165,0,0.3); border-radius: 2px; }
+    .reg-item {
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+      transition: all .2s; font-size: 0.82rem; color: #94a3b8; display: flex; align-items: flex-start; gap: 8px;
+    }
+    .reg-item:hover { background: rgba(240,165,0,0.08); border-color: rgba(240,165,0,0.2); color: #e2e8f0; }
+    .reg-item.active { background: rgba(240,165,0,0.12); border-color: rgba(240,165,0,0.4); color: #f0a500; }
+    .reg-num { min-width: 22px; height: 22px; background: rgba(240,165,0,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: #f0a500; flex-shrink: 0; }
+
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-item { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; color: #f0a500; }
+    .stat-label { font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+
+    /* MAIN CONTENT */
+    .main-content { }
+
+    /* AI CHATBOT */
+    .chatbot-section { margin-bottom: 2rem; }
+    .chat-container {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; overflow: hidden;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, rgba(240,165,0,0.15), rgba(240,165,0,0.05));
+      border-bottom: 1px solid rgba(240,165,0,0.2); padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, #f0a500, #d4880a);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .chat-info h3 { font-size: 0.95rem; font-weight: 600; color: #f0a500; }
+    .chat-info p { font-size: 0.78rem; color: #64748b; }
+    .chat-status { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: #22c55e; }
+    .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .chat-messages {
+      min-height: 280px; max-height: 380px; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 12px;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(240,165,0,0.3); border-radius: 2px; }
+
+    .msg { display: flex; gap: 10px; align-items: flex-start; max-width: 85%; }
+    .msg.user { flex-direction: row-reverse; align-self: flex-end; }
+    .msg-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .bot-avatar { background: linear-gradient(135deg, #f0a500, #d4880a); }
+    .user-avatar { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .msg-bubble { padding: 10px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.6; }
+    .bot-bubble { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-top-left-radius: 4px; color: #e2e8f0; }
+    .user-bubble { background: rgba(240,165,0,0.15); border: 1px solid rgba(240,165,0,0.3); border-top-right-radius: 4px; color: #fcd34d; }
+    .typing { display: flex; gap: 4px; padding: 14px; }
+    .typing span { width: 7px; height: 7px; background: #f0a500; border-radius: 50%; animation: bounce .8s infinite; }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-6px)} }
+
+    .chat-input-area {
+      border-top: 1px solid rgba(255,255,255,0.08); padding: 1rem 1.5rem;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .chat-input {
+      flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px; padding: 10px 18px; color: #e2e8f0; font-family: 'Sarabun', sans-serif;
+      font-size: 0.9rem; outline: none; transition: border-color .2s;
+    }
+    .chat-input:focus { border-color: rgba(240,165,0,0.5); }
+    .chat-input::placeholder { color: #475569; }
+    .btn-send {
+      width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #f0a500, #d4880a);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s; flex-shrink: 0;
+    }
+    .btn-send:hover { transform: scale(1.08); }
+    .btn-send svg { width: 18px; height: 18px; fill: white; }
+
+    /* QUICK QUESTIONS */
+    .quick-questions { padding: 0 1.5rem 1rem; display: flex; gap: 8px; flex-wrap: wrap; }
+    .quick-q {
+      padding: 5px 12px; border-radius: 16px; border: 1px solid rgba(240,165,0,0.3);
+      color: #94a3b8; font-size: 0.78rem; cursor: pointer; background: transparent;
+      font-family: 'Sarabun', sans-serif; transition: all .2s;
+    }
+    .quick-q:hover { background: rgba(240,165,0,0.1); color: #f0a500; border-color: #f0a500; }
+
+    /* REGULATION DETAIL */
+    .reg-detail { }
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;
+    }
+    .section-title { font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .badge-gold { background: rgba(240,165,0,0.15); color: #f0a500; border: 1px solid rgba(240,165,0,0.3); }
+
+    /* TOPIC CARDS */
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .topic-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 1.2rem; cursor: pointer; transition: all .25s;
+    }
+    .topic-card:hover { background: rgba(240,165,0,0.07); border-color: rgba(240,165,0,0.3); transform: translateY(-2px); }
+    .topic-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+    .topic-title { font-size: 0.95rem; font-weight: 600; color: #e2e8f0; margin-bottom: 0.3rem; }
+    .topic-desc { font-size: 0.8rem; color: #64748b; line-height: 1.5; }
+
+    /* INFO TABLE */
+    .info-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .info-table th { background: rgba(240,165,0,0.1); color: #f0a500; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.8rem; }
+    .info-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #94a3b8; vertical-align: top; }
+    .info-table tr:last-child td { border-bottom: none; }
+    .info-table tr:hover td { background: rgba(255,255,255,0.03); }
+    td strong { color: #e2e8f0; }
+
+    /* LOAN TIERS */
+    .tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .tier-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 1.2rem; text-align: center;
+    }
+    .tier-card h4 { color: #f0a500; font-size: 0.85rem; margin-bottom: 0.7rem; }
+    .tier-amount { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+    .tier-note { font-size: 0.75rem; color: #64748b; }
+
+    /* NOTEBOOKLM GUIDE */
+    .nlm-guide {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.05));
+      border: 1px solid rgba(99,102,241,0.3); border-radius: 16px; padding: 1.5rem; margin-top: 2rem;
+    }
+    .nlm-guide h3 { color: #a5b4fc; font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+    .nlm-steps { display: flex; flex-direction: column; gap: 10px; }
+    .nlm-step { display: flex; gap: 12px; align-items: flex-start; }
+    .step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(99,102,241,0.3); color: #a5b4fc; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+    .step-text a { color: #818cf8; }
+    .btn-nlm {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem;
+      background: rgba(99,102,241,0.2); border: 1px solid rgba(99,102,241,0.4); border-radius: 8px;
+      padding: 8px 16px; color: #a5b4fc; font-size: 0.85rem; text-decoration: none; font-family: 'Sarabun', sans-serif; cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-nlm:hover { background: rgba(99,102,241,0.3); }
+
+    @media (max-width: 900px) {
+      .grid-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .tier-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <img src="https://www.bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA" onerror="this.style.display='none'">
+    <span>สหกรณ์ออมทรัพย์ ขสมก.</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">หน้าแรก</a>
+    <a href="services.html">บริการ</a>
+    <a href="shares.html">หุ้น</a>
+    <a href="regulations.html" style="color:#f0a500">ระเบียบ</a>
+    <a href="contact.html">ติดต่อ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">📋 ระเบียบข้อบังคับ</div>
+  <h1>ระเบียบข้อบังคับสหกรณ์</h1>
+  <p>สหกรณ์ออมทรัพย์องค์การขนส่งมวลชนกรุงเทพ จำกัด — ข้อบังคับและระเบียบปฏิบัติ 38 ฉบับ</p>
+</div>
+
+<div class="container">
+  <div class="grid-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-title">📊 สถิติ</div>
+        <div class="stats-grid">
+          <div class="stat-item"><div class="stat-num">38</div><div class="stat-label">ระเบียบ/ข้อบังคับ</div></div>
+          <div class="stat-item"><div class="stat-num">2568</div><div class="stat-label">ปีล่าสุด</div></div>
+          <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">ประเภทเงินกู้</div></div>
+          <div class="stat-item"><div class="stat-num">12%</div><div class="stat-label">ดอกเบี้ยสูงสุด</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔍 ค้นหาระเบียบ</div>
+        <div class="search-box">
+          <span class="search-icon">🔎</span>
+          <input type="text" id="searchInput" placeholder="พิมพ์ชื่อระเบียบ...">
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">ทั้งหมด</button>
+          <button class="filter-tab" data-filter="ข้อบังคับหลัก">ข้อบังคับ</button>
+          <button class="filter-tab" data-filter="ระเบียบ">ระเบียบ</button>
+        </div>
+        <div class="reg-list" id="regList"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- AI CHAT -->
+      <div class="chatbot-section">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-info">
+              <h3>AI ผู้ช่วยระเบียบสหกรณ์</h3>
+              <p>ถามข้อมูลระเบียบข้อบังคับได้เลย</p>
+            </div>
+            <div class="chat-status"><div class="dot"></div>พร้อมตอบ</div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+              <div class="msg-avatar bot-avatar">🤖</div>
+              <div class="msg-bubble bot-bubble">สวัสดีครับ! ผมคือ AI ผู้ช่วยของสหกรณ์ออมทรัพย์ ขสมก. 😊<br>ถามได้เลยครับ เช่น เงินกู้สามัญ, วงเงินกู้, สวัสดิการ, คุณสมบัติสมาชิก หรือระเบียบต่างๆ</div>
+            </div>
+          </div>
+          <div class="quick-questions">
+            <button class="quick-q" onclick="sendQuickQ(this)">กู้สามัญได้เท่าไร?</button>
+            <button class="quick-q" onclick="sendQuickQ(this)">กู้ฉุกเฉินเท่าไร?</button>
+            <button class="quick-q" onclick="sendQuickQ(this)">ดอกเบี้ยเงินกู้?</button>
+            <button class="quick-q" onclick="sendQuickQ(this)">สมัครสมาชิกได้ใครบ้าง?</button>
+            <button class="quick-q" onclick="sendQuickQ(this)">สวัสดิการมีอะไรบ้าง?</button>
+            <button class="quick-q" onclick="sendQuickQ(this)">สมาชิกสมทบคือใคร?</button>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="พิมพ์คำถามที่นี่..." onkeypress="if(event.key==='Enter') sendChat()">
+            <button class="btn-send" onclick="sendChat()">
+              <svg viewBox="0 0 24 24"><path d="M2 21L23 12 2 3v7l15 2-15 2v7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOPICS -->
+      <div class="section-header">
+        <div class="section-title">หัวข้อหลัก</div>
+        <span class="badge badge-gold">ข้อบังคับ พ.ศ.2563</span>
+      </div>
+
+      <div class="topic-grid">
+        <div class="topic-card" onclick="showSection('loans')">
+          <div class="topic-icon">💰</div>
+          <div class="topic-title">การให้เงินกู้</div>
+          <div class="topic-desc">เงินกู้ฉุกเฉิน, สามัญ, พิเศษ, อัตราดอกเบี้ย และหลักประกัน</div>
+        </div>
+        <div class="topic-card" onclick="showSection('membership')">
+          <div class="topic-icon">👥</div>
+          <div class="topic-title">สมาชิกและสมาชิกสมทบ</div>
+          <div class="topic-desc">คุณสมบัติ, การสมัคร, สิทธิ, หน้าที่ และการพ้นสมาชิกภาพ</div>
+        </div>
+        <div class="topic-card" onclick="showSection('savings')">
+          <div class="topic-icon">🏦</div>
+          <div class="topic-title">เงินฝาก</div>
+          <div class="topic-desc">เงินฝากออมทรัพย์พิเศษ, เงินฝากสำหรับผู้เกษียณ</div>
+        </div>
+        <div class="topic-card" onclick="showSection('welfare')">
+          <div class="topic-icon">❤️</div>
+          <div class="topic-title">สวัสดิการ</div>
+          <div class="topic-desc">เงินสงเคราะห์, ค่ารักษาพยาบาล, ทุนการศึกษา, ภัยพิบัติ</div>
+        </div>
+        <div class="topic-card" onclick="showSection('board')">
+          <div class="topic-icon">🏛️</div>
+          <div class="topic-title">คณะกรรมการ</div>
+          <div class="topic-desc">โครงสร้าง, คุณสมบัติ, วาระ, อำนาจหน้าที่</div>
+        </div>
+        <div class="topic-card" onclick="showSection('profit')">
+          <div class="topic-icon">📊</div>
+          <div class="topic-title">กำไรสุทธิและเงินปันผล</div>
+          <div class="topic-desc">การจัดสรรกำไร, เงินปันผล, เงินเฉลี่ยคืน</div>
+        </div>
+      </div>
+
+      <!-- DETAIL SECTIONS -->
+      <div id="detailSection"></div>
+
+      <!-- NOTEBOOKLM GUIDE -->
+      <div class="nlm-guide">
+        <h3>📓 วิธีใช้ไฟล์นี้กับ NotebookLM</h3>
+        <div class="nlm-steps">
+          <div class="nlm-step">
+            <div class="step-num">1</div>
+            <div class="step-text">ไปที่ <strong>notebooklm.google.com</strong> และเข้าสู่ระบบด้วย Google Account</div>
+          </div>
+          <div class="nlm-step">
+            <div class="step-num">2</div>
+            <div class="step-text">คลิก "New Notebook" → "Upload" → เลือกไฟล์ PDF ระเบียบข้อบังคับสหกรณ์</div>
+          </div>
+          <div class="nlm-step">
+            <div class="step-num">3</div>
+            <div class="step-text">รอประมวลผล แล้วถามคำถามภาษาไทยได้เลย เช่น "กู้สามัญได้เท่าไร" หรือ "สวัสดิการมีอะไรบ้าง"</div>
+          </div>
+          <div class="nlm-step">
+            <div class="step-num">4</div>
+            <div class="step-text">สามารถสร้าง FAQ, สรุปข้อบังคับ, หรือสร้าง Study Guide ได้จาก AI ของ NotebookLM</div>
+          </div>
+        </div>
+        <a class="btn-nlm" href="https://notebooklm.google.com" target="_blank">🔗 เปิด NotebookLM</a>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// Load database
+let db = null;
+
+fetch('data/regulations-db.json')
+  .then(r => r.json())
+  .then(data => {
+    db = data;
+    renderRegList(data.regulation_index);
+  })
+  .catch(() => {
+    // fallback minimal data
+    db = { regulation_index: [] };
+  });
+
+// RENDER REG LIST
+function renderRegList(items) {
+  const container = document.getElementById('regList');
+  container.innerHTML = items.map(item => `
+    <div class="reg-item" data-id="${item.id}" data-type="${item.type}" onclick="selectReg(${item.id})">
+      <div class="reg-num">${item.id}</div>
+      <div>${item.title} <span style="color:#475569;font-size:0.75rem">(${item.year})</span></div>
+    </div>
+  `).join('');
+}
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  const activeFilter = document.querySelector('.filter-tab.active').dataset.filter;
+  const items = db?.regulation_index || [];
+  const filtered = items.filter(item => {
+    const matchText = item.title.toLowerCase().includes(q);
+    const matchFilter = activeFilter === 'all' || item.type === activeFilter;
+    return matchText && matchFilter;
+  });
+  renderRegList(filtered);
+});
+
+// FILTER TABS
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filter = this.dataset.filter;
+    const items = db?.regulation_index || [];
+    const filtered = items.filter(item => {
+      const matchText = item.title.toLowerCase().includes(q);
+      const matchFilter = filter === 'all' || item.type === filter;
+      return matchText && matchFilter;
+    });
+    renderRegList(filtered);
+  });
+});
+
+function selectReg(id) {
+  document.querySelectorAll('.reg-item').forEach(el => el.classList.remove('active'));
+  document.querySelector(`[data-id="${id}"]`)?.classList.add('active');
+  const item = db.regulation_index.find(r => r.id === id);
+  if (item) showRegDetail(item);
+}
+
+function showRegDetail(item) {
+  const sec = document.getElementById('detailSection');
+  sec.innerHTML = `
+    <div class="card" style="margin-bottom:1rem">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem">
+        <div style="width:40px;height:40px;background:rgba(240,165,0,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">📋</div>
+        <div>
+          <div style="font-size:0.75rem;color:#f0a500;margin-bottom:2px">ระเบียบที่ ${item.id}</div>
+          <div style="font-size:1rem;font-weight:600;color:#fff">${item.title}</div>
+        </div>
+        <span class="badge badge-gold" style="margin-left:auto">พ.ศ. ${item.year}</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:1rem;font-size:0.85rem;color:#94a3b8">
+        ประเภท: <strong style="color:#e2e8f0">${item.type}</strong> &nbsp;|&nbsp;
+        ปีที่ออก: <strong style="color:#e2e8f0">พ.ศ. ${item.year}</strong>
+      </div>
+    </div>
+  `;
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// SHOW SECTIONS
+function showSection(section) {
+  const sec = document.getElementById('detailSection');
+  const sections = {
+    loans: getLoanSection,
+    membership: getMemberSection,
+    savings: getSavingsSection,
+    welfare: getWelfareSection,
+    board: getBoardSection,
+    profit: getProfitSection
+  };
+  if (sections[section]) {
+    sec.innerHTML = sections[section]();
+    sec.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function getLoanSection() {
+  return `<div class="card">
+    <div class="card-title">💰 การให้เงินกู้</div>
+    <div class="tier-cards" style="margin-bottom:1.5rem">
+      <div class="tier-card">
+        <h4>🆘 เงินกู้ฉุกเฉิน</h4>
+        <div class="tier-amount">10,000 บาท</div>
+        <div class="tier-note">ผ่อน 12 งวด ไม่ต้องค้ำ (ถ้าหุ้นเพียงพอ)</div>
+      </div>
+      <div class="tier-card">
+        <h4>💼 เงินกู้สามัญ</h4>
+        <div class="tier-amount">30 เท่าเงินเดือน</div>
+        <div class="tier-note">ผ่อน 96 งวด ต้องมีค่าหุ้น ≥ 10%</div>
+      </div>
+      <div class="tier-card">
+        <h4>⭐ เงินกู้พิเศษ</h4>
+        <div class="tier-amount">100,000 บาท</div>
+        <div class="tier-note">ผ่อน 18-24 งวด ต้องมีผู้ค้ำ 1-2 คน</div>
+      </div>
+    </div>
+    <table class="info-table">
+      <thead><tr><th>ประเภท</th><th>เงื่อนไข</th><th>ดอกเบี้ย</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ฉุกเฉิน</strong></td><td>ทำงาน 3 เดือนขึ้นไป</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>สามัญ 0-3 ปี</strong></td><td>กู้ได้ไม่เกิน 150,000 บาท</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>สามัญ 3-5 ปี</strong></td><td>กู้ได้ไม่เกิน 300,000 บาท</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>สามัญ 5 ปีขึ้นไป</strong></td><td>กู้ได้ไม่เกิน 30 เท่าเงินเดือน</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>พิเศษ 10K-50K</strong></td><td>ค้ำ 1 คน หุ้น ≥ 10,000 บาท</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>พิเศษ 50K-100K</strong></td><td>ค้ำ 2 คน หุ้น ≥ 15,000 บาท</td><td>≤ 12% ต่อปี</td></tr>
+        <tr><td><strong>ซ่อมบ้าน</strong></td><td>ที่อยู่อาศัยของสมาชิก</td><td>2.4% ต่อปี</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function getMemberSection() {
+  return `<div class="card">
+    <div class="card-title">👥 สมาชิกและสมาชิกสมทบ</div>
+    <table class="info-table">
+      <thead><tr><th>คุณสมบัติสมาชิก</th></tr></thead>
+      <tbody>
+        ${(db?.membership?.qualifications||[]).map(q => `<tr><td>✓ ${q}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <br>
+    <table class="info-table">
+      <thead><tr><th>รายการ</th><th>สมาชิก</th><th>สมาชิกสมทบ</th></tr></thead>
+      <tbody>
+        <tr><td>ค่าธรรมเนียมแรกเข้า</td><td>10 บาท</td><td>10 บาท</td></tr>
+        <tr><td>ถือหุ้นได้สูงสุด</td><td>1/5 ของหุ้นทั้งหมด</td><td>1,000,000 บาท</td></tr>
+        <tr><td>ซื้อหุ้นต่อเดือน</td><td>ตามระเบียบ</td><td>ไม่เกิน 10,000 บาท</td></tr>
+        <tr><td>กู้เงินได้</td><td>✅</td><td>✅ ไม่เกิน 80% หุ้น</td></tr>
+        <tr><td>ออกเสียง/เลือกตั้ง</td><td>✅</td><td>❌</td></tr>
+        <tr><td>นับเป็นองค์ประชุม</td><td>✅</td><td>❌</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function getSavingsSection() {
+  return `<div class="card">
+    <div class="card-title">🏦 เงินฝาก</div>
+    <table class="info-table">
+      <thead><tr><th>รายการ</th><th>ออมทรัพย์พิเศษ</th><th>ออมทรัพย์ผู้เกษียณ</th></tr></thead>
+      <tbody>
+        <tr><td>ผู้มีสิทธิ</td><td>สมาชิกทั่วไป</td><td>สมาชิกที่เกษียณอายุ</td></tr>
+        <tr><td>เปิดบัญชีขั้นต่ำ</td><td>100,000 บาท</td><td>100,000 บาท</td></tr>
+        <tr><td>ยอดรวมสูงสุด</td><td>10,000,000 บาท</td><td>10,000,000 บาท</td></tr>
+        <tr><td>ถอนขั้นต่ำ</td><td>100,000 บาท</td><td>100,000 บาท</td></tr>
+        <tr><td>ถอนฟรี/เดือน</td><td>1 ครั้ง</td><td>1 ครั้ง</td></tr>
+        <tr><td>ค่าธรรมเนียมถอนเพิ่ม</td><td>0.05% ของยอดถอน</td><td>-</td></tr>
+        <tr><td>ดอกเบี้ย</td><td>คำนวณรายวัน ทบต้นปลายปี</td><td>คำนวณรายวัน ทบต้นทุกสิ้นเดือน</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function getWelfareSection() {
+  return `<div class="card">
+    <div class="card-title">❤️ สวัสดิการสมาชิก</div>
+    <table class="info-table">
+      <thead><tr><th>ประเภทสวัสดิการ</th><th>จำนวนเงิน</th><th>เงื่อนไข</th></tr></thead>
+      <tbody>
+        <tr><td><strong>เงินสงเคราะห์เสียชีวิต (2-5 ปี)</strong></td><td>10,000 บาท</td><td>ยื่นภายใน 30 วัน</td></tr>
+        <tr><td><strong>เงินสงเคราะห์เสียชีวิต (5 ปีขึ้นไป)</strong></td><td>20,000 บาท</td><td>ยื่นภายใน 30 วัน</td></tr>
+        <tr><td><strong>ค่าปลงศพบิดามารดา</strong></td><td>3,000 บาท/คน</td><td>-</td></tr>
+        <tr><td><strong>ทุนการศึกษา (ปริญญา)</strong></td><td>2,500 บาท</td><td>ยื่นภายใน 90 วัน</td></tr>
+        <tr><td><strong>ค่ารักษาพยาบาลผู้ป่วยนอก</strong></td><td>ครั้งละ ≤ 2,000 บาท</td><td>ปีละ ≤ 15 ครั้ง</td></tr>
+        <tr><td><strong>ค่ารักษาพยาบาลผู้ป่วยใน</strong></td><td>≤ 50,000 บาท</td><td>กรณีเร่งด่วน ≤ 100,000</td></tr>
+        <tr><td><strong>ค่าห้องพักผู้ป่วยใน</strong></td><td>วันละ ≤ 2,500 บาท</td><td>-</td></tr>
+        <tr><td><strong>ภัยพิบัติ (ไฟไหม้/น้ำท่วม)</strong></td><td>ตามความเหมาะสม</td><td>คณะกรรมการพิจารณา</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function getBoardSection() {
+  return `<div class="card">
+    <div class="card-title">🏛️ โครงสร้างคณะกรรมการ</div>
+    <table class="info-table">
+      <tbody>
+        <tr><td>จำนวนกรรมการทั้งหมด</td><td><strong>15 คน</strong> (ประธาน 1 + กรรมการ 14)</td></tr>
+        <tr><td>วาระการดำรงตำแหน่ง</td><td><strong>2 ปี</strong> ต่อวาระ ติดต่อกันไม่เกิน 2 วาระ</td></tr>
+        <tr><td>ผู้ตรวจสอบกิจการ</td><td><strong>3 คน</strong> วาระ 3 ปี (ไม่เกิน 2 วาระต่อเนื่อง)</td></tr>
+        <tr><td>องค์ประชุมกรรมการ</td><td>ไม่น้อยกว่ากึ่งหนึ่งของจำนวนทั้งหมด</td></tr>
+        <tr><td>ประชุมประจำ</td><td>เดือนละ 1 ครั้งเป็นอย่างน้อย</td></tr>
+        <tr><td>เบี้ยประชุมคณะกรรมการ</td><td><strong>3,000 บาท/คน/ครั้ง</strong></td></tr>
+        <tr><td>เบี้ยประชุมอนุกรรมการ</td><td><strong>2,500 บาท/คน/ครั้ง</strong></td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function getProfitSection() {
+  return `<div class="card">
+    <div class="card-title">📊 การจัดสรรกำไรสุทธิ</div>
+    <table class="info-table">
+      <thead><tr><th>ลำดับ</th><th>รายการ</th><th>สัดส่วน</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>ทุนสำรอง</td><td>ไม่น้อยกว่า 10%</td></tr>
+        <tr><td>2</td><td>ค่าบำรุงสันนิบาตสหกรณ์ฯ</td><td>ตามกฎกระทรวง</td></tr>
+        <tr><td>3</td><td>เงินปันผลตามหุ้น</td><td>ไม่เกินอัตรากฎกระทรวง</td></tr>
+        <tr><td>4</td><td>เงินเฉลี่ยคืนตามส่วนธุรกิจ</td><td>ตามมติประชุมใหญ่</td></tr>
+        <tr><td>5</td><td>เงินโบนัสกรรมการและเจ้าหน้าที่</td><td>ไม่เกิน 10%</td></tr>
+        <tr><td>6</td><td>ทุนรักษาระดับเงินปันผล</td><td>ไม่เกิน 2% ของทุนเรือนหุ้น</td></tr>
+        <tr><td>7</td><td>ทุนการศึกษาอบรมสหกรณ์</td><td>ไม่เกิน 10%</td></tr>
+        <tr><td>8</td><td>ทุนสาธารณประโยชน์</td><td>ไม่เกิน 10%</td></tr>
+        <tr><td>9</td><td>ทุนสวัสดิการสมาชิกและครอบครัว</td><td>ไม่เกิน 10%</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:1rem;padding:10px 14px;background:rgba(240,165,0,0.08);border-radius:8px;font-size:0.83rem;color:#94a3b8">
+      📅 ปีทางบัญชีสิ้นสุด <strong style="color:#f0a500">31 ธันวาคม</strong> ของทุกปี — เสนอที่ประชุมใหญ่ภายใน 150 วัน
+    </div>
+  </div>`;
+}
+
+// AI CHATBOT
+const answers = [
+  { keys: ['กู้สามัญ','เงินกู้สามัญ','กู้เท่าไร'], ans: '💼 เงินกู้สามัญ กู้ได้ไม่เกิน <strong>30 เท่าของเงินเดือน</strong> โดยต้องมีค่าหุ้นสะสมไม่น้อยกว่า 10% ของจำนวนที่ขอกู้ ผ่อนชำระได้ไม่เกิน 96 งวด<br><br>⏱ ตามอายุงาน:<br>• 3 เดือน-3 ปี → ≤ 150,000 บาท<br>• 3-5 ปี → ≤ 300,000 บาท<br>• 5 ปีขึ้นไป → 30 เท่าเงินเดือน' },
+  { keys: ['กู้ฉุกเฉิน','ฉุกเฉิน','เหตุฉุกเฉิน'], ans: '🆘 เงินกู้ฉุกเฉิน กู้ได้ <strong>ไม่เกิน 10,000 บาท</strong> ผ่อนชำระภายใน 12 งวด ไม่ต้องมีผู้ค้ำประกัน (หากค่าหุ้นสะสมมากกว่าเงินกู้)' },
+  { keys: ['กู้พิเศษ','เงินกู้พิเศษ'], ans: '⭐ เงินกู้พิเศษ กู้ได้สูงสุด <strong>100,000 บาท</strong><br>• 10,000-50,000 บาท: ค้ำ 1 คน หุ้นค้ำ ≥ 10,000 บาท ผ่อน ≤ 18 งวด<br>• 50,001-100,000 บาท: ค้ำ 2 คน หุ้นค้ำ ≥ 15,000 บาท ผ่อน ≤ 24 งวด' },
+  { keys: ['ดอกเบี้ย','อัตราดอกเบี้ย'], ans: '📈 อัตราดอกเบี้ยเงินกู้ <strong>ไม่เกิน 12% ต่อปี</strong> (ประกาศเป็นคราวๆ)<br>• เงินกู้ซ่อมบ้าน: 2.4% ต่อปี<br>• เงินกู้ปรับโครงสร้างหนี้สำหรับผู้ค้ำ: 9% ต่อปี' },
+  { keys: ['สมัครสมาชิก','คุณสมบัติสมาชิก','ใครสมัครได้'], ans: '👥 ผู้มีสิทธิสมัครสมาชิก:<br>• พนักงาน/ลูกจ้างประจำ ขสมก.<br>• เจ้าหน้าที่/ลูกจ้างประจำของสหกรณ์ฯ<br>• ผู้เกษียณอายุจาก ขสมก.<br><br>ค่าธรรมเนียมแรกเข้า <strong>10 บาท</strong> (ไม่คืน)' },
+  { keys: ['สมาชิกสมทบ','สมทบ'], ans: '👨‍👩‍👧 สมาชิกสมทบ คือ บิดา มารดา สามี ภรรยา หรือบุตรที่บรรลุนิติภาวะของสมาชิก<br><br>สิทธิ: ถือหุ้น, รับปันผล, กู้เงินได้ไม่เกิน 80% ของมูลค่าหุ้น<br>ข้อจำกัด: ไม่มีสิทธิออกเสียง, ไม่นับองค์ประชุม, ไม่เลือกตั้งกรรมการ<br><br>ถือหุ้นได้สูงสุด 1,000,000 บาท ซื้อเดือนละ ≤ 10,000 บาท' },
+  { keys: ['สวัสดิการ','ช่วยเหลือ'], ans: '❤️ สวัสดิการหลักของสหกรณ์:<br>• เสียชีวิต (2-5 ปี): 10,000 บาท<br>• เสียชีวิต (5 ปีขึ้นไป): 20,000 บาท<br>• ค่าปลงศพบิดามารดา: 3,000 บาท/คน<br>• ทุนการศึกษาปริญญา: 2,500 บาท<br>• ค่ารักษาพยาบาลผู้ป่วยนอก: ≤ 2,000 บาท/ครั้ง (15 ครั้ง/ปี)<br>• ค่ารักษาพยาบาลผู้ป่วยใน: ≤ 50,000 บาท' },
+  { keys: ['ปันผล','เงินปันผล','กำไร'], ans: '📊 การจัดสรรกำไรสุทธิประจำปี เรียงตามลำดับ:<br>1. ทุนสำรอง ≥ 10%<br>2. ค่าบำรุงสันนิบาตสหกรณ์ฯ<br>3. เงินปันผลตามหุ้น<br>4. เงินเฉลี่ยคืน<br>5. โบนัสกรรมการ/เจ้าหน้าที่ ≤ 10%<br>6. ทุนสวัสดิการ, ทุนการศึกษา, ทุนสาธารณประโยชน์ (อย่างละ ≤ 10%)' },
+  { keys: ['เงินฝาก','ฝากเงิน','ออมทรัพย์พิเศษ'], ans: '🏦 เงินฝากออมทรัพย์พิเศษ:<br>• เปิดบัญชีขั้นต่ำ: 100,000 บาท<br>• ยอดรวมสูงสุด: 10,000,000 บาท<br>• ถอนขั้นต่ำ: 100,000 บาท/ครั้ง<br>• ถอนฟรี 1 ครั้ง/เดือน (เพิ่มเติมคิด 0.05%)' },
+  { keys: ['ที่อยู่','สำนักงาน','ที่ตั้ง'], ans: '📍 สำนักงานสหกรณ์ออมทรัพย์ ขสมก.<br>เลขที่ 99/55 หมู่ 3 หมู่บ้านอิมเมจ<br>ถนนบางกรวย-ไทรน้อย ตำบลบางรักพัฒนา<br>อำเภอบางบัวทอง จังหวัดนนทบุรี 11110' }
+];
+
+function findAnswer(q) {
+  const lower = q.toLowerCase();
+  for (const item of answers) {
+    if (item.keys.some(k => lower.includes(k))) return item.ans;
+  }
+  return '🤔 ขออภัยครับ ไม่พบข้อมูลที่ตรงกับคำถามนี้<br>ลองถามเรื่อง: เงินกู้, ดอกเบี้ย, สวัสดิการ, สมาชิก, เงินฝาก, ปันผล';
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  appendMsg(q, 'user');
+  setTimeout(() => {
+    const ans = findAnswer(q);
+    appendMsg(ans, 'bot');
+  }, 600);
+}
+
+function sendQuickQ(el) {
+  const q = el.textContent;
+  appendMsg(q, 'user');
+  setTimeout(() => {
+    const ans = findAnswer(q);
+    appendMsg(ans, 'bot');
+  }, 600);
+}
+
+function appendMsg(text, from) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${from}`;
+  div.innerHTML = `
+    <div class="msg-avatar ${from}-avatar">${from === 'bot' ? '🤖' : '👤'}</div>
+    <div class="msg-bubble ${from}-bubble">${text}</div>
+  `;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

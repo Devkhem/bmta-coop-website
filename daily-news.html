@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข่าวรายวัน — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .date-nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .date-nav label { font-size: .875rem; font-weight: 600; color: var(--text-muted); }
+    .date-nav input[type=date] {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: .5rem .875rem;
+      font-family: 'Sarabun', sans-serif;
+      font-size: .9rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+    }
+    .date-nav input[type=date]:focus { border-color: var(--primary-light); }
+    .today-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: .5rem 1rem;
+      font-family: 'Sarabun', sans-serif;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .date-display {
+      margin-left: auto;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .news-main-layout { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
+    .dn-item {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      border-left: 4px solid transparent;
+      transition: all .2s;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+    .dn-item:hover { transform: translateX(4px); box-shadow: var(--shadow-lg); }
+    .dn-item.breaking { border-left-color: #ef4444; }
+    .dn-item.important { border-left-color: var(--accent); }
+    .dn-item.normal { border-left-color: var(--success); }
+    .dn-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--border);
+      min-width: 36px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .dn-content h3 { font-size: .975rem; font-weight: 600; margin-bottom: .3rem; line-height: 1.5; }
+    .dn-content p { font-size: .825rem; color: var(--text-muted); line-height: 1.6; }
+    .dn-meta { display: flex; align-items: center; gap: .75rem; margin-top: .4rem; flex-wrap: wrap; }
+    .dn-time { font-size: .78rem; color: var(--text-muted); }
+    .dn-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .15rem .55rem;
+      border-radius: 4px;
+    }
+    .tag-breaking { background: #fef2f2; color: #ef4444; }
+    .tag-finance  { background: rgba(30,58,138,.08); color: var(--primary); }
+    .tag-member   { background: rgba(16,185,129,.1); color: #059669; }
+    .tag-general  { background: #f1f5f9; color: var(--text-muted); }
+    .rate-widget {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .rate-widget-header {
+      background: var(--primary);
+      color: #fff;
+      padding: .875rem 1.25rem;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+    }
+    .rate-row:last-child { border-bottom: none; }
+    .rate-row .label { color: var(--text-muted); }
+    .rate-row .value { font-weight: 700; color: var(--primary); }
+    .rate-row .value.up { color: var(--success); }
+    .rate-row .value.down { color: #ef4444; }
+    .quick-links {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+    .quick-links h4 { font-size: .9rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary-dark); }
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+      color: var(--text);
+      transition: color .2s;
+    }
+    .quick-link-item:last-child { border-bottom: none; }
+    .quick-link-item:hover { color: var(--primary-light); }
+    .quick-link-icon { font-size: 1.1rem; }
+    @media(max-width:900px){ .news-main-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html">ข่าวสาร</a></li>
+        <li><a href="daily-news.html" class="active">ข่าวรายวัน</a></li>
+        <li><a href="activities.html">กิจกรรม</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="shares.html">หุ้น</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>📡 ข่าวรายวัน</h2>
+  <p>ติดตามความเคลื่อนไหวของสหกรณ์ทุกวัน</p>
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <span>ข่าวรายวัน</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <div class="date-nav">
+      <label>📅 เลือกวันที่:</label>
+      <input type="date" id="dateInput" value="2026-05-15" />
+      <button class="today-btn" onclick="setToday()">วันนี้</button>
+      <span class="date-display" id="dateDisplay">วันพฤหัสบดีที่ 15 พฤษภาคม 2568</span>
+    </div>
+
+    <div class="news-main-layout">
+      <div>
+        <!-- Breaking news -->
+        <div class="dn-item breaking">
+          <div class="dn-num">01</div>
+          <div class="dn-content">
+            <h3>ประกาศอัตราดอกเบี้ยเงินกู้ฉุกเฉิน ปรับลดเหลือ 4.00% ต่อปี</h3>
+            <p>มีผลตั้งแต่วันที่ 1 พฤษภาคม 2568 เป็นต้นไป สมาชิกที่มีสัญญาเดิมจะได้รับการปรับอัตราโดยอัตโนมัติ</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕘 09:00 น.</span>
+              <span class="dn-tag tag-breaking">ด่วน</span>
+              <span class="dn-tag tag-finance">การเงิน</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item important">
+          <div class="dn-num">02</div>
+          <div class="dn-content">
+            <h3>ผลการประชุมคณะกรรมการครั้งที่ 5/2568 — อนุมัติโครงการเงินกู้พิเศษสำหรับบุคคลธรรมดา</h3>
+            <p>คณะกรรมการมีมติอนุมัติเพิ่มวงเงินกู้พิเศษสำหรับสมาชิกที่มีอายุสมาชิกครบ 3 ปีขึ้นไป รายละเอียดเพิ่มเติมในเร็วๆ นี้</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕘 10:30 น.</span>
+              <span class="dn-tag tag-finance">การเงิน</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item normal">
+          <div class="dn-num">03</div>
+          <div class="dn-content">
+            <h3>เปิดรับสมัครทุนการศึกษาบุตรสมาชิก ปีการศึกษา 2568</h3>
+            <p>สมาชิกสามารถยื่นใบสมัครได้ตั้งแต่วันนี้ถึง 30 มิถุนายน 2568 ที่ฝ่ายสวัสดิการสมาชิก</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕙 11:00 น.</span>
+              <span class="dn-tag tag-member">สวัสดิการ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item normal">
+          <div class="dn-num">04</div>
+          <div class="dn-content">
+            <h3>จำนวนสมาชิกใหม่เดือนเมษายน 2568 — 156 คน เพิ่มขึ้น 12% จากเดือนก่อน</h3>
+            <p>ยอดสมาชิกรวม ณ สิ้นเดือนเมษายน 2568 อยู่ที่ 12,420 คน เป็นยอดสูงสุดในรอบ 5 ปี</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕑 13:00 น.</span>
+              <span class="dn-tag tag-finance">สถิติ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item normal">
+          <div class="dn-num">05</div>
+          <div class="dn-content">
+            <h3>สำนักงานจะปิดให้บริการครึ่งวัน 16 พฤษภาคม 2568 เพื่อจัดอบรมบุคลากร</h3>
+            <p>วันที่ 16 พฤษภาคม 2568 สำนักงานจะให้บริการเฉพาะช่วงเช้า 08.30–12.00 น. เท่านั้น</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕒 14:00 น.</span>
+              <span class="dn-tag tag-general">ทั่วไป</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item normal">
+          <div class="dn-num">06</div>
+          <div class="dn-content">
+            <h3>ผลการลงทุนพอร์ตสหกรณ์ เดือนเมษายน 2568 — ผลตอบแทน 4.2% ต่อปี</h3>
+            <p>คณะกรรมการรายงานผลการลงทุนพอร์ตโฟลิโอประจำเดือนเมษายน อยู่ในระดับที่น่าพอใจ สูงกว่าเป้าหมาย 0.2%</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕓 15:00 น.</span>
+              <span class="dn-tag tag-finance">การเงิน</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dn-item normal">
+          <div class="dn-num">07</div>
+          <div class="dn-content">
+            <h3>แจ้งเตือน: สมาชิกที่ยังไม่ส่งเอกสาร KYC ปี 2568 กรุณาดำเนินการภายใน 31 พฤษภาคม</h3>
+            <p>ตามระเบียบของสหกรณ์ สมาชิกต้องอัปเดตข้อมูล KYC ทุก 2 ปี สมาชิกที่ได้รับจดหมายแจ้งเตือนกรุณาดำเนินการโดยด่วน</p>
+            <div class="dn-meta">
+              <span class="dn-time">🕔 16:00 น.</span>
+              <span class="dn-tag tag-member">สมาชิก</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="rate-widget">
+          <div class="rate-widget-header">💰 อัตราดอกเบี้ยปัจจุบัน</div>
+          <div class="rate-row"><span class="label">เงินกู้สามัญ</span><span class="value">6.00%</span></div>
+          <div class="rate-row"><span class="label">เงินกู้ฉุกเฉิน</span><span class="value up">4.00% ↓</span></div>
+          <div class="rate-row"><span class="label">เงินกู้พิเศษ</span><span class="value">5.50%</span></div>
+          <div class="rate-row"><span class="label">เงินฝากออมทรัพย์</span><span class="value up">2.00%</span></div>
+          <div class="rate-row"><span class="label">เงินฝากประจำ 12 ด.</span><span class="value up">3.50%</span></div>
+          <div class="rate-row"><span class="label">เงินฝากประจำ 24 ด.</span><span class="value up">4.25%</span></div>
+        </div>
+
+        <div class="quick-links">
+          <h4>🔗 ลิงก์ด่วน</h4>
+          <a href="services.html" class="quick-link-item"><span class="quick-link-icon">💰</span>สมัครเงินกู้</a>
+          <a href="services.html" class="quick-link-item"><span class="quick-link-icon">🏦</span>เปิดบัญชีเงินฝาก</a>
+          <a href="shares.html" class="quick-link-item"><span class="quick-link-icon">📈</span>ข้อมูลหุ้น</a>
+          <a href="news.html" class="quick-link-item"><span class="quick-link-icon">📰</span>ข่าวสารทั้งหมด</a>
+          <a href="contact.html" class="quick-link-item"><span class="quick-link-icon">📞</span>ติดต่อเรา</a>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div><p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p></div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="daily-news.html">ข่าวรายวัน</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  function setToday() {
+    document.getElementById('dateInput').valueAsDate = new Date();
+  }
+  document.getElementById('dateInput').addEventListener('change', function() {
+    const d = new Date(this.value);
+    const days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+    const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const buddhistYear = d.getFullYear() + 543;
+    document.getElementById('dateDisplay').textContent = `วัน${days[d.getDay()]}ที่ ${d.getDate()} ${months[d.getMonth()]} ${buddhistYear}`;
+  });
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

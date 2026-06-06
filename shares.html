@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หุ้น — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .shares-info-box { background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%); color:#fff; border-radius:var(--radius); padding:2rem; margin-bottom:2rem; }
+    .shares-info-box h3 { font-size:1.25rem; font-weight:700; margin-bottom:1rem; }
+    .shares-info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .shares-info-num { font-size:2.25rem; font-weight:800; }
+    .shares-info-label { font-size:.85rem; opacity:.8; margin-top:.25rem; }
+    .tab-nav { display:flex; gap:.5rem; margin-bottom:1.5rem; border-bottom:2px solid var(--border); }
+    .tab-btn { padding:.75rem 1.25rem; font-family:'Sarabun',sans-serif; font-size:.9rem; font-weight:600; background:none; border:none; cursor:pointer; color:var(--text-muted); border-bottom:2px solid transparent; margin-bottom:-2px; transition:all .2s; }
+    .tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .faq-item { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:1rem; overflow:hidden; }
+    .faq-q { padding:1.25rem 1.5rem; font-weight:600; font-size:.95rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+    .faq-a { padding:0 1.5rem 1.25rem; font-size:.875rem; color:var(--text-muted); line-height:1.7; }
+    @media(max-width:600px){ .shares-info-grid{grid-template-columns:1fr 1fr;} }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html">ข่าวสาร</a></li>
+        <li><a href="daily-news.html">ข่าวรายวัน</a></li>
+        <li><a href="activities.html">กิจกรรม</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="shares.html" class="active">หุ้น</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>📈 หุ้น</h2>
+  <p>ข้อมูลทุนเรือนหุ้น เงินปันผล และการถือหุ้น</p>
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <span>หุ้น</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- ข้อมูลสรุป -->
+    <div class="shares-info-box">
+      <h3>📊 ข้อมูลทุนเรือนหุ้น ณ วันที่ 15 พ.ค. 2568</h3>
+      <div class="shares-info-grid">
+        <div><div class="shares-info-num">450 ล้านบาท</div><div class="shares-info-label">ทุนเรือนหุ้นรวม</div></div>
+        <div><div class="shares-info-num">12,500 คน</div><div class="shares-info-label">จำนวนสมาชิกถือหุ้น</div></div>
+        <div><div class="shares-info-num">36,000 บาท</div><div class="shares-info-label">มูลค่าหุ้นเฉลี่ยต่อคน</div></div>
+      </div>
+    </div>
+
+    <!-- อัตราเงินปันผล -->
+    <div class="section-header" style="margin-top:0">
+      <div class="s-label">💰 เงินปันผล</div>
+      <h2>อัตราเงินปันผลและเฉลี่ยคืน</h2>
+    </div>
+    <div class="rate-cards">
+      <div class="rate-card highlight">
+        <div class="rate-num">6.00<span class="rate-unit">%</span></div>
+        <h3>เงินปันผล</h3>
+        <p>อัตราปันผลต่อปี 2567<br/>จ่ายตามสัดส่วนหุ้น</p>
+      </div>
+      <div class="rate-card">
+        <div class="rate-num">15<span class="rate-unit">%</span></div>
+        <h3>เงินเฉลี่ยคืน</h3>
+        <p>อัตราเฉลี่ยคืนปี 2567<br/>จ่ายตามสัดส่วนดอกเบี้ยเงินกู้</p>
+      </div>
+      <div class="rate-card special">
+        <div class="rate-num">100<span class="rate-unit">บ.</span></div>
+        <h3>มูลค่าหุ้นต่อหน่วย</h3>
+        <p>1 หุ้น มูลค่า 100 บาท<br/>ถือขั้นต่ำ 10 หุ้นต่อเดือน</p>
+      </div>
+    </div>
+
+    <!-- Tab -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="history">ประวัติเงินปันผล</button>
+      <button class="tab-btn" data-tab="rules">กฎระเบียบหุ้น</button>
+      <button class="tab-btn" data-tab="faq">คำถามที่พบบ่อย</button>
+    </div>
+
+    <div id="tab-history" class="tab-content active">
+      <div class="shares-table-wrap">
+        <table class="shares-table">
+          <thead>
+            <tr>
+              <th>ปี</th>
+              <th>ทุนเรือนหุ้นรวม</th>
+              <th>อัตราปันผล (%)</th>
+              <th>อัตราเฉลี่ยคืน (%)</th>
+              <th>จำนวนสมาชิก</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2567</td>
+              <td>450,000,000 บ.</td>
+              <td>6.00%</td>
+              <td>15.00%</td>
+              <td>12,500</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2566</td>
+              <td>410,000,000 บ.</td>
+              <td>5.75%</td>
+              <td>14.50%</td>
+              <td>11,800</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2565</td>
+              <td>380,000,000 บ.</td>
+              <td>5.50%</td>
+              <td>14.00%</td>
+              <td>11,200</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2564</td>
+              <td>350,000,000 บ.</td>
+              <td>5.00%</td>
+              <td>13.00%</td>
+              <td>10,500</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2563</td>
+              <td>320,000,000 บ.</td>
+              <td>5.00%</td>
+              <td>12.00%</td>
+              <td>10,100</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2562</td>
+              <td>290,000,000 บ.</td>
+              <td>6.00%</td>
+              <td>15.00%</td>
+              <td>9,800</td>
+              <td><span class="badge badge-green">จ่ายแล้ว</span></td>
+            </tr>
+            <tr>
+              <td>2568 (ประมาณการ)</td>
+              <td>480,000,000 บ.</td>
+              <td>—</td>
+              <td>—</td>
+              <td>12,800</td>
+              <td><span class="badge badge-amber">รอผล</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-rules" class="tab-content">
+      <div class="shares-table-wrap" style="padding:2rem">
+        <h3 style="font-weight:700;margin-bottom:1rem;color:var(--primary-dark)">กฎระเบียบการถือหุ้น</h3>
+        <ul style="display:flex;flex-direction:column;gap:.875rem">
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>สมาชิกต้องส่งชำระค่าหุ้นรายเดือน ขั้นต่ำ 10 หุ้น (1,000 บาท) ต่อเดือน</span></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>สมาชิกสามารถซื้อหุ้นเพิ่มได้ไม่เกิน 3,000 หุ้น (300,000 บาท) ต่อเดือน</span></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>จำนวนหุ้นสูงสุดที่สมาชิกคนหนึ่งถือได้ไม่เกิน 5% ของทุนเรือนหุ้นทั้งหมด</span></li>
+          <li style="display:flex;gap:.75രരux;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>การโอนหุ้นให้ผู้อื่นต้องได้รับอนุมัติจากคณะกรรมการ</span></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>เมื่อลาออกจากสมาชิก จะได้รับคืนเงินค่าหุ้นภายใน 90 วัน หักหนี้สินที่ค้างอยู่</span></li>
+          <li style="display:flex;gap:.75rem;align-items:flex-start"><span style="color:var(--accent);font-weight:700;font-size:1.1rem">•</span><span>เงินปันผลคำนวณตามสัดส่วนหุ้นที่ถือ ณ วันสิ้นปีบัญชี (30 พ.ย. ของทุกปี)</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="tab-faq" class="tab-content">
+      <div class="faq-item">
+        <div class="faq-q">ต้องซื้อหุ้นขั้นต่ำเท่าไหร่ต่อเดือน? <span>+</span></div>
+        <div class="faq-a">สมาชิกต้องส่งชำระค่าหุ้นรายเดือนขั้นต่ำ 10 หุ้น หรือ 1,000 บาทต่อเดือน ซึ่งจะถูกหักจากเงินเดือนโดยอัตโนมัติ</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ถ้าลาออกจากงาน จะได้เงินหุ้นคืนหรือไม่? <span>+</span></div>
+        <div class="faq-a">เมื่อพ้นสภาพสมาชิก สหกรณ์จะคืนเงินค่าหุ้นทั้งหมดภายใน 90 วัน หลังหักภาระหนี้สินที่ยังค้างอยู่กับสหกรณ์</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">เงินปันผลจะจ่ายเมื่อไหร่? <span>+</span></div>
+        <div class="faq-a">สหกรณ์จะจ่ายเงินปันผลและเฉลี่ยคืนหลังจากที่ประชุมใหญ่อนุมัติผลการดำเนินงาน ซึ่งปกติจะอยู่ในช่วงเดือนมิถุนายน–กรกฎาคม ของทุกปี</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">สามารถซื้อหุ้นเพิ่มพิเศษได้หรือไม่? <span>+</span></div>
+        <div class="faq-a">สมาชิกสามารถซื้อหุ้นเพิ่มพิเศษได้ไม่เกิน 3,000 หุ้น (300,000 บาท) ต่อเดือน โดยยื่นคำขอได้ที่สำนักงานสหกรณ์</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div><p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p></div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

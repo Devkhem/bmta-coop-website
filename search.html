@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMTA AI Search — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0e1f40;--navy-l:#162b55;
+  --gold:#f0a500;--gold-d:#b87800;
+  --ink:#111827;--ink2:#6b7280;
+  --border:rgba(0,0,0,0.065);
+}
+body{font-family:'Sarabun',sans-serif;background:#fff;color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* ── CANVASES ── */
+#rainCanvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+#waterCanvas{position:fixed;bottom:0;left:0;width:100%;height:32vh;pointer-events:none;z-index:1}
+
+/* ── SEASON BADGE ── */
+.season-badge{
+  position:fixed;bottom:calc(32vh + 12px);right:18px;
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink2);z-index:10;opacity:.5;pointer-events:none;
+}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  height:58px;
+}
+.hdr{max-width:900px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:14px}
+.logo-link{display:flex;align-items:center;gap:9px;text-decoration:none;flex:1;min-width:0}
+.logo-link img{height:28px;flex-shrink:0}
+.logo-text{font-size:.75rem;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-text small{display:block;font-weight:400;font-size:.6rem;color:var(--ink2)}
+.hdr-back{
+  font-size:.75rem;color:var(--ink2);text-decoration:none;
+  padding:5px 14px;border-radius:20px;border:1px solid var(--border);
+  transition:.2s;flex-shrink:0;white-space:nowrap;
+}
+.hdr-back:hover{color:var(--ink);border-color:rgba(0,0,0,.15)}
+
+/* ── MAIN ── */
+main{position:relative;z-index:2;padding-top:58px}
+
+/* ── SEARCH ZONE ── */
+#searchZone{
+  min-height:56vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:64px 24px 44px;text-align:center;
+}
+.brand-eyebrow{
+  font-size:.62rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink2);margin-bottom:20px;
+}
+.brand-title{
+  font-size:clamp(2.2rem,6vw,4rem);font-weight:300;
+  color:var(--navy);letter-spacing:-.03em;line-height:1;
+  margin-bottom:8px;
+}
+.brand-title b{font-weight:800}
+.brand-sub{font-size:.88rem;color:var(--ink2);margin-bottom:36px}
+.search-wrap{
+  width:100%;max-width:640px;
+  display:flex;align-items:center;
+  background:#fff;border:1.5px solid rgba(0,0,0,.1);
+  border-radius:60px;padding:6px 6px 6px 24px;
+  box-shadow:0 4px 32px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.04);
+  transition:.25s;
+}
+.search-wrap:focus-within{
+  border-color:var(--navy);
+  box-shadow:0 8px 40px rgba(14,31,64,.12),0 0 0 3px rgba(14,31,64,.05);
+}
+.search-wrap input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-family:'Sarabun',sans-serif;font-size:1rem;color:var(--ink);
+}
+.search-wrap input::placeholder{color:rgba(0,0,0,.3)}
+.search-btn{
+  background:var(--navy);color:#fff;border:none;
+  border-radius:50px;padding:10px 24px;
+  font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:700;
+  cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.search-btn:hover{background:var(--navy-l);transform:scale(1.02)}
+.quick-tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:18px;max-width:580px}
+.q-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:5px 14px;border-radius:20px;
+  border:1px solid var(--border);background:#fff;
+  font-family:'Sarabun',sans-serif;font-size:.78rem;color:var(--ink2);
+  cursor:pointer;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.q-tag:hover{border-color:rgba(14,31,64,.2);color:var(--navy);background:rgba(14,31,64,.02)}
+
+/* ── FILTERS ── */
+#filters{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  max-width:760px;margin:0 auto 18px;padding:0 24px;
+}
+.filter-btn{
+  background:#fff;border:1px solid var(--border);color:var(--ink2);
+  font-family:'Sarabun',sans-serif;font-size:.76rem;font-weight:600;
+  padding:5px 16px;border-radius:20px;cursor:pointer;transition:.2s;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.filter-btn:hover{border-color:rgba(14,31,64,.2);color:var(--navy)}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.result-count{margin-left:auto;font-size:.73rem;color:var(--ink2)}
+
+/* ── RESULTS ── */
+.results-area{max-width:760px;margin:0 auto;padding:0 24px 180px}
+.results-grid{display:flex;flex-direction:column;gap:9px}
+.result-card{
+  background:#fff;border:1px solid var(--border);border-radius:15px;
+  padding:15px 18px;display:flex;gap:13px;align-items:flex-start;
+  text-decoration:none;color:inherit;transition:.2s;
+  box-shadow:0 1px 8px rgba(0,0,0,.04);
+}
+.result-card:hover{
+  border-color:rgba(14,31,64,.1);
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+  transform:translateY(-1px);
+}
+.result-icon{
+  width:42px;height:42px;border-radius:11px;flex-shrink:0;
+  background:rgba(14,31,64,.04);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+}
+.result-body{flex:1;min-width:0}
+.result-cat{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-d);margin-bottom:3px}
+.result-title{font-size:.93rem;font-weight:700;color:var(--navy);margin-bottom:3px;line-height:1.4}
+.result-desc{font-size:.79rem;color:var(--ink2);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.result-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{background:rgba(0,0,0,.03);color:var(--ink2);font-size:.66rem;padding:2px 8px;border-radius:10px;border:1px solid var(--border)}
+.tag.match{background:#fff8e6;color:#9a5f00;border-color:#f5dfa0}
+.result-link{font-size:.73rem;font-weight:600;color:var(--gold-d);display:flex;align-items:center;gap:4px;margin-top:5px}
+
+/* ── EMPTY ── */
+#emptySection{text-align:center;padding:60px 24px 180px}
+#emptySection .empty-icon{font-size:2.5rem;margin-bottom:12px}
+#emptySection h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:6px}
+#emptySection p{font-size:.84rem;color:var(--ink2)}
+.empty-tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:18px}
+
+/* ── DEFAULT ── */
+#defaultSection{max-width:760px;margin:0 auto;padding:0 24px 180px}
+.section-label{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.hot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+.hot-card{
+  background:#fff;border:1px solid var(--border);border-radius:13px;
+  padding:13px 15px;text-decoration:none;color:inherit;display:block;
+  transition:.2s;box-shadow:0 1px 6px rgba(0,0,0,.04);
+}
+.hot-card:hover{border-color:rgba(14,31,64,.12);box-shadow:0 4px 20px rgba(0,0,0,.07);transform:translateY(-1px)}
+.hot-ico{font-size:1.35rem;margin-bottom:6px}
+.hot-name{font-size:.83rem;font-weight:700;color:var(--navy)}
+.hot-desc{font-size:.7rem;color:var(--ink2);margin-top:2px}
+
+/* ── RESP ── */
+@media(max-width:640px){
+  .brand-title{font-size:2.2rem}
+  .search-wrap{padding:5px 5px 5px 18px}
+  .search-btn{padding:9px 16px;font-size:.83rem}
+  .hot-grid{grid-template-columns:1fr 1fr}
+  .logo-text{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Seasonal canvases -->
+<canvas id="rainCanvas"></canvas>
+<canvas id="waterCanvas"></canvas>
+<div class="season-badge" id="seasonBadge"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a href="index.html" class="logo-link">
+      <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA"
+        onerror="this.style.display='none'">
+      <div class="logo-text">สหกรณ์ออมทรัพย์ ขสมก.
+        <small>BMTA SAVINGS CO-OPERATIVE</small>
+      </div>
+    </a>
+    <a href="index.html" class="hdr-back">← หน้าแรก</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- SEARCH ZONE -->
+  <div id="searchZone">
+    <p class="brand-eyebrow">BMTA Savings Co-operative</p>
+    <h1 class="brand-title"><b>AI</b> Search</h1>
+    <p class="brand-sub">ค้นหาข้อมูลสหกรณ์ได้ทันที</p>
+    <div class="search-wrap">
+      <input type="search" id="searchInput"
+        placeholder="ค้นหา เงินกู้ สวัสดิการ ระเบียบ..." autocomplete="off">
+      <button class="search-btn" onclick="doSearch()">ค้นหา</button>
+    </div>
+    <div class="quick-tags">
+      <button class="q-tag" onclick="searchFor('เงินกู้สามัญ')">💰 เงินกู้สามัญ</button>
+      <button class="q-tag" onclick="searchFor('ดอกเบี้ย')">📈 ดอกเบี้ย</button>
+      <button class="q-tag" onclick="searchFor('สวัสดิการสมาชิก')">❤️ สวัสดิการ</button>
+      <button class="q-tag" onclick="searchFor('สมัครสมาชิก')">👥 สมัครสมาชิก</button>
+      <button class="q-tag" onclick="searchFor('เงินกู้ฉุกเฉิน')">⚡ ฉุกเฉิน</button>
+      <button class="q-tag" onclick="searchFor('ทุนการศึกษา')">🎓 ทุนการศึกษา</button>
+      <button class="q-tag" onclick="searchFor('เงินฝาก')">🏦 เงินฝาก</button>
+      <button class="q-tag" onclick="searchFor('ระเบียบสหกรณ์')">📜 ระเบียบ</button>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div id="filters" style="display:none">
+    <button class="filter-btn active" onclick="filterResults('all',this)">ทั้งหมด</button>
+    <button class="filter-btn" onclick="filterResults('loan',this)">เงินกู้</button>
+    <button class="filter-btn" onclick="filterResults('savings',this)">เงินออม/หุ้น</button>
+    <button class="filter-btn" onclick="filterResults('welfare',this)">สวัสดิการ</button>
+    <button class="filter-btn" onclick="filterResults('news',this)">ข่าวสาร</button>
+    <button class="filter-btn" onclick="filterResults('form',this)">แบบฟอร์ม</button>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-area" id="resultsSection" style="display:none">
+    <div class="results-grid" id="resultsList"></div>
+  </div>
+
+  <!-- DEFAULT (hot topics) -->
+  <div id="defaultSection">
+    <p class="section-label">หัวข้อที่สนใจ</p>
+    <div class="hot-grid">
+      <a href="services.html" class="hot-card">
+        <div class="hot-ico">💰</div><div class="hot-name">เงินกู้สามัญ</div>
+        <div class="hot-desc">วงเงิน ดอกเบี้ย เงื่อนไข</div></a>
+      <a href="services.html" class="hot-card">
+        <div class="hot-ico">⚡</div><div class="hot-name">เงินกู้ฉุกเฉิน</div>
+        <div class="hot-desc">อนุมัติ 24 ชั่วโมง</div></a>
+      <a href="services.html" class="hot-card">
+        <div class="hot-ico">🏦</div><div class="hot-name">เงินฝากออมทรัพย์</div>
+        <div class="hot-desc">ดอกเบี้ยสูง + ปันผล</div></a>
+      <a href="shares.html" class="hot-card">
+        <div class="hot-ico">💎</div><div class="hot-name">การถือหุ้น</div>
+        <div class="hot-desc">หุ้น ปันผล เฉลี่ยคืน</div></a>
+      <a href="services.html" class="hot-card">
+        <div class="hot-ico">🎓</div><div class="hot-name">ทุนการศึกษา</div>
+        <div class="hot-desc">ทุนบุตรสมาชิก 2,500฿</div></a>
+      <a href="services.html" class="hot-card">
+        <div class="hot-ico">🛡️</div><div class="hot-name">ประกันชีวิตกลุ่ม</div>
+        <div class="hot-desc">คุ้มครองสมาชิกและครอบครัว</div></a>
+      <a href="news.html" class="hot-card">
+        <div class="hot-ico">📢</div><div class="hot-name">ข่าวสารล่าสุด</div>
+        <div class="hot-desc">ประกาศ เอกสาร ข่าว</div></a>
+      <a href="contact.html" class="hot-card">
+        <div class="hot-ico">👥</div><div class="hot-name">สมัครสมาชิก</div>
+        <div class="hot-desc">คุณสมบัติ ขั้นตอน</div></a>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div id="emptySection" style="display:none">
+    <div class="empty-icon">🔎</div>
+    <h3>ไม่พบผลลัพธ์สำหรับ "<span id="emptyQuery"></span>"</h3>
+    <p>ลองค้นหาด้วยคำอื่น</p>
+    <div class="empty-tags">
+      <button class="q-tag" onclick="searchFor('เงินกู้')">💰 เงินกู้</button>
+      <button class="q-tag" onclick="searchFor('สวัสดิการ')">❤️ สวัสดิการ</button>
+      <button class="q-tag" onclick="searchFor('สมัครสมาชิก')">👥 สมัครสมาชิก</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════
+// SEASON DETECTION
+// ═══════════════════════════════════════════
+const SEASON = (function() {
+  const m = new Date().getMonth() + 1;
+  if(m >= 6 && m <= 10) return 'rainy';
+  if(m >= 3 && m <= 5)  return 'summer';
+  return 'cool';
+})();
+
+const SEASON_NAMES = { rainy:'ฤดูฝน 🌧', summer:'ฤดูร้อน ☀️', cool:'ฤดูหนาว 🌬' };
+document.getElementById('seasonBadge').textContent = SEASON_NAMES[SEASON];
+
+// ═══════════════════════════════════════════
+// WATER FLOOR — canvas bottom
+// ═══════════════════════════════════════════
+(function(){
+  const c = document.getElementById('waterCanvas');
+  const ctx = c.getContext('2d');
+  const ripples = [];
+
+  const COLORS = {
+    rainy:  { r1:'rgba(195,220,248,0)', r2:'rgba(175,210,245,0.22)', r3:'rgba(155,195,240,0.32)', stroke:'140,185,230' },
+    summer: { r1:'rgba(250,235,195,0)', r2:'rgba(245,220,170,0.18)', r3:'rgba(235,200,135,0.26)', stroke:'200,165,90'  },
+    cool:   { r1:'rgba(220,232,250,0)', r2:'rgba(200,218,248,0.18)', r3:'rgba(182,208,245,0.26)', stroke:'145,175,225' },
+  };
+  const COL = COLORS[SEASON];
+
+  function resize(){
+    c.width  = window.innerWidth;
+    c.height = Math.round(window.innerHeight * 0.32);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function drop(){
+    const x = Math.random() * c.width;
+    const y = c.height * (0.2 + Math.random() * 0.75);
+    const maxR = 45 + Math.random() * 75;
+    ripples.push({
+      x, y, r: 1, maxR,
+      life: 1,
+      speed: 0.7 + Math.random() * 0.7,
+      ry: maxR * (0.22 + Math.random() * 0.1),
+    });
+  }
+
+  // Drop frequency by season
+  const freq   = SEASON === 'rainy' ? 480  : SEASON === 'cool' ? 1400 : 2200;
+  const freq2  = SEASON === 'rainy' ? 1000 : 0;
+  setInterval(drop, freq);
+  if(freq2) setInterval(drop, freq2);
+
+  function draw(){
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    // Floor gradient
+    const g = ctx.createLinearGradient(0, 0, 0, c.height);
+    g.addColorStop(0,   COL.r1);
+    g.addColorStop(0.3, COL.r2);
+    g.addColorStop(1,   COL.r3);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Subtle horizon shimmer line
+    ctx.beginPath();
+    ctx.moveTo(0, 2); ctx.lineTo(c.width, 2);
+    ctx.strokeStyle = `rgba(${COL.stroke},0.18)`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Ripples
+    for(let i = ripples.length - 1; i >= 0; i--){
+      const rp = ripples[i];
+      rp.r    += rp.speed;
+      rp.life -= 0.009;
+      if(rp.life <= 0){ ripples.splice(i, 1); continue; }
+
+      const ry   = rp.ry * (rp.r / rp.maxR);
+      const a1   = rp.life * 0.38;
+      const a2   = rp.life * 0.18;
+
+      // Outer ellipse
+      ctx.beginPath();
+      ctx.ellipse(rp.x, rp.y, rp.r, ry, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${COL.stroke},${a1})`;
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+
+      // Inner ellipse
+      if(rp.r > 14){
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r * 0.58, ry * 0.58, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${COL.stroke},${a2})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+
+      // Light glint at top of ripple
+      if(rp.r > 8 && rp.life > 0.4){
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y - ry, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${rp.life * 0.5})`;
+        ctx.fill();
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Interactive: type in search → ripple
+  document.getElementById('searchInput').addEventListener('input', ()=>{
+    if(Math.random() > 0.7) drop();
+  });
+})();
+
+// ═══════════════════════════════════════════
+// RAIN STREAKS — rainy & cool season only
+// ═══════════════════════════════════════════
+(function(){
+  if(SEASON === 'summer') return;
+  const c = document.getElementById('rainCanvas');
+  const ctx = c.getContext('2d');
+
+  function resize(){ c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COUNT  = SEASON === 'rainy' ? 90 : 45;
+  const ALPHA  = SEASON === 'rainy' ? 0.055 : 0.028;
+  const SPEED  = SEASON === 'rainy' ? [3.5,6.5] : [1.5,3];
+  const LEN    = SEASON === 'rainy' ? [9,18] : [5,10];
+  const ANGLE  = SEASON === 'rainy' ? 0.55 : 0.2; // radians tilt
+
+  const drops = Array.from({length: COUNT}, () => ({
+    x:  Math.random() * (window.innerWidth + 200) - 100,
+    y:  Math.random() * window.innerHeight,
+    spd: SPEED[0] + Math.random() * (SPEED[1]-SPEED[0]),
+    len: LEN[0]   + Math.random() * (LEN[1]-LEN[0]),
+    op:  ALPHA * (0.6 + Math.random() * 0.8),
+  }));
+
+  const strokeColor = SEASON === 'rainy' ? '165,200,235' : '190,210,235';
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.lineWidth = 0.55;
+    drops.forEach(d => {
+      ctx.beginPath();
+      ctx.globalAlpha = d.op;
+      ctx.strokeStyle = `rgb(${strokeColor})`;
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - Math.sin(ANGLE) * d.len, d.y + d.len);
+      ctx.stroke();
+      d.y += d.spd;
+      d.x -= Math.sin(ANGLE) * d.spd * 0.4;
+      if(d.y > c.height + 20){
+        d.y = -d.len;
+        d.x = Math.random() * (c.width + 200) - 100;
+      }
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════════════════════════════════════
+// KNOWLEDGE BASE
+// ═══════════════════════════════════════════
+const KB = [
+  {id:'loan-samai',cat:'loan',icon:'💰',
+   title:'เงินกู้สามัญ',
+   desc:'กู้ได้สูงสุด 30 เท่าของเงินเดือน อัตราดอกเบี้ย 6.00% ต่อปี ผ่อนชำระสูงสุด 200 งวด มีหลักประกันจากผู้ค้ำประกัน 1-3 คน',
+   tags:['วงเงิน','ดอกเบี้ย 6%','ผ่อน','ค้ำประกัน','สามัญ'],
+   href:'services.html',
+   keywords:'เงินกู้สามัญ กู้ ยืม ดอกเบี้ย วงเงิน ผ่อน ค้ำ หลักประกัน สามัญ'},
+  {id:'loan-emergency',cat:'loan',icon:'⚡',
+   title:'เงินกู้ฉุกเฉิน',
+   desc:'กู้ได้สูงสุด 5 เท่าของเงินเดือน อนุมัติภายใน 24 ชั่วโมง อัตราดอกเบี้ย 4.00% ต่อปี รองรับทุกเหตุฉุกเฉิน',
+   tags:['ฉุกเฉิน','24ชม.','ดอกเบี้ย 4%'],
+   href:'services.html',
+   keywords:'เงินกู้ฉุกเฉิน ฉุกเฉิน เร่งด่วน 24 ชั่วโมง อนุมัติเร็ว'},
+  {id:'loan-special',cat:'loan',icon:'🏠',
+   title:'เงินกู้พิเศษ',
+   desc:'เงินกู้เพื่อซื้อที่อยู่อาศัย ซ่อมแซมบ้าน อัตราดอกเบี้ย 2.40–7.00% ต่อปี ตามวัตถุประสงค์',
+   tags:['บ้าน','ที่อยู่อาศัย','ซ่อมบ้าน'],
+   href:'services.html',
+   keywords:'เงินกู้พิเศษ บ้าน ซ่อมบ้าน ที่อยู่อาศัย พิเศษ'},
+  {id:'loan-rate',cat:'loan',icon:'📈',
+   title:'อัตราดอกเบี้ยเงินกู้ทุกประเภท',
+   desc:'สามัญ 6.00% | ฉุกเฉิน 4.00% | พิเศษ (บ้าน) 5.50% | ซ่อมบ้าน 2.40% ต่อปี อัตราคงที่ตลอดสัญญา',
+   tags:['ดอกเบี้ย','อัตรา','ทุกประเภท'],
+   href:'services.html',
+   keywords:'ดอกเบี้ย อัตรา เปอร์เซ็นต์ % ต่อปี กู้'},
+  {id:'savings',cat:'savings',icon:'🏦',
+   title:'เงินฝากออมทรัพย์พิเศษ',
+   desc:'เปิดบัญชีขั้นต่ำ 100,000 บาท ดอกเบี้ย 2.00–3.25% ต่อปี ถอนได้ 1 ครั้งต่อเดือน (ไม่เสียดอกเบี้ย)',
+   tags:['ฝาก','ออมทรัพย์','ดอกเบี้ย 3.25%'],
+   href:'services.html',
+   keywords:'เงินฝาก ออมทรัพย์ ฝากเงิน บัญชี ดอกเบี้ยเงินฝาก ออม'},
+  {id:'shares',cat:'savings',icon:'💎',
+   title:'การถือหุ้น',
+   desc:'ถือหุ้นได้สูงสุด 10% ของทุนเรือนหุ้นทั้งหมด รับเงินปันผลประจำปีตามผลประกอบการ พร้อมเงินเฉลี่ยคืน',
+   tags:['หุ้น','ปันผล','เฉลี่ยคืน'],
+   href:'shares.html',
+   keywords:'หุ้น ถือหุ้น ปันผล เฉลี่ยคืน ทุนเรือนหุ้น ลงทุน'},
+  {id:'welfare-edu',cat:'welfare',icon:'🎓',
+   title:'ทุนการศึกษาบุตรสมาชิก',
+   desc:'รับทุนการศึกษา 2,500 บาทต่อคนต่อปี สำหรับบุตรสมาชิกทุกระดับชั้นตั้งแต่อนุบาลถึงปริญญาตรี เปิดรับสมัครทุกปี',
+   tags:['ทุนการศึกษา','บุตร','2,500บาท'],
+   href:'services.html',
+   keywords:'ทุนการศึกษา บุตร ลูก เรียน โรงเรียน มหาวิทยาลัย ทุน'},
+  {id:'welfare-med',cat:'welfare',icon:'🏥',
+   title:'สวัสดิการค่ารักษาพยาบาล',
+   desc:'สมาชิกเบิกค่ารักษาผู้ป่วยนอก ≤2,000 บาทต่อครั้ง และผู้ป่วยใน ≤50,000 บาทต่อปี นอกเหนือจากสิทธิ์ประกันสังคม',
+   tags:['รักษาพยาบาล','ผู้ป่วยนอก','ผู้ป่วยใน'],
+   href:'services.html',
+   keywords:'รักษาพยาบาล โรงพยาบาล พยาบาล หมอ ยา สุขภาพ เบิก'},
+  {id:'welfare-insurance',cat:'welfare',icon:'🛡️',
+   title:'ประกันชีวิตกลุ่ม',
+   desc:'สมาชิกทุกท่านได้รับความคุ้มครองประกันชีวิตกลุ่มทันทีที่สมัครสมาชิก ทุนประกัน 10,000–20,000 บาท กรณีเสียชีวิต',
+   tags:['ประกัน','ชีวิต','คุ้มครอง'],
+   href:'services.html',
+   keywords:'ประกัน ประกันชีวิต คุ้มครอง เสียชีวิต ทุนประกัน'},
+  {id:'welfare-death',cat:'welfare',icon:'🌹',
+   title:'สวัสดิการสงเคราะห์ศพ',
+   desc:'กรณีสมาชิกหรือบุพการีเสียชีวิต รับเงินสงเคราะห์ 10,000–20,000 บาท ยื่นคำร้องได้ภายใน 30 วัน',
+   tags:['สงเคราะห์','ศพ','เสียชีวิต'],
+   href:'services.html',
+   keywords:'สงเคราะห์ศพ เสียชีวิต ครอบครัว ศพ'},
+  {id:'member-apply',cat:'form',icon:'👥',
+   title:'สมัครสมาชิกสหกรณ์',
+   desc:'คุณสมบัติ: พนักงาน/ลูกจ้างประจำ ขสมก. หรือผู้เกษียณอายุ ค่าธรรมเนียมแรกเข้า 10 บาท ดาวน์โหลดใบสมัครได้ที่เว็บไซต์',
+   tags:['สมัคร','สมาชิก','ใหม่','คุณสมบัติ'],
+   href:'contact.html',
+   keywords:'สมัครสมาชิก สมัคร สมาชิกใหม่ เข้าร่วม คุณสมบัติ ใบสมัคร'},
+  {id:'member-retire',cat:'welfare',icon:'🏖️',
+   title:'สมาชิกเกษียณอายุ',
+   desc:'สมาชิกที่เกษียณอายุจาก ขสมก. ยังคงเป็นสมาชิกสหกรณ์ได้ต่อเนื่อง รักษาสิทธิประโยชน์ทุกประการ',
+   tags:['เกษียณ','อายุ','ผู้เกษียณ'],
+   href:'services.html',
+   keywords:'เกษียณ เกษียณอายุ ผู้เกษียณ'},
+  {id:'news-dividend',cat:'news',icon:'📢',
+   title:'ประกาศเงินปันผลประจำปี 2567',
+   desc:'สหกรณ์ประกาศผลการดำเนินงานและอัตราเงินปันผล/เฉลี่ยคืนประจำปีบัญชี 2567 สมาชิกตรวจสอบยอดได้ที่สาขา',
+   tags:['ปันผล','2567','ผลประกอบการ'],
+   href:'news.html',
+   keywords:'ปันผล เฉลี่ยคืน ผลประกอบการ ประจำปี งบการเงิน'},
+  {id:'news-meeting',cat:'news',icon:'📅',
+   title:'ประชุมใหญ่สามัญประจำปี 2568',
+   desc:'กำหนดการประชุมใหญ่สามัญประจำปี 2568 วันที่ 20 มิถุนายน 2568 สมาชิกทุกท่านมีสิทธิ์เข้าร่วมและออกเสียงลงคะแนน',
+   tags:['ประชุมใหญ่','2568','สามัญ'],
+   href:'news.html',
+   keywords:'ประชุม ประชุมใหญ่ สามัญ ลงคะแนน'},
+  {id:'form-loan',cat:'form',icon:'📝',
+   title:'แบบคำขอกู้เงินสามัญ',
+   desc:'ดาวน์โหลดแบบฟอร์มคำขอกู้เงินสามัญ กรอกข้อมูลให้ครบถ้วนและนำส่งสาขาพร้อมเอกสารประกอบ',
+   tags:['ฟอร์ม','ใบกู้','แบบฟอร์ม'],
+   href:'https://www.bmta05.com',
+   keywords:'แบบฟอร์ม ฟอร์ม ใบสมัคร เอกสาร กรอก ดาวน์โหลด'},
+  {id:'form-welfare',cat:'form',icon:'📋',
+   title:'แบบฟอร์มขอรับสวัสดิการ',
+   desc:'แบบฟอร์มยื่นขอรับสวัสดิการประเภทต่างๆ ได้แก่ ค่ารักษาพยาบาล ทุนการศึกษา สงเคราะห์ศพ',
+   tags:['ฟอร์มสวัสดิการ','เบิก','ยื่นขอ'],
+   href:'https://www.bmta05.com',
+   keywords:'ฟอร์มสวัสดิการ เบิกสวัสดิการ ยื่นขอ เอกสาร'},
+  {id:'regulation',cat:'news',icon:'📜',
+   title:'ระเบียบและข้อบังคับสหกรณ์',
+   desc:'ระเบียบว่าด้วยการให้เงินกู้ ระเบียบว่าด้วยเงินฝาก ข้อบังคับสหกรณ์ฉบับล่าสุด ดาวน์โหลดได้ที่เว็บไซต์',
+   tags:['ระเบียบ','ข้อบังคับ','กฎ'],
+   href:'regulations.html',
+   keywords:'ระเบียบ ข้อบังคับ กฎ หลักเกณฑ์ เงื่อนไข นโยบาย'},
+  {id:'contact',cat:'news',icon:'📞',
+   title:'ติดต่อสหกรณ์ ขสมก.',
+   desc:'โทร: 02-197-6690 | LINE OA: @BMTA05 | สาขารังสิต | สาขาสวนสยาม | วันจ.–ศ. 08:30–16:30 น.',
+   tags:['ติดต่อ','โทร','LINE','สาขา'],
+   href:'contact.html',
+   keywords:'ติดต่อ โทร เบอร์ LINE สาขา ที่อยู่ แผนที่'},
+];
+
+// ═══════════════════════════════════════════
+// SEARCH LOGIC
+// ═══════════════════════════════════════════
+let currentFilter='all', currentQuery='', currentResults=[];
+
+function score(item,q){
+  const lower=q.toLowerCase();
+  const kw=(item.keywords||'').toLowerCase();
+  const title=item.title.toLowerCase();
+  const desc=item.desc.toLowerCase();
+  const tags=item.tags.join(' ').toLowerCase();
+  let s=0;
+  if(title.includes(lower)) s+=40;
+  if(kw.includes(lower))    s+=20;
+  if(desc.includes(lower))  s+=10;
+  if(tags.includes(lower))  s+=15;
+  q.toLowerCase().split(/\s+/).forEach(w=>{
+    if(w.length<2) return;
+    if(title.includes(w)) s+=15;
+    if(kw.includes(w))    s+=8;
+    if(desc.includes(w))  s+=5;
+  });
+  return s;
+}
+
+function highlightText(text,q){
+  if(!q) return text;
+  const re=new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi');
+  return text.replace(re,'<mark style="background:#fff3cd;padding:0 1px;border-radius:2px">$1</mark>');
+}
+
+function doSearch(){
+  const q=document.getElementById('searchInput').value.trim();
+  if(!q){ showDefault(); return; }
+  currentQuery=q; currentFilter='all';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  const scored=KB.map(item=>({item,s:score(item,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).map(x=>x.item);
+  currentResults=scored;
+  renderResults(scored,q);
+}
+
+function filterResults(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderResults(cat==='all'?currentResults:currentResults.filter(r=>r.cat===cat),currentQuery);
+}
+
+function renderResults(results,q){
+  document.getElementById('defaultSection').style.display='none';
+  document.getElementById('filters').style.display='flex';
+  if(!results.length){
+    document.getElementById('resultsSection').style.display='none';
+    document.getElementById('emptySection').style.display='block';
+    document.getElementById('emptyQuery').textContent=q;
+    document.getElementById('resultCount').textContent='';
+    return;
+  }
+  document.getElementById('emptySection').style.display='none';
+  document.getElementById('resultsSection').style.display='block';
+  document.getElementById('resultCount').textContent=`พบ ${results.length} รายการ`;
+  const CAT={loan:'เงินกู้',savings:'เงินออม/หุ้น',welfare:'สวัสดิการ',news:'ข่าวสาร',form:'แบบฟอร์ม'};
+  document.getElementById('resultsList').innerHTML=results.map(r=>`
+    <a href="${r.href}" class="result-card">
+      <div class="result-icon">${r.icon}</div>
+      <div class="result-body">
+        <div class="result-cat">${CAT[r.cat]||r.cat}</div>
+        <div class="result-title">${highlightText(r.title,q)}</div>
+        <div class="result-desc">${highlightText(r.desc,q)}</div>
+        <div class="result-tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="result-link">ดูรายละเอียด →</div>
+      </div>
+    </a>`).join('');
+}
+
+function showDefault(){
+  currentQuery='';
+  document.getElementById('defaultSection').style.display='block';
+  document.getElementById('resultsSection').style.display='none';
+  document.getElementById('emptySection').style.display='none';
+  document.getElementById('filters').style.display='none';
+}
+
+function searchFor(q){
+  document.getElementById('searchInput').value=q;
+  doSearch();
+}
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded',()=>{
+  const p=new URLSearchParams(window.location.search);
+  const q=p.get('q');
+  if(q){ document.getElementById('searchInput').value=q; doSearch(); }
+  document.getElementById('searchInput').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(); });
+  document.getElementById('searchInput').focus();
+});
+</script>
+</body>
+</html>

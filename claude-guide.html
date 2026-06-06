@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ค้นหา — สหกรณ์ออมทรัพย์ ขสมก.</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#f0a500;--navy:#0e1f40;--navy-d:#08152c;
+  --blue:#1a73e8;--blue-d:#174ea6;
+  --green:#0f9d58;--red:#d93025;
+  --bg:#fff;--bg2:#f8f9fa;
+  --border:#dfe1e5;--border2:#e8eaed;
+  --tx:#202124;--tx2:#4d5156;--tx3:#70757a;
+  --r:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{text-decoration:none;color:inherit}
+
+/* ── TOP NAV (Search state only) ── */
+.g-topnav{
+  display:none;align-items:center;justify-content:space-between;
+  padding:.75rem 1.5rem .75rem 1rem;
+  border-bottom:1px solid var(--border2);
+  background:#fff;position:sticky;top:0;z-index:100;
+}
+.g-topnav.visible{display:flex;}
+.g-logo-sm{display:flex;align-items:center;gap:8px;flex-shrink:0;text-decoration:none;}
+.g-logo-sm img{height:30px;}
+.g-logo-sm .gls-text{font-size:.85rem;font-weight:700;color:var(--navy);white-space:nowrap;}
+.g-search-top{
+  flex:1;max-width:680px;margin:0 1.5rem;
+  display:flex;align-items:center;
+  background:#fff;border:1px solid var(--border);
+  border-radius:24px;padding:.45rem 1rem .45rem 1.25rem;
+  box-shadow:0 1px 6px rgba(32,33,36,.1);
+  transition:box-shadow .2s;
+}
+.g-search-top:focus-within{box-shadow:0 1px 8px rgba(32,33,36,.25);}
+.g-search-top input{
+  flex:1;border:none;outline:none;font-family:'Sarabun',sans-serif;
+  font-size:.95rem;color:var(--tx);background:transparent;
+}
+.g-search-top .gs-icons{display:flex;align-items:center;gap:.5rem;color:var(--tx3);}
+.gs-icon-btn{background:none;border:none;cursor:pointer;padding:.3rem;border-radius:50%;color:var(--tx3);font-size:1.1rem;transition:background .15s;}
+.gs-icon-btn:hover{background:var(--bg2);}
+.g-topnav-right{display:flex;align-items:center;gap:.75rem;flex-shrink:0;}
+.g-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#3b6dc4);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;cursor:pointer;}
+
+/* ── HOME PAGE ── */
+#homePage{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-start;min-height:100vh;
+  padding:0 1rem;
+}
+.home-top{
+  display:flex;align-items:center;justify-content:flex-end;
+  width:100%;max-width:680px;padding:.75rem 0;gap:.75rem;
+  font-size:.85rem;color:var(--tx2);
+}
+.home-top a{color:var(--tx2);padding:.4rem .75rem;border-radius:4px;font-size:.85rem;}
+.home-top a:hover{background:var(--bg2);}
+.home-btn-primary{background:var(--navy);color:#fff;padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:500;}
+.home-btn-primary:hover{background:#162b55;}
+
+.home-logo-wrap{margin-top:clamp(80px,12vh,140px);margin-bottom:2rem;text-align:center;}
+.home-logo{display:flex;align-items:center;justify-content:center;gap:12px;}
+.home-logo img{height:56px;}
+.home-logo-text{
+  font-size:2.4rem;font-weight:700;letter-spacing:-.5px;
+  background:linear-gradient(135deg,var(--navy) 0%,#3b6dc4 50%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.home-tagline{color:var(--tx3);font-size:.85rem;margin-top:.4rem;}
+
+/* Main search bar */
+.home-search-wrap{width:100%;max-width:584px;margin-bottom:1.75rem;}
+.home-search-box{
+  display:flex;align-items:center;gap:.5rem;
+  border:1px solid var(--border);border-radius:24px;
+  padding:.75rem 1.25rem;background:#fff;
+  box-shadow:0 1px 6px rgba(32,33,36,.1);
+  transition:box-shadow .2s;cursor:text;
+}
+.home-search-box:focus-within{
+  box-shadow:0 1px 12px rgba(32,33,36,.25);
+  border-color:transparent;
+}
+.hs-icon{color:var(--tx3);font-size:1.1rem;flex-shrink:0;}
+.hs-input{
+  flex:1;border:none;outline:none;font-family:'Sarabun',sans-serif;
+  font-size:1rem;color:var(--tx);background:transparent;
+}
+.hs-mic{background:none;border:none;cursor:pointer;color:var(--blue);font-size:1.1rem;padding:.2rem;}
+
+/* Autocomplete dropdown */
+.autocomplete{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;
+  background:#fff;border-radius:0 0 24px 24px;
+  border:1px solid var(--border);border-top:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:50;
+  overflow:hidden;display:none;
+}
+.autocomplete.show{display:block;}
+.ac-item{
+  display:flex;align-items:center;gap:12px;
+  padding:.6rem 1.25rem;font-size:.95rem;color:var(--tx);cursor:pointer;
+}
+.ac-item:hover{background:var(--bg2);}
+.ac-item .ac-icon{color:var(--tx3);font-size:.85rem;flex-shrink:0;}
+.ac-item .ac-bold{font-weight:600;}
+.home-search-pos{position:relative;width:100%;}
+
+.home-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;}
+.g-btn{
+  background:var(--bg2);border:1px solid var(--bg2);color:var(--tx);
+  font-family:'Sarabun',sans-serif;font-size:.875rem;font-weight:500;
+  padding:.65rem 1.2rem;border-radius:4px;cursor:pointer;transition:all .15s;
+}
+.g-btn:hover{border-color:#dadce0;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+
+/* Quick chips */
+.quick-chips{
+  display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;
+  margin-top:2.5rem;max-width:584px;
+}
+.qchip{
+  display:flex;align-items:center;gap:.4rem;
+  background:#fff;border:1px solid var(--border);
+  border-radius:20px;padding:.4rem 1rem;
+  font-size:.82rem;color:var(--tx2);cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.qchip:hover{background:var(--bg2);border-color:#bdc1c6;}
+
+/* ── RESULTS PAGE ── */
+#resultsPage{display:none;}
+
+/* Filter tabs */
+.g-filters{
+  display:flex;align-items:center;gap:0;
+  padding:0 1rem 0 160px;
+  border-bottom:1px solid var(--border2);
+  background:#fff;overflow-x:auto;
+  scrollbar-width:none;
+}
+.g-filters::-webkit-scrollbar{display:none;}
+.g-filter-tab{
+  display:flex;align-items:center;gap:.35rem;
+  padding:1rem 1rem .9rem;
+  font-size:.875rem;color:var(--tx3);cursor:pointer;
+  border-bottom:3px solid transparent;white-space:nowrap;
+  transition:all .15s;
+}
+.g-filter-tab:hover{color:var(--tx2);background:var(--bg2);}
+.g-filter-tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:500;}
+
+/* Results layout */
+.g-results-layout{
+  max-width:calc(160px + 680px);
+  margin:0 auto;padding:1.25rem 1rem 2rem;
+  display:grid;grid-template-columns:1fr 300px;gap:2rem;
+  align-items:start;
+}
+.g-results-main{}
+.g-results-side{}
+
+/* Result count */
+.g-result-count{font-size:.85rem;color:var(--tx3);margin-bottom:1.25rem;}
+
+/* AI Overview (Featured) */
+.ai-overview{
+  border:1px solid var(--border2);border-radius:12px;
+  padding:1.25rem 1.5rem;margin-bottom:1.5rem;
+  background:#fff;
+}
+.ai-ov-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.875rem;}
+.ai-ov-header .ai-chip{
+  background:linear-gradient(135deg,#1a73e8,#6947bf);
+  color:#fff;font-size:.7rem;font-weight:700;
+  padding:.2rem .7rem;border-radius:12px;letter-spacing:.04em;
+}
+.ai-ov-header span{font-size:.85rem;color:var(--tx3);}
+.ai-ov-answer{font-size:.925rem;color:var(--tx);line-height:1.75;margin-bottom:.875rem;}
+.ai-ov-answer strong{color:var(--navy);}
+.ai-ov-sources{display:flex;gap:.75rem;flex-wrap:wrap;}
+.ai-src{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:20px;padding:.25rem .75rem;
+  font-size:.75rem;color:var(--tx2);cursor:pointer;
+  transition:background .15s;
+}
+.ai-src:hover{background:#e8eaed;}
+
+/* Individual results */
+.g-result{margin-bottom:1.75rem;}
+.g-res-source{display:flex;align-items:center;gap:.4rem;margin-bottom:.25rem;}
+.g-res-favicon{
+  width:18px;height:18px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),#3b6dc4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.55rem;color:#fff;font-weight:700;flex-shrink:0;
+}
+.g-res-url{font-size:.8rem;color:var(--tx3);}
+.g-res-title{
+  font-size:1.15rem;color:var(--blue);font-weight:400;
+  margin-bottom:.2rem;cursor:pointer;line-height:1.4;
+}
+.g-res-title:hover{text-decoration:underline;color:var(--blue-d);}
+.g-res-snippet{font-size:.875rem;color:var(--tx2);line-height:1.65;}
+.g-res-snippet em{font-style:normal;font-weight:700;color:var(--tx);}
+.g-res-meta{
+  display:flex;gap:.75rem;margin-top:.4rem;flex-wrap:wrap;
+}
+.g-res-tag{
+  font-size:.72rem;padding:.15rem .6rem;border-radius:12px;font-weight:600;
+}
+.tag-loan{background:#e8f0fe;color:#1a73e8;}
+.tag-reg{background:#fce8e6;color:#c5221f;}
+.tag-welfare{background:#e6f4ea;color:#137333;}
+.tag-member{background:#fef7e0;color:#b06000;}
+.tag-general{background:#f1f3f4;color:#5f6368;}
+
+/* Knowledge panel */
+.g-knowledge{
+  background:#fff;border:1px solid var(--border2);border-radius:12px;
+  overflow:hidden;
+}
+.gk-header{
+  background:linear-gradient(135deg,var(--navy-d),var(--navy));
+  padding:1.25rem;text-align:center;
+}
+.gk-header img{height:48px;margin-bottom:.5rem;}
+.gk-header h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:.2rem;}
+.gk-header p{color:rgba(255,255,255,.5);font-size:.78rem;}
+.gk-body{padding:1rem 1.25rem;}
+.gk-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--border2);font-size:.84rem;}
+.gk-row:last-child{border-bottom:none;}
+.gk-label{color:var(--tx3);flex-shrink:0;width:38%;}
+.gk-value{color:var(--tx);font-weight:500;text-align:right;}
+.gk-cta{
+  display:block;margin:1rem 1.25rem 1.25rem;text-align:center;
+  background:var(--navy);color:#fff;font-family:'Sarabun',sans-serif;
+  font-size:.875rem;font-weight:600;padding:.65rem;border-radius:8px;
+  transition:background .15s;
+}
+.gk-cta:hover{background:#162b55;}
+
+/* Related searches */
+.g-related{
+  background:var(--bg2);border-radius:12px;padding:1rem;margin-top:1.5rem;
+}
+.g-rel-title{font-size:.85rem;color:var(--tx3);font-weight:500;margin-bottom:.75rem;}
+.g-rel-list{display:flex;flex-direction:column;gap:0;}
+.g-rel-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.55rem .5rem;border-radius:6px;cursor:pointer;transition:background .15s;
+}
+.g-rel-item:hover{background:#e8eaed;}
+.g-rel-item span{font-size:.9rem;color:var(--tx);display:flex;align-items:center;gap:.6rem;}
+.g-rel-item span::before{content:'🔍';font-size:.75rem;opacity:.5;}
+.g-rel-arrow{color:var(--tx3);font-size:.85rem;}
+
+/* People also ask */
+.g-paa{margin-bottom:1.5rem;}
+.g-paa-title{font-size:.85rem;color:var(--tx3);margin-bottom:.75rem;}
+.paa-item{
+  border:1px solid var(--border2);border-radius:8px;margin-bottom:.5rem;overflow:hidden;
+}
+.paa-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.875rem 1rem;cursor:pointer;font-size:.9rem;color:var(--tx);background:#fff;
+  transition:background .15s;
+}
+.paa-q:hover{background:var(--bg2);}
+.paa-q .paa-chevron{color:var(--tx3);transition:transform .2s;font-size:.85rem;}
+.paa-q.open .paa-chevron{transform:rotate(180deg);}
+.paa-a{
+  display:none;padding:.875rem 1rem;font-size:.875rem;color:var(--tx2);
+  line-height:1.7;border-top:1px solid var(--border2);background:#fff;
+}
+.paa-a strong{color:var(--navy);}
+.paa-item.open .paa-a{display:block;}
+
+/* Stats chips */
+.g-stats-row{
+  display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem;
+}
+.g-stat-chip{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:8px;padding:.5rem .875rem;font-size:.82rem;
+}
+.g-stat-chip .g-stat-val{font-weight:700;color:var(--navy);}
+
+/* Empty state */
+.g-empty{text-align:center;padding:4rem 2rem;}
+.g-empty-icon{font-size:3rem;margin-bottom:.75rem;opacity:.3;}
+.g-empty-title{font-size:1.1rem;color:var(--tx3);}
+.g-empty-sub{font-size:.85rem;color:var(--tx3);margin-top:.4rem;}
+
+/* Responsive */
+@media(max-width:900px){
+  .g-filters{padding-left:1rem;}
+  .g-results-layout{grid-template-columns:1fr;max-width:680px;}
+  .g-results-side{display:none;}
+}
+@media(max-width:600px){
+  .home-logo-text{font-size:1.8rem;}
+  .g-search-top{margin:0 .75rem;}
+  .g-filters{padding-left:.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="homePage">
+  <div class="home-top">
+    <a href="index.html">หน้าหลัก</a>
+    <a href="staff.html">เจ้าหน้าที่</a>
+    <a href="staff.html" class="home-btn-primary">เข้าสู่ระบบ</a>
+  </div>
+
+  <div class="home-logo-wrap">
+    <div class="home-logo">
+      <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA" onerror="this.style.display='none'"/>
+      <div class="home-logo-text">ขสมก. Search</div>
+    </div>
+    <div class="home-tagline">ค้นหาข้อมูลสหกรณ์ออมทรัพย์ — ขับเคลื่อนด้วย AI</div>
+  </div>
+
+  <div class="home-search-wrap">
+    <div class="home-search-pos">
+      <div class="home-search-box" onclick="document.getElementById('homeInput').focus()">
+        <span class="hs-icon">🔍</span>
+        <input id="homeInput" class="hs-input" placeholder="ค้นหาข้อมูลสหกรณ์..."
+          oninput="handleHomeInput(this.value)"
+          onkeydown="if(event.key==='Enter') doSearch(this.value)"
+          autocomplete="off"/>
+        <button class="hs-mic" title="ค้นหาด้วยเสียง">🎤</button>
+      </div>
+      <div class="autocomplete" id="homeAC"></div>
+    </div>
+  </div>
+
+  <div class="home-btns">
+    <button class="g-btn" onclick="doSearch(document.getElementById('homeInput').value)">🔍 ค้นหาสหกรณ์</button>
+    <button class="g-btn" onclick="doSearch('เงินกู้สามัญ วงเงิน เงื่อนไข')">ค้นหาแบบสุ่ม</button>
+  </div>
+
+  <div class="quick-chips">
+    <div class="qchip" onclick="doSearch('เงินกู้สามัญ')">💰 เงินกู้สามัญ</div>
+    <div class="qchip" onclick="doSearch('เงินกู้ฉุกเฉิน')">🆘 เงินกู้ฉุกเฉิน</div>
+    <div class="qchip" onclick="doSearch('สวัสดิการสมาชิก')">❤️ สวัสดิการ</div>
+    <div class="qchip" onclick="doSearch('สมัครสมาชิก คุณสมบัติ')">👥 สมัครสมาชิก</div>
+    <div class="qchip" onclick="doSearch('ดอกเบี้ย')">📈 ดอกเบี้ย</div>
+    <div class="qchip" onclick="doSearch('เงินฝากออมทรัพย์')">🏦 เงินฝาก</div>
+    <div class="qchip" onclick="doSearch('ระเบียบข้อบังคับ')">📋 ระเบียบ</div>
+    <div class="qchip" onclick="doSearch('เงินปันผล')">📊 เงินปันผล</div>
+  </div>
+</div>
+
+<!-- ══ RESULTS PAGE ══ -->
+<div id="resultsPage">
+
+  <!-- Top nav -->
+  <nav class="g-topnav visible" id="gTopnav">
+    <a class="g-logo-sm" href="index.html">
+      <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA" onerror="this.style.display='none'" style="height:32px;"/>
+      <span class="gls-text">ขสมก. Search</span>
+    </a>
+    <div class="g-search-top" style="position:relative">
+      <input id="topInput" style="flex:1;border:none;outline:none;font-family:'Sarabun',sans-serif;font-size:.95rem;color:var(--tx);background:transparent;"
+        oninput="handleTopInput(this.value)"
+        onkeydown="if(event.key==='Enter') doSearch(this.value)"
+        autocomplete="off"/>
+      <div class="gs-icons">
+        <button class="gs-icon-btn" onclick="document.getElementById('topInput').value='';document.getElementById('topInput').focus()" title="ล้าง">✕</button>
+        <div style="width:1px;height:24px;background:var(--border);margin:0 .3rem"></div>
+        <button class="gs-icon-btn" title="ค้นหาด้วยเสียง">🎤</button>
+        <button class="gs-icon-btn" onclick="doSearch(document.getElementById('topInput').value)" title="ค้นหา">🔍</button>
+      </div>
+      <div class="autocomplete" id="topAC"></div>
+    </div>
+    <div class="g-topnav-right">
+      <a href="index.html" style="font-size:.85rem;color:var(--tx2)">หน้าหลัก</a>
+      <div class="g-avatar">ส</div>
+    </div>
+  </nav>
+
+  <!-- Filter tabs -->
+  <div class="g-filters" id="gFilters">
+    <div class="g-filter-tab active" onclick="setFilter('all',this)">🔍 ทั้งหมด</div>
+    <div class="g-filter-tab" onclick="setFilter('loan',this)">💰 เงินกู้</div>
+    <div class="g-filter-tab" onclick="setFilter('savings',this)">🏦 เงินฝาก</div>
+    <div class="g-filter-tab" onclick="setFilter('welfare',this)">❤️ สวัสดิการ</div>
+    <div class="g-filter-tab" onclick="setFilter('member',this)">👥 สมาชิก</div>
+    <div class="g-filter-tab" onclick="setFilter('reg',this)">📋 ระเบียบ</div>
+  </div>
+
+  <!-- Results -->
+  <div class="g-results-layout">
+    <div class="g-results-main" id="gMain"></div>
+    <div class="g-results-side" id="gSide"></div>
+  </div>
+
+</div>
+
+<script>
+// ════ SEARCH DATABASE ════
+const DB = [
+  {
+    id:'loan-emergency',category:'loan',
+    title:'เงินกู้เพื่อเหตุฉุกเฉิน — วงเงินและเงื่อนไข',
+    url:'services.html#emergency',
+    urlLabel:'bmta05-coop.local › services › emergency',
+    snippet:'เงินกู้เพื่อเหตุฉุกเฉิน <em>กู้ได้ไม่เกิน 10,000 บาท</em> ไม่ต้องมีผู้ค้ำประกัน (หากหุ้นสะสมมากกว่ายอดกู้) ผ่อนชำระภายใน 12 งวด อนุมัติรวดเร็ว ภายใน 24 ชั่วโมง',
+    tags:['tag-loan'],tagLabels:['เงินกู้'],
+    keys:['กู้ฉุกเฉิน','เงินกู้ฉุกเฉิน','ฉุกเฉิน','10000'],
+    aiAnswer:'เงินกู้เพื่อเหตุฉุกเฉิน กู้ได้สูงสุด **10,000 บาท** ผ่อนชำระภายใน 12 งวด (ชำระคืนเต็มจำนวนพร้อมดอกเบี้ยภายในวันสิ้นเดือนถัดไป) ไม่ต้องมีผู้ค้ำประกันหากค่าหุ้นสะสมมากกว่าเงินที่กู้ อนุมัติภายใน 24 ชั่วโมง'
+  },
+  {
+    id:'loan-ordinary',category:'loan',
+    title:'เงินกู้สามัญ — วงเงิน เงื่อนไข และผู้ค้ำประกัน',
+    url:'services.html#ordinary',
+    urlLabel:'bmta05-coop.local › services › ordinary-loan',
+    snippet:'เงินกู้สามัญ <em>กู้ได้ไม่เกิน 30 เท่าของเงินเดือน</em> ต้องมีค่าหุ้นสะสมไม่น้อยกว่า 10% ผ่อนชำระสูงสุด 96 งวด อายุงาน 3 เดือน-3 ปี กู้ไม่เกิน 150,000 บาท | 3-5 ปี ไม่เกิน 300,000 บาท | 5 ปีขึ้นไป ไม่เกิน 30 เท่าเงินเดือน',
+    tags:['tag-loan'],tagLabels:['เงินกู้'],
+    keys:['กู้สามัญ','เงินกู้สามัญ','สามัญ','30 เท่า','วงเงิน'],
+    aiAnswer:'เงินกู้สามัญ กู้ได้สูงสุด **30 เท่าของเงินเดือน** โดยต้องมีค่าหุ้นสะสมไม่น้อยกว่า 10% ผ่อนสูงสุด 96 งวด เงื่อนไขตามอายุงาน: (3 เดือน-3 ปี) ≤ 150,000 บาท, (3-5 ปี) ≤ 300,000 บาท, (5 ปีขึ้นไป) ≤ 30 เท่าเงินเดือน'
+  },
+  {
+    id:'loan-special',category:'loan',
+    title:'เงินกู้พิเศษ — วงเงินสูงสุด 100,000 บาท',
+    url:'services.html#special',
+    urlLabel:'bmta05-coop.local › services › special-loan',
+    snippet:'เงินกู้พิเศษกู้ได้สูงสุด <em>100,000 บาท</em> แบ่ง 2 ระดับ: 10,000-50,000 บาท ต้องมีผู้ค้ำ 1 คน หุ้นผู้ค้ำ ≥10,000 บาท ผ่อน 18 งวด | 50,001-100,000 บาท ต้องมีผู้ค้ำ 2 คน หุ้น ≥15,000 บาท ผ่อน 24 งวด',
+    tags:['tag-loan'],tagLabels:['เงินกู้'],
+    keys:['กู้พิเศษ','เงินกู้พิเศษ','พิเศษ','100000'],
+    aiAnswer:'เงินกู้พิเศษ กู้ได้สูงสุด **100,000 บาท** แบ่งเป็น 2 ระดับตามวงเงิน: ระดับ 1 (10,000-50,000 บาท) ค้ำ 1 คน หุ้นค้ำ ≥10,000 บาท ผ่อน ≤18 งวด | ระดับ 2 (50,001-100,000 บาท) ค้ำ 2 คน หุ้นค้ำ ≥15,000 บาท ผ่อน ≤24 งวด'
+  },
+  {
+    id:'interest',category:'loan',
+    title:'อัตราดอกเบี้ยเงินกู้ทุกประเภท — สหกรณ์ ขสมก.',
+    url:'services.html#interest',
+    urlLabel:'bmta05-coop.local › services › interest-rates',
+    snippet:'อัตราดอกเบี้ยเงินกู้สูงสุดไม่เกิน <em>12% ต่อปี</em> | เงินกู้ซ่อมบ้าน 2.4% ต่อปี | ปรับโครงสร้างหนี้ผู้ค้ำประกัน 9% ต่อปี ประกาศเป็นคราวๆ ไปตามมติคณะกรรมการ',
+    tags:['tag-loan'],tagLabels:['เงินกู้'],
+    keys:['ดอกเบี้ย','อัตราดอกเบี้ย','12%','interest'],
+    aiAnswer:'อัตราดอกเบี้ยเงินกู้ประจำปีปัจจุบัน: เงินกู้ทั่วไป **ไม่เกิน 12% ต่อปี** | เงินกู้ซ่อมแซมที่อยู่อาศัย **2.4% ต่อปี** | ปรับโครงสร้างหนี้ส่วนผู้ค้ำ **9% ต่อปี**'
+  },
+  {
+    id:'savings-special',category:'savings',
+    title:'เงินฝากออมทรัพย์พิเศษสำหรับสมาชิก',
+    url:'services.html#savings',
+    urlLabel:'bmta05-coop.local › services › special-savings',
+    snippet:'เงินฝากออมทรัพย์พิเศษ เปิดบัญชีขั้นต่ำ <em>100,000 บาท</em> ยอดรวมสูงสุด 10,000,000 บาท ถอนขั้นต่ำ 100,000 บาท ถอนฟรี 1 ครั้ง/เดือน ดอกเบี้ยคำนวณรายวันทบต้นปลายปี',
+    tags:['tag-general'],tagLabels:['เงินฝาก'],
+    keys:['เงินฝาก','ออมทรัพย์พิเศษ','ฝากเงิน','savings'],
+    aiAnswer:'เงินฝากออมทรัพย์พิเศษ: เปิดบัญชีขั้นต่ำ **100,000 บาท** | ยอดรวมสูงสุด **10,000,000 บาท** | ถอนขั้นต่ำ 100,000 บาท/ครั้ง | ถอนฟรี 1 ครั้ง/เดือน | ดอกเบี้ยคำนวณรายวัน ทบต้นปลายปี'
+  },
+  {
+    id:'welfare-death',category:'welfare',
+    title:'เงินสงเคราะห์กรณีสมาชิกเสียชีวิต',
+    url:'services.html#welfare',
+    urlLabel:'bmta05-coop.local › services › welfare',
+    snippet:'สมาชิก 2-5 ปี รับ <em>10,000 บาท</em> | สมาชิก 5 ปีขึ้นไป รับ <em>20,000 บาท</em> ต้องยื่นเอกสารภายใน 30 วัน รับเงินสงเคราะห์ค่าปลงศพบิดามารดา 3,000 บาท/คน',
+    tags:['tag-welfare'],tagLabels:['สวัสดิการ'],
+    keys:['สงเคราะห์','เสียชีวิต','ตาย','สวัสดิการ'],
+    aiAnswer:'เงินสงเคราะห์กรณีสมาชิกเสียชีวิต: สมาชิก 2-5 ปี รับ **10,000 บาท** | สมาชิก 5 ปีขึ้นไป รับ **20,000 บาท** ต้องยื่นภายใน 30 วันนับจากวันเสียชีวิต นอกจากนี้ยังมีเงินสงเคราะห์ค่าปลงศพบิดามารดา 3,000 บาท/คน'
+  },
+  {
+    id:'welfare-medical',category:'welfare',
+    title:'สวัสดิการค่ารักษาพยาบาล — เงื่อนไขและอัตรา',
+    url:'services.html#medical',
+    urlLabel:'bmta05-coop.local › services › medical',
+    snippet:'ผู้ป่วยนอก: <em>ครั้งละไม่เกิน 2,000 บาท ปีละ 15 ครั้ง</em> | ผู้ป่วยใน: ไม่เกิน 50,000 บาท (กรณีฉุกเฉินไม่เกิน 100,000 บาท) ค่าห้องพักไม่เกินวันละ 2,500 บาท',
+    tags:['tag-welfare'],tagLabels:['สวัสดิการ'],
+    keys:['ค่ารักษา','พยาบาล','รักษา','medical','ผู้ป่วย'],
+    aiAnswer:'สวัสดิการค่ารักษาพยาบาล: ผู้ป่วยนอก **ครั้งละ ≤2,000 บาท ปีละ ≤15 ครั้ง** | ผู้ป่วยใน **≤50,000 บาท** (ฉุกเฉิน ≤100,000 บาท) | ค่าห้องพัก **≤2,500 บาท/วัน**'
+  },
+  {
+    id:'member-qualify',category:'member',
+    title:'คุณสมบัติการสมัครสมาชิกสหกรณ์ออมทรัพย์ ขสมก.',
+    url:'contact.html',
+    urlLabel:'bmta05-coop.local › contact › apply',
+    snippet:'ผู้มีสิทธิสมัคร: <em>พนักงาน/ลูกจ้างประจำ ขสมก.</em> | เจ้าหน้าที่สหกรณ์ฯ | ผู้เกษียณอายุจาก ขสมก. ค่าธรรมเนียมแรกเข้า 10 บาท (ไม่คืน) หุ้นราคาหุ้นละ 10 บาท',
+    tags:['tag-member'],tagLabels:['สมาชิก'],
+    keys:['สมัครสมาชิก','คุณสมบัติ','สมาชิก','เข้าเป็นสมาชิก','ใครสมัครได้'],
+    aiAnswer:'คุณสมบัติสมัครสมาชิก: ต้องเป็น **พนักงาน/ลูกจ้างประจำ ขสมก.**, เจ้าหน้าที่สหกรณ์ฯ หรือผู้เกษียณอายุจาก ขสมก. ค่าธรรมเนียมแรกเข้า **10 บาท** (ไม่คืน) | ราคาหุ้น 10 บาท/หุ้น'
+  },
+  {
+    id:'associate-member',category:'member',
+    title:'สมาชิกสมทบ — คุณสมบัติ สิทธิ และข้อจำกัด',
+    url:'contact.html#associate',
+    urlLabel:'bmta05-coop.local › contact › associate',
+    snippet:'สมาชิกสมทบ คือ <em>บิดา มารดา สามี ภรรยา หรือบุตรที่บรรลุนิติภาวะ</em>ของสมาชิก ถือหุ้นได้สูงสุด 1,000,000 บาท ซื้อเดือนละไม่เกิน 10,000 บาท กู้ได้ไม่เกิน 80% ของมูลค่าหุ้น',
+    tags:['tag-member'],tagLabels:['สมาชิก'],
+    keys:['สมาชิกสมทบ','สมทบ','ครอบครัวสมาชิก'],
+    aiAnswer:'สมาชิกสมทบ คือ **บิดา มารดา สามี ภรรยา หรือบุตรที่บรรลุนิติภาวะ** ของสมาชิก | ถือหุ้นได้สูงสุด **1,000,000 บาท** | ซื้อเดือนละ ≤10,000 บาท | กู้เงินได้ไม่เกิน **80%** ของมูลค่าหุ้น | ไม่มีสิทธิออกเสียงหรือเลือกตั้งกรรมการ'
+  },
+  {
+    id:'reg-main',category:'reg',
+    title:'ข้อบังคับสหกรณ์ออมทรัพย์ ขสมก. พ.ศ. 2563',
+    url:'regulations.html',
+    urlLabel:'bmta05-coop.local › regulations › bylaws-2563',
+    snippet:'ข้อบังคับหลักของสหกรณ์ออมทรัพย์องค์การขนส่งมวลชนกรุงเทพ จำกัด แก้ไขล่าสุดปี 2567 ครอบคลุม <em>หมวดสมาชิก เงินกู้ เงินฝาก การประชุม คณะกรรมการ</em> และการจัดสรรกำไรสุทธิ',
+    tags:['tag-reg'],tagLabels:['ระเบียบ'],
+    keys:['ระเบียบ','ข้อบังคับ','กฎ','ประกาศ','regulations'],
+    aiAnswer:null
+  },
+  {
+    id:'dividend',category:'general',
+    title:'เงินปันผลและเงินเฉลี่ยคืน — วิธีคำนวณและรับเงิน',
+    url:'shares.html#dividend',
+    urlLabel:'bmta05-coop.local › shares › dividend',
+    snippet:'กำไรสุทธิประจำปีจัดสรรตามลำดับ: ทุนสำรอง ≥10% → ค่าบำรุงสันนิบาตฯ → <em>เงินปันผลตามหุ้น</em> → เงินเฉลี่ยคืนตามส่วนธุรกิจ → โบนัสกรรมการ/เจ้าหน้าที่ ≤10% → ทุนสวัสดิการ ≤10%',
+    tags:['tag-general'],tagLabels:['หุ้น'],
+    keys:['ปันผล','เงินปันผล','เฉลี่ยคืน','กำไร','dividend'],
+    aiAnswer:'การจัดสรรกำไรสุทธิประจำปี: 1.ทุนสำรอง ≥10%, 2.ค่าบำรุงสันนิบาตสหกรณ์ฯ, 3.**เงินปันผลตามหุ้น**, 4.**เงินเฉลี่ยคืน**ตามส่วนธุรกิจ, 5.โบนัสกรรมการ/เจ้าหน้าที่ ≤10%, 6.ทุนสวัสดิการสมาชิก ≤10%'
+  },
+  {
+    id:'restructure',category:'loan',
+    title:'การปรับโครงสร้างหนี้สำหรับสมาชิก — พ.ศ. 2567',
+    url:'regulations.html#restructure',
+    urlLabel:'bmta05-coop.local › regulations › debt-restructure',
+    snippet:'สมาชิกที่มีภาระหนี้หนักสามารถขอปรับโครงสร้างหนี้ได้ โดยต้อง<em>ชำระหนี้มาแล้วไม่น้อยกว่า 12 งวด</em> ขยายงวดชำระได้ไม่เกิน 120 งวด หรือจนถึงอายุ 60 ปีบริบูรณ์ ดอกเบี้ยผู้ค้ำ 9% ต่อปี',
+    tags:['tag-loan'],tagLabels:['เงินกู้'],
+    keys:['ปรับโครงสร้างหนี้','โครงสร้างหนี้','หนี้','ปรับหนี้'],
+    aiAnswer:null
+  }
+];
+
+const SUGGEST = [
+  'เงินกู้สามัญ วงเงินสูงสุด','เงินกู้ฉุกเฉิน อนุมัติ 24 ชั่วโมง',
+  'สมัครสมาชิกสหกรณ์','ดอกเบี้ยเงินกู้ 2568','เงินฝากออมทรัพย์พิเศษ',
+  'สวัสดิการค่ารักษาพยาบาล','เงินปันผลประจำปี','สมาชิกสมทบคือใคร',
+  'ค่าธรรมเนียมแรกเข้า','วงเงินกู้พิเศษ 100,000','ปรับโครงสร้างหนี้','ระเบียบเงินกู้พ.ศ.2568'
+];
+
+let currentQuery = '';
+let currentFilter = 'all';
+
+// ════ SEARCH LOGIC ════
+function search(q, filter='all') {
+  if (!q.trim()) return [];
+  const lower = q.toLowerCase();
+  return DB.filter(item => {
+    const matchFilter = filter === 'all' || item.category === filter;
+    const matchText = item.keys.some(k => lower.includes(k.toLowerCase()))
+      || item.title.toLowerCase().includes(lower)
+      || item.snippet.replace(/<[^>]+>/g,'').toLowerCase().includes(lower);
+    return matchFilter && matchText;
+  });
+}
+
+function getAiAnswer(q, results) {
+  const lower = q.toLowerCase();
+  for (const r of results) {
+    if (r.aiAnswer) return { answer: r.aiAnswer, source: r.title, url: r.url };
+  }
+  return null;
+}
+
+function doSearch(q) {
+  q = q.trim();
+  if (!q) return;
+  currentQuery = q;
+  document.getElementById('topInput').value = q;
+  document.getElementById('homeInput').value = q;
+  closeAC();
+
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('resultsPage').style.display = 'block';
+
+  renderResults(q, currentFilter);
+}
+
+function renderResults(q, filter) {
+  const results = search(q, filter);
+  const main = document.getElementById('gMain');
+  const side = document.getElementById('gSide');
+
+  // Count
+  let html = `<div class="g-result-count">ผลการค้นหา <strong>${results.length}</strong> รายการสำหรับ "<strong>${q}</strong>"</div>`;
+
+  // AI Overview
+  const ai = getAiAnswer(q, results);
+  if (ai) {
+    const formattedAnswer = ai.answer
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    html += `
+      <div class="ai-overview">
+        <div class="ai-ov-header">
+          <span class="ai-chip">✨ AI</span>
+          <span>ภาพรวมจาก AI</span>
+        </div>
+        <div class="ai-ov-answer">${formattedAnswer}</div>
+        <div class="ai-ov-sources">
+          <div class="ai-src" onclick="window.location='${ai.url}'">
+            <div style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#3b6dc4);flex-shrink:0"></div>
+            <span>${ai.source}</span>
+          </div>
+          <div class="ai-src" onclick="window.location='regulations.html'">📋 ระเบียบข้อบังคับ</div>
+        </div>
+      </div>`;
+  }
+
+  // People also ask
+  const paaItems = getPAA(q);
+  if (paaItems.length) {
+    html += `<div class="g-paa">
+      <div class="g-paa-title">ผู้คนยังถามเกี่ยวกับ</div>`;
+    paaItems.forEach(p => {
+      html += `<div class="paa-item" onclick="togglePAA(this)">
+        <div class="paa-q">
+          <span>${p.q}</span>
+          <span class="paa-chevron">▾</span>
+        </div>
+        <div class="paa-a">${p.a.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  // Results
+  if (results.length === 0) {
+    html += `<div class="g-empty">
+      <div class="g-empty-icon">🔍</div>
+      <div class="g-empty-title">ไม่พบผลการค้นหาสำหรับ "${q}"</div>
+      <div class="g-empty-sub">ลองค้นหาด้วยคำอื่น หรือดูระเบียบที่ <a href="regulations.html" style="color:var(--blue)">หน้าระเบียบ</a></div>
+    </div>`;
+  } else {
+    results.forEach(r => {
+      const tags = r.tags.map((t,i) => `<span class="g-res-tag ${t}">${r.tagLabels[i]}</span>`).join('');
+      html += `
+        <div class="g-result">
+          <div class="g-res-source">
+            <div class="g-res-favicon">${r.tagLabels[0][0]}</div>
+            <span class="g-res-url">${r.urlLabel}</span>
+          </div>
+          <div class="g-res-title" onclick="window.location='${r.url}'">${r.title}</div>
+          <div class="g-res-snippet">${r.snippet}</div>
+          <div class="g-res-meta">${tags}</div>
+        </div>`;
+    });
+  }
+
+  // Related searches
+  const related = getRelated(q);
+  if (related.length) {
+    html += `<div class="g-related">
+      <div class="g-rel-title">การค้นหาที่เกี่ยวข้อง</div>
+      <div class="g-rel-list">
+        ${related.map(r => `
+          <div class="g-rel-item" onclick="doSearch('${r}')">
+            <span>${r}</span>
+            <span class="g-rel-arrow">↗</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  main.innerHTML = html;
+
+  // Knowledge panel
+  side.innerHTML = `
+    <div class="g-knowledge">
+      <div class="gk-header">
+        <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA" onerror="this.style.display='none'"/>
+        <h3>สหกรณ์ออมทรัพย์ ขสมก.</h3>
+        <p>สหกรณ์ออมทรัพย์ประเภทออมทรัพย์</p>
+      </div>
+      <div class="gk-body">
+        <div class="gk-row"><span class="gk-label">ก่อตั้ง</span><span class="gk-value">30+ ปี</span></div>
+        <div class="gk-row"><span class="gk-label">สมาชิก</span><span class="gk-value">12,500+ คน</span></div>
+        <div class="gk-row"><span class="gk-label">ทุนเรือนหุ้น</span><span class="gk-value">450 ล้านบาท</span></div>
+        <div class="gk-row"><span class="gk-label">โทรศัพท์</span><span class="gk-value">02-197-6690</span></div>
+        <div class="gk-row"><span class="gk-label">LINE</span><span class="gk-value">@BMTA05</span></div>
+        <div class="gk-row"><span class="gk-label">เวลาทำการ</span><span class="gk-value">จ–ศ 08:30–16:30</span></div>
+      </div>
+      <a href="contact.html" class="gk-cta">ติดต่อสหกรณ์ →</a>
+    </div>
+    <div class="g-stats-row" style="margin-top:1rem">
+      <div class="g-stat-chip">💰 <span>กู้ฉุกเฉิน</span><span class="g-stat-val">10,000</span></div>
+      <div class="g-stat-chip">📈 <span>ดอกเบี้ย</span><span class="g-stat-val">≤12%</span></div>
+    </div>`;
+}
+
+function getPAA(q) {
+  const all = [
+    { q:'เงินกู้สามัญกู้ได้สูงสุดเท่าไร?', a:'เงินกู้สามัญ กู้ได้สูงสุด **30 เท่าของเงินเดือน** โดยต้องมีค่าหุ้นสะสมไม่น้อยกว่า 10% ของจำนวนเงินที่ขอกู้' },
+    { q:'กู้เงินฉุกเฉินอนุมัตินานแค่ไหน?', a:'เงินกู้เพื่อเหตุฉุกเฉิน อนุมัติภายใน **24 ชั่วโมง** วงเงินไม่เกิน 10,000 บาท ผ่อนชำระภายใน 12 งวด' },
+    { q:'สมาชิกสมทบกู้เงินได้ไหม?', a:'สมาชิกสมทบมีสิทธิ์กู้เงินจากสหกรณ์ได้ **ไม่เกิน 80%** ของมูลค่าหุ้นของสมาชิกสมทบรายนั้นๆ' },
+    { q:'ค่าธรรมเนียมแรกเข้าสมาชิกเท่าไร?', a:'ค่าธรรมเนียมแรกเข้าสมาชิกคือ **10 บาท** และเป็นรายได้ของสหกรณ์ ไม่สามารถเรียกคืนได้' },
+    { q:'เงินปันผลคำนวณอย่างไร?', a:'เงินปันผลคำนวณตามมูลค่าหุ้นที่ชำระแล้ว ตามส่วนแห่งระยะเวลา ไม่เกินอัตราที่กำหนดในกฎกระทรวง ประกาศทุกสิ้นปีทางบัญชี (31 ธ.ค.)' },
+  ];
+  const lower = q.toLowerCase();
+  const relevant = all.filter(p =>
+    p.q.toLowerCase().includes(lower.split(' ')[0]) ||
+    lower.includes('กู้') && p.q.includes('กู้') ||
+    lower.includes('สมาชิก') && p.q.includes('สมาชิก') ||
+    lower.includes('ดอกเบี้ย') && p.q.includes('ดอกเบี้ย')
+  );
+  return relevant.slice(0, 3).length ? relevant.slice(0, 3) : all.slice(0, 2);
+}
+
+function getRelated(q) {
+  const lower = q.toLowerCase();
+  return SUGGEST.filter(s => !s.toLowerCase().includes(lower)).slice(0,6);
+}
+
+function setFilter(filter, el) {
+  currentFilter = filter;
+  document.querySelectorAll('.g-filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderResults(currentQuery, filter);
+}
+
+function togglePAA(item) {
+  item.classList.toggle('open');
+  item.querySelector('.paa-q').classList.toggle('open');
+}
+
+// ════ AUTOCOMPLETE ════
+function handleHomeInput(v) {
+  showAC('homeAC', v, 'homeInput');
+}
+function handleTopInput(v) {
+  showAC('topAC', v, 'topInput');
+}
+
+function showAC(containerId, v, inputId) {
+  const ac = document.getElementById(containerId);
+  if (!v.trim()) { ac.classList.remove('show'); return; }
+  const matches = SUGGEST.filter(s => s.toLowerCase().includes(v.toLowerCase())).slice(0,6);
+  if (!matches.length) { ac.classList.remove('show'); return; }
+  ac.innerHTML = matches.map(m => {
+    const hi = m.replace(new RegExp(v,'gi'), x => `<span class="ac-bold">${x}</span>`);
+    return `<div class="ac-item" onclick="doSearch('${m}')"><span class="ac-icon">🔍</span><span>${hi}</span></div>`;
+  }).join('');
+  ac.classList.add('show');
+}
+
+function closeAC() {
+  document.querySelectorAll('.autocomplete').forEach(a => a.classList.remove('show'));
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.home-search-pos') && !e.target.closest('.g-search-top')) closeAC();
+});
+
+// keyboard nav
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAC();
+});
+
+// ── Auto-search from URL param (?q=...)
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if(q){
+    document.getElementById('homeInput').value = q;
+    // slight delay so DB is ready
+    setTimeout(()=> doSearch(q), 50);
+  }
+})();
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "สหกรณ์ออมทรัพย์ ขสมก.",
+  "short_name": "ขสมก. สหกรณ์",
+  "description": "บริการสินเชื่อ เงินฝาก และสวัสดิการครบวงจร สำหรับสมาชิก ขสมก.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08152c",
+  "theme_color": "#f0a500",
+  "lang": "th",
+  "categories": ["finance", "business"],
+  "icons": [
+    { "src": "images/icon-72.png",   "sizes": "72x72",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-96.png",   "sizes": "96x96",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-128.png",  "sizes": "128x128", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-144.png",  "sizes": "144x144", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-152.png",  "sizes": "152x152", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-192.png",  "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-384.png",  "sizes": "384x384", "type": "image/png", "purpose": "any maskable" },
+    { "src": "images/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "images/screen-mobile.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow" },
+    { "src": "images/screen-wide.png",   "sizes": "1280x800", "type": "image/png", "form_factor": "wide" }
+  ],
+  "shortcuts": [
+    { "name": "AI ค้นหา", "short_name": "ค้นหา", "url": "/claude-guide.html", "icons": [{"src": "images/icon-96.png", "sizes": "96x96"}] },
+    { "name": "Fino AI", "short_name": "Fino", "url": "/fino.html", "icons": [{"src": "images/icon-96.png", "sizes": "96x96"}] },
+    { "name": "บริการเงินกู้", "short_name": "เงินกู้", "url": "/services.html", "icons": [{"src": "images/icon-96.png", "sizes": "96x96"}] }
+  ]
+}

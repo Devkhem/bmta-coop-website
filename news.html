@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข่าวสาร — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .news-filter { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn { padding:.4rem 1.1rem; border-radius:50px; font-size:.875rem; font-weight:600; border:1.5px solid var(--border); background:var(--bg-card); color:var(--text-muted); cursor:pointer; transition:all .2s; font-family:'Sarabun',sans-serif; }
+    .filter-btn:hover, .filter-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .news-list { display:flex; flex-direction:column; gap:1.5rem; }
+    .news-list-item { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; display:flex; transition:all .2s; }
+    .news-list-item:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+    .news-list-img { width:200px; flex-shrink:0; background:linear-gradient(135deg,var(--primary),var(--primary-light)); display:flex; align-items:center; justify-content:center; font-size:3.5rem; }
+    .news-list-body { padding:1.5rem; flex:1; }
+    .news-list-body .news-cat { font-size:.75rem; font-weight:600; color:var(--primary-light); margin-bottom:.5rem; }
+    .news-list-body h3 { font-size:1.1rem; font-weight:700; margin-bottom:.5rem; color:var(--text); line-height:1.5; }
+    .news-list-body p { font-size:.875rem; color:var(--text-muted); line-height:1.7; margin-bottom:1rem; }
+    .news-list-body .news-meta { display:flex; gap:1.5rem; font-size:.8rem; color:var(--text-muted); }
+    .sidebar { display:flex; flex-direction:column; gap:1.5rem; }
+    .sidebar-card { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); padding:1.5rem; }
+    .sidebar-card h4 { font-size:1rem; font-weight:700; color:var(--primary-dark); margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid var(--border); }
+    .sidebar-news-item { display:flex; gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--border); }
+    .sidebar-news-item:last-child { border-bottom:none; padding-bottom:0; }
+    .sidebar-news-item .sni-num { font-weight:800; color:var(--border); font-size:1.25rem; min-width:28px; }
+    .sidebar-news-item h5 { font-size:.825rem; font-weight:600; line-height:1.5; margin-bottom:.25rem; }
+    .sidebar-news-item span { font-size:.75rem; color:var(--text-muted); }
+    .news-main-grid { display:grid; grid-template-columns:1fr 320px; gap:2rem; align-items:start; }
+    @media(max-width:900px){ .news-main-grid{grid-template-columns:1fr;} .news-list-img{width:120px;font-size:2.5rem;} }
+    @media(max-width:600px){ .news-list-img{display:none;} }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html" class="active">ข่าวสาร</a></li>
+        <li><a href="daily-news.html">ข่าวรายวัน</a></li>
+        <li><a href="activities.html">กิจกรรม</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="shares.html">หุ้น</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>📰 ข่าวสาร</h2>
+  <p>ข่าวสารประกาศ และความเคลื่อนไหวของสหกรณ์</p>
+  <div class="breadcrumb">
+    <a href="index.html">หน้าแรก</a> › <span>ข่าวสาร</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="news-filter">
+      <button class="filter-btn active">ทั้งหมด</button>
+      <button class="filter-btn">ประกาศ</button>
+      <button class="filter-btn">สวัสดิการ</button>
+      <button class="filter-btn">กิจกรรม</button>
+      <button class="filter-btn">การเงิน</button>
+      <button class="filter-btn">ผลการดำเนินงาน</button>
+    </div>
+
+    <div class="news-main-grid">
+      <div class="news-list">
+
+        <a href="https://bmta05.com/%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b8%97%e0%b8%b2%e0%b8%87%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%95%e0%b8%b4%e0%b8%94%e0%b8%95%e0%b9%88%e0%b8%ad/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#0e1f40,#1e3a6e)">📣</div>
+          <div class="news-list-body">
+            <div class="news-cat">ข่าวสารสหกรณ์</div>
+            <h3>ช่องทางการติดต่อสหกรณ์ออมทรัพย์ ขสมก.</h3>
+            <p>ข้อมูลช่องทางการติดต่อและการให้บริการสมาชิกทุกประเภท พร้อมเบอร์โทรและช่องทางออนไลน์ที่อัปเดตล่าสุด</p>
+            <div class="news-meta"><span>📅 7 พ.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%9c%e0%b8%b9%e0%b9%89%e0%b9%84%e0%b8%94%e0%b9%89%e0%b8%a3%e0%b8%b1%e0%b8%9a%e0%b8%97%e0%b8%b8%e0%b8%99%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%a8%e0%b8%b6%e0%b8%81%e0%b8%a9%e0%b8%b2%e0%b8%9a%e0%b8%b8/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#059669,#10b981)">🎓</div>
+          <div class="news-list-body">
+            <div class="news-cat">สวัสดิการ</div>
+            <h3>รายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก</h3>
+            <p>ประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิกประจำปี สำหรับทุกระดับชั้นตั้งแต่อนุบาลถึงอุดมศึกษา</p>
+            <div class="news-meta"><span>📅 4 มี.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%9b%e0%b8%a3%e0%b8%b0%e0%b8%8a%e0%b8%b2%e0%b8%aa%e0%b8%b1%e0%b8%a1%e0%b8%9e%e0%b8%b1%e0%b8%99%e0%b8%98%e0%b9%8c-%e0%b9%80%e0%b8%a1-%e0%b8%a2-2569/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#78350f,#92400e)">📰</div>
+          <div class="news-list-body">
+            <div class="news-cat">ประชาสัมพันธ์</div>
+            <h3>ประชาสัมพันธ์ เมษายน 2569</h3>
+            <p>ข่าวประชาสัมพันธ์และกิจกรรมของสหกรณ์ออมทรัพย์ ขสมก. ประจำเดือนเมษายน 2569</p>
+            <div class="news-meta"><span>📅 20 ม.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%a3%e0%b9%88%e0%b8%a7%e0%b8%a1%e0%b9%81%e0%b8%aa%e0%b8%94%e0%b8%87%e0%b8%84%e0%b8%a7%e0%b8%b2%e0%b8%a1%e0%b8%a2%e0%b8%b4%e0%b8%99%e0%b8%94%e0%b8%b5%e0%b8%81%e0%b8%b1%e0%b8%9a%e0%b8%81%e0%b8%a3/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">🤝</div>
+          <div class="news-list-body">
+            <div class="news-cat">กิจกรรม</div>
+            <h3>ร่วมแสดงความยินดีกับกรรมการสหกรณ์</h3>
+            <p>สหกรณ์ออมทรัพย์ ขสมก. ร่วมแสดงความยินดีกับคณะกรรมการสหกรณ์ในโอกาสพิเศษ</p>
+            <div class="news-meta"><span>📅 12 พ.ย. 2568</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%aa%e0%b8%ab%e0%b8%81%e0%b8%a3%e0%b8%93%e0%b9%8c%e0%b8%af05-%e0%b9%83%e0%b8%ab%e0%b9%89%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%95%e0%b9%89%e0%b8%ad%e0%b8%99%e0%b8%a3%e0%b8%b1%e0%b8%9a%e0%b8%9c/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)">🏛️</div>
+          <div class="news-list-body">
+            <div class="news-cat">กิจกรรม</div>
+            <h3>สหกรณ์ฯ 05 ให้การต้อนรับผู้แทนสหกรณ์จังหวัดนนทบุรี</h3>
+            <p>สหกรณ์ออมทรัพย์ ขสมก. ให้การต้อนรับคณะผู้แทนสหกรณ์ออมทรัพย์จังหวัดนนทบุรีในการศึกษาดูงาน</p>
+            <div class="news-meta"><span>📅 26 มิ.ย. 2568</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%9b%e0%b8%a3%e0%b8%b0%e0%b8%a1%e0%b8%a7%e0%b8%a5%e0%b8%a0%e0%b8%b2%e0%b8%9e-%e0%b8%aa%e0%b8%b2%e0%b8%99%e0%b8%aa%e0%b8%b1%e0%b8%a1%e0%b8%9e%e0%b8%b1%e0%b8%99%e0%b8%98%e0%b9%8c%e0%b8%aa%e0%b8%a1/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#be185d,#ec4899)">📸</div>
+          <div class="news-list-body">
+            <div class="news-cat">กิจกรรม</div>
+            <h3>ประมวลภาพ สานสัมพันธ์สมาชิก ครั้งที่ 4/2568</h3>
+            <p>ประมวลภาพกิจกรรมสานสัมพันธ์สมาชิก วันที่ 21-22 มิถุนายน 2568 เต็มไปด้วยรอยยิ้มและความสุข</p>
+            <div class="news-meta"><span>📅 23 มิ.ย. 2568</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+        <a href="https://bmta05.com/%e0%b8%a7%e0%b8%b2%e0%b8%a3%e0%b8%aa%e0%b8%b2%e0%b8%a3%e0%b8%82%e0%b9%88%e0%b8%b2%e0%b8%a7-05/" target="_blank" class="news-list-item">
+          <div class="news-list-img" style="background:linear-gradient(135deg,#d97706,#f59e0b)">📄</div>
+          <div class="news-list-body">
+            <div class="news-cat">วารสาร</div>
+            <h3>วารสารข่าว สหกรณ์ฯ 05 มิถุนายน 2568</h3>
+            <p>วารสารข่าวประจำเดือนมิถุนายน 2568 รวมข่าวสาร กิจกรรม และประกาศสำคัญของสหกรณ์</p>
+            <div class="news-meta"><span>📅 12 มิ.ย. 2568</span><span>🔗 bmta05.com</span></div>
+          </div>
+        </a>
+
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h4>📌 ข่าวยอดนิยม</h4>
+          <div class="sidebar-news-item">
+            <span class="sni-num">01</span>
+            <div><h5>ประกาศผลการเลือกตั้งคณะกรรมการชุดใหม่</h5><span>📅 15 มี.ค. 2568</span></div>
+          </div>
+          <div class="sidebar-news-item">
+            <span class="sni-num">02</span>
+            <div><h5>โครงการเงินกู้เพื่อที่อยู่อาศัย 2568</h5><span>📅 5 เม.ย. 2568</span></div>
+          </div>
+          <div class="sidebar-news-item">
+            <span class="sni-num">03</span>
+            <div><h5>ผลการดำเนินงานประจำปี 2567</h5><span>📅 10 ก.พ. 2568</span></div>
+          </div>
+          <div class="sidebar-news-item">
+            <span class="sni-num">04</span>
+            <div><h5>สิทธิประโยชน์สมาชิกใหม่ประจำปี 2568</h5><span>📅 1 ม.ค. 2568</span></div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h4>🏷️ หมวดหมู่</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+            <a href="#" style="background:rgba(30,58,138,.08);color:var(--primary);padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600">ประกาศ (12)</a>
+            <a href="#" style="background:rgba(30,58,138,.08);color:var(--primary);padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600">สวัสดิการ (8)</a>
+            <a href="#" style="background:rgba(30,58,138,.08);color:var(--primary);padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600">กิจกรรม (15)</a>
+            <a href="#" style="background:rgba(30,58,138,.08);color:var(--primary);padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600">การเงิน (6)</a>
+            <a href="#" style="background:rgba(30,58,138,.08);color:var(--primary);padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:600">ผลการดำเนินงาน (4)</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div>
+      <p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p>
+    </div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

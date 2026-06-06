@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMTA Rewards — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#080c14;
+  --ink2:#0d1526;
+  --gold:#d4a017;
+  --gold-light:#f5c842;
+  --gold-pale:#f9e89a;
+  --white:#ffffff;
+  --offwhite:#f0ece3;
+  --muted:#6b7280;
+  --line:rgba(212,160,23,.18);
+  --glass:rgba(255,255,255,.04);
+  --glass-border:rgba(212,160,23,.15);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sarabun',sans-serif;
+  background:var(--ink);
+  color:var(--offwhite);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ── CURSOR GLOW ── */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,160,23,.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+  transform:translate(-50%,-50%);transition:opacity .3s;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1;opacity:.4;
+}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,12,20,.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo img{height:36px;filter:brightness(1.1)}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--gold-light);letter-spacing:.5px;line-height:1.3}
+.logo-text small{display:block;font-family:'Sarabun',sans-serif;font-size:.65rem;font-weight:400;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.nav-back{
+  display:flex;align-items:center;gap:8px;
+  color:var(--muted);font-size:.82rem;letter-spacing:.5px;
+  text-decoration:none;transition:.3s;
+  border:1px solid rgba(255,255,255,.08);
+  padding:8px 18px;border-radius:2px;
+}
+.nav-back:hover{color:var(--gold-light);border-color:var(--line)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:120px 40px 60px;
+  text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,rgba(212,160,23,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%,rgba(212,160,23,.06) 0%,transparent 50%),
+    linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%);
+}
+#starCanvas{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+  border:1px solid var(--line);
+  padding:6px 18px;border-radius:2px;margin-bottom:32px;
+  background:rgba(212,160,23,.06);
+  opacity:0;animation:fadeUp .8s .2s ease forwards;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';width:20px;height:1px;background:var(--gold);opacity:.6;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,9vw,8rem);
+  font-weight:700;line-height:.95;
+  color:var(--white);
+  opacity:0;animation:fadeUp .9s .4s ease forwards;
+}
+.hero-title .gold{
+  color:transparent;
+  -webkit-text-stroke:1px var(--gold);
+  text-stroke:1px var(--gold);
+  display:block;
+}
+.hero-title .filled{
+  display:block;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold),#b8860b);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  margin-top:24px;color:var(--muted);font-size:1rem;letter-spacing:1px;
+  opacity:0;animation:fadeUp .9s .6s ease forwards;
+}
+.points-pill{
+  display:inline-flex;align-items:center;gap:16px;
+  margin-top:40px;
+  border:1px solid var(--line);
+  padding:18px 36px;border-radius:3px;
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  opacity:0;animation:fadeUp .9s .8s ease forwards;
+}
+.points-pill .label{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.points-pill .num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;
+}
+.points-pill .unit{font-size:.82rem;color:var(--gold);letter-spacing:2px}
+.divider-v{width:1px;height:50px;background:var(--line)}
+.tier-pill{
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(212,160,23,.12);
+  border:1px solid rgba(212,160,23,.25);
+  padding:6px 14px;border-radius:2px;color:var(--gold-light)
+}
+
+/* ── SECTION ── */
+.section{
+  max-width:1200px;margin:0 auto;padding:100px 40px;
+  position:relative;z-index:2;
+}
+.section-header{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:end;gap:20px;margin-bottom:56px;
+  padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.section-label{
+  font-size:.68rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:600;color:var(--white);line-height:1.1;
+}
+.section-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(212,160,23,.2);
+  user-select:none;
+}
+
+/* ── PROGRESS TIER BAR ── */
+.tier-bar-wrap{
+  background:var(--ink2);border:1px solid var(--line);
+  border-radius:3px;padding:32px 40px;margin-bottom:80px;
+  position:relative;overflow:hidden;
+}
+.tier-bar-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.4;
+}
+.tier-labels{
+  display:flex;justify-content:space-between;
+  margin-bottom:14px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+}
+.tier-labels span{color:var(--muted)}
+.tier-labels span.active{color:var(--gold-light)}
+.tier-track{height:3px;background:rgba(255,255,255,.06);border-radius:1px;overflow:hidden}
+.tier-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  border-radius:1px;transition:width 1.5s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 0 12px rgba(212,160,23,.5);
+}
+.tier-info{display:flex;justify-content:space-between;margin-top:16px;font-size:.78rem;color:var(--muted)}
+
+/* ── TIER CARDS ── */
+.tier-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  border:1px solid var(--line);
+}
+.tier-card{
+  padding:36px 24px;background:var(--ink2);
+  border-right:1px solid var(--line);
+  position:relative;overflow:hidden;
+  transition:.4s;cursor:default;
+}
+.tier-card:last-child{border-right:none}
+.tier-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(212,160,23,.04) 0%,transparent 60%);
+  opacity:0;transition:.4s;
+}
+.tier-card:hover::before{opacity:1}
+.tier-card.active{background:rgba(212,160,23,.05)}
+.tier-card.active::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.tier-rank{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);
+  position:absolute;bottom:20px;right:20px;user-select:none;
+}
+.tier-card.active .tier-rank{-webkit-text-stroke:1px rgba(212,160,23,.2)}
+.tier-icon-wrap{
+  width:44px;height:44px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:20px;
+}
+.tier-name-sm{
+  font-size:.68rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:8px;
+}
+.tier-pts-range{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--white);font-weight:600;margin-bottom:20px;
+}
+.tier-rewards-list{list-style:none}
+.tier-rewards-list li{
+  font-size:.78rem;color:rgba(255,255,255,.5);
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;gap:8px;
+}
+.tier-rewards-list li::before{
+  content:'';width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+.active-tag{
+  display:inline-block;
+  font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+  background:var(--gold);color:var(--ink);
+  padding:3px 8px;margin-bottom:12px;font-weight:700;
+}
+
+/* ── GAMES ── */
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;border:1px solid var(--line)}
+.game-card-fin{grid-column:1/-1;background:linear-gradient(135deg,rgba(14,31,64,.6),rgba(22,43,85,.4));border:1px solid rgba(240,165,0,.25)!important;position:relative;overflow:hidden}
+.game-card-fin::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 50%,rgba(240,165,0,.06),transparent 60%);pointer-events:none}
+.fin-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.3);color:var(--gold2);font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:10px}
+.fin-tag-new{background:var(--gold);color:var(--ink);font-size:.55rem;font-weight:800;padding:1px 6px;border-radius:2px;letter-spacing:1px}
+.game-card{
+  background:var(--ink2);padding:0;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  overflow:hidden;cursor:pointer;position:relative;
+  transition:.4s;
+  display:flex;flex-direction:column;
+}
+.game-card:hover{background:rgba(212,160,23,.04)}
+.game-card:hover .game-arrow{transform:translateX(6px)}
+.game-visual{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.game-visual .big-icon{font-size:5rem;position:relative;z-index:1;
+  filter:drop-shadow(0 0 20px rgba(212,160,23,.3));}
+.game-visual::before{
+  content:'';position:absolute;inset:0;
+  opacity:.15;
+}
+.g1::before{background:radial-gradient(circle at 50% 80%,#d4a017,transparent 60%)}
+.g2::before{background:radial-gradient(circle at 50% 80%,#5b21b6,transparent 60%)}
+.g3::before{background:radial-gradient(circle at 50% 80%,#065f46,transparent 60%)}
+.g4::before{background:radial-gradient(circle at 50% 80%,#9f1239,transparent 60%)}
+.game-body{padding:28px 32px;flex:1;display:flex;flex-direction:column}
+.game-tag{
+  font-size:.62rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:10px;
+}
+.game-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:600;color:var(--white);line-height:1.1;margin-bottom:10px;
+}
+.game-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:20px;flex:1}
+.game-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--line);
+}
+.game-pts-badge{
+  font-size:.72rem;letter-spacing:1px;
+  color:var(--gold-light);background:rgba(212,160,23,.1);
+  border:1px solid rgba(212,160,23,.2);
+  padding:4px 12px;
+}
+.game-arrow{
+  color:var(--muted);font-size:1.2rem;
+  transition:.3s;font-family:monospace;
+}
+.game-cooldown{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.5px}
+
+/* ── CHECKIN GRID ── */
+.checkin-wrap{
+  background:var(--ink2);border:1px solid var(--line);
+  padding:48px 40px;
+}
+.checkin-days{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:32px 0}
+.c-day{
+  width:80px;height:90px;
+  border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  position:relative;transition:.3s;
+}
+.c-day.done{
+  border-color:rgba(212,160,23,.3);
+  background:rgba(212,160,23,.05);
+}
+.c-day.done::after{
+  content:'✓';position:absolute;top:6px;right:8px;
+  font-size:.6rem;color:var(--gold);
+}
+.c-day.today{
+  border-color:var(--gold);
+  background:rgba(212,160,23,.12);
+  box-shadow:0 0 20px rgba(212,160,23,.15);
+}
+.c-day .d-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:700;color:var(--white);
+}
+.c-day.done .d-num{color:var(--gold-light)}
+.c-day .d-pts{font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.c-day.today .d-pts{color:var(--gold)}
+.c-day .d-lbl{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.c-day.today .d-lbl{color:rgba(212,160,23,.6)}
+
+/* ── LEADERBOARD ── */
+.lb-list{list-style:none}
+.lb-item{
+  display:flex;align-items:center;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--line);
+  transition:.3s;
+}
+.lb-item:hover{padding-left:8px}
+.lb-rank{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:rgba(255,255,255,.12);
+  width:40px;text-align:center;flex-shrink:0;line-height:1;
+}
+.lb-rank.top{color:var(--gold);opacity:.8}
+.lb-avatar{
+  width:40px;height:40px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:var(--muted);flex-shrink:0;
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+}
+.lb-name{flex:1;font-size:.9rem;color:var(--offwhite)}
+.lb-tier{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.lb-pts{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lb-pts-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* ── REWARDS CATALOG ── */
+.rewards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px;border:1px solid var(--line)}
+.reward-item{
+  padding:28px 20px;background:var(--ink2);text-align:center;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transition:.4s;position:relative;overflow:hidden;cursor:pointer;
+}
+.reward-item:hover{background:rgba(212,160,23,.05)}
+.reward-item.locked{opacity:.5}
+.reward-item.locked:hover{opacity:.65}
+.r-icon{font-size:2rem;margin-bottom:12px;display:block}
+.r-name{font-size:.8rem;color:var(--offwhite);font-weight:600;line-height:1.4;margin-bottom:6px}
+.r-pts{
+  font-size:.68rem;letter-spacing:1px;
+  color:var(--gold);background:rgba(212,160,23,.08);
+  display:inline-block;padding:3px 8px;
+}
+.r-status{font-size:.62rem;color:var(--muted);margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.r-status.unlocked{color:#4ade80}
+.reward-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,160,23,.05),transparent);
+  opacity:0;transition:.4s;
+}
+.reward-item:hover::after{opacity:1}
+
+/* ── MODALS ── */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--ink2);border:1px solid var(--line);
+  max-width:500px;width:90%;padding:40px;position:relative;
+  transform:translateY(20px) scale(.97);transition:.3s;
+  max-height:90vh;overflow-y:auto;
+}
+.overlay.open .modal{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:16px;right:20px;
+  background:none;border:none;color:var(--muted);
+  font-size:1.2rem;cursor:pointer;
+  font-family:monospace;transition:.2s;
+}
+.modal-close:hover{color:var(--white)}
+.modal-tag{
+  font-size:.62rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:12px;
+}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;color:var(--white);margin-bottom:6px;
+}
+.modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.modal-hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+
+/* Spin Canvas */
+#spinWheel{display:block;margin:0 auto;border-radius:50%;
+  filter:drop-shadow(0 0 30px rgba(212,160,23,.25))}
+.wheel-pointer{
+  text-align:center;font-size:2rem;margin-bottom:-8px;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));
+  display:block;
+}
+.spin-result-box{
+  display:none;text-align:center;
+  border:1px solid var(--line);padding:20px;margin-top:20px;
+}
+.spin-result-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* Buttons */
+.btn-gold{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:var(--ink);font-family:'Sarabun',sans-serif;
+  font-size:.9rem;font-weight:700;letter-spacing:.5px;
+  padding:14px 36px;border:none;cursor:pointer;
+  transition:.3s;margin-top:20px;
+}
+.btn-gold:hover{opacity:.9;transform:translateY(-1px)}
+.btn-gold:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.btn-outline{
+  display:inline-block;
+  background:transparent;
+  color:var(--gold);font-family:'Sarabun',sans-serif;
+  font-size:.85rem;font-weight:600;letter-spacing:.5px;
+  padding:12px 28px;border:1px solid var(--line);cursor:pointer;
+  transition:.3s;margin-top:10px;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* Quiz */
+.quiz-q{font-size:1rem;color:var(--white);line-height:1.7;margin-bottom:20px;font-weight:500}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{
+  background:var(--glass);border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.7);font-family:'Sarabun',sans-serif;
+  font-size:.88rem;padding:13px 18px;cursor:pointer;text-align:left;
+  transition:.2s;letter-spacing:.3px;
+}
+.quiz-opt:hover{border-color:var(--gold);color:var(--white);background:rgba(212,160,23,.08)}
+.quiz-opt.correct{border-color:#4ade80;background:rgba(74,222,128,.08);color:#4ade80}
+.quiz-opt.wrong{border-color:#f87171;background:rgba(248,113,113,.08);color:#f87171}
+.quiz-feedback{
+  display:none;padding:14px;border:1px solid var(--line);
+  font-size:.85rem;font-weight:600;margin-top:16px;letter-spacing:.3px;
+}
+.quiz-feedback.win{border-color:rgba(74,222,128,.3);color:#4ade80;background:rgba(74,222,128,.05)}
+.quiz-feedback.lose{border-color:rgba(248,113,113,.3);color:#f87171;background:rgba(248,113,113,.05)}
+.quiz-counter{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+
+/* Referral */
+.ref-code-display{
+  border:1px solid var(--line);padding:24px 28px;margin:20px 0;
+  text-align:center;background:rgba(212,160,23,.04);position:relative;
+}
+.ref-code-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;letter-spacing:10px;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ref-link{font-size:.75rem;color:var(--muted);letter-spacing:.5px;margin-top:6px}
+.btn-copy{
+  display:block;width:100%;margin-top:12px;
+  background:transparent;border:1px solid var(--line);
+  color:var(--gold);font-family:'Sarabun',sans-serif;
+  font-size:.82rem;letter-spacing:1px;padding:10px;cursor:pointer;transition:.3s;
+}
+.btn-copy:hover{background:rgba(212,160,23,.08);border-color:var(--gold)}
+.ref-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:16px}
+.ref-stat{padding:20px;text-align:center;background:var(--ink);border:1px solid var(--line)}
+.ref-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;color:var(--gold-light);
+}
+.ref-stat-lbl{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:32px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--ink2);border:1px solid var(--line);
+  color:var(--offwhite);padding:14px 28px;
+  font-size:.82rem;letter-spacing:.5px;
+  box-shadow:0 8px 40px rgba(0,0,0,.5);
+  z-index:9999;white-space:nowrap;transition:.5s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .pts{color:var(--gold-light);font-weight:700}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatStar{
+  0%,100%{transform:translateY(0) scale(1);opacity:.8}
+  50%{transform:translateY(-8px) scale(1.1);opacity:1}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{padding:14px 20px}
+  .hero{padding:100px 20px 40px}
+  .section{padding:64px 20px}
+  .tier-grid{grid-template-columns:1fr 1fr}
+  .games-grid{grid-template-columns:1fr}
+  .rewards-grid{grid-template-columns:repeat(3,1fr)}
+  .points-pill{flex-direction:column;gap:8px;padding:20px}
+  .divider-v{width:60px;height:1px}
+  .section-header{grid-template-columns:1fr;gap:0}
+  .section-num{display:none}
+}
+@media(max-width:480px){
+  .tier-grid{grid-template-columns:1fr}
+  .checkin-days{gap:6px}
+  .c-day{width:42px;height:54px}
+  .c-day .d-num{font-size:1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="https://www.bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA"
+      onerror="this.style.display='none'">
+    <div class="logo-text">
+      สหกรณ์ออมทรัพย์ ขสมก.
+      <small>Members Rewards Program</small>
+    </div>
+  </div>
+  <a href="index.html" class="nav-back">← หน้าหลัก</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="starCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">สิทธิพิเศษสมาชิก</div>
+    <h1 class="hero-title">
+      <span class="gold">BMTA</span>
+      <span class="filled">Rewards</span>
+    </h1>
+    <p class="hero-sub">สะสมแต้ม · เล่นเกม · แลกรางวัล · รับสิทธิพิเศษ</p>
+
+    <div class="points-pill">
+      <div>
+        <div class="label">แต้มสะสม</div>
+        <div class="num" id="heroPoints">3,250</div>
+        <div class="unit">POINTS</div>
+      </div>
+      <div class="divider-v"></div>
+      <div>
+        <div class="label">ระดับปัจจุบัน</div>
+        <div class="tier-pill" style="margin-top:6px">🥈 SILVER</div>
+        <div style="font-size:.68rem;color:var(--muted);margin-top:6px;letter-spacing:1px">อีก 1,750 → GOLD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIER PROGRESS -->
+<div class="section" style="padding-bottom:0">
+  <div class="tier-bar-wrap reveal">
+    <div class="tier-labels">
+      <span>BRONZE</span>
+      <span class="active">SILVER ← คุณอยู่ที่นี่</span>
+      <span>GOLD</span>
+      <span>PLATINUM</span>
+    </div>
+    <div class="tier-track"><div class="tier-fill" id="tierFill"></div></div>
+    <div class="tier-info">
+      <span>0 แต้ม</span>
+      <span id="tierCurrent">3,250 / 5,000 แต้ม</span>
+      <span>30,000 แต้ม</span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER BENEFITS -->
+<div class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Member Tiers</div>
+      <h2 class="section-title">ระดับและสิทธิประโยชน์</h2>
+    </div>
+    <div class="section-num">01</div>
+  </div>
+  <div class="tier-grid reveal">
+    <div class="tier-card">
+      <div class="tier-rank">B</div>
+      <div class="tier-icon-wrap">🥉</div>
+      <div class="tier-name-sm">Bronze</div>
+      <div class="tier-pts-range">0 – 5,000</div>
+      <ul class="tier-rewards-list">
+        <li>หมวก BMTA ลิมิเต็ด</li>
+        <li>ร่มสหกรณ์</li>
+        <li>แก้ว + เสื้อที่ระลึก</li>
+      </ul>
+    </div>
+    <div class="tier-card active">
+      <div class="active-tag">คุณอยู่ที่นี่</div>
+      <div class="tier-rank">S</div>
+      <div class="tier-icon-wrap">🥈</div>
+      <div class="tier-name-sm">Silver</div>
+      <div class="tier-pts-range">5,001 – 15,000</div>
+      <ul class="tier-rewards-list">
+        <li>พัดลมตั้งโต๊ะ</li>
+        <li>กระติกน้ำอุ่น</li>
+        <li>ส่วนลดสวัสดิการ 5%</li>
+      </ul>
+    </div>
+    <div class="tier-card">
+      <div class="tier-rank">G</div>
+      <div class="tier-icon-wrap">🥇</div>
+      <div class="tier-name-sm">Gold</div>
+      <div class="tier-pts-range">15,001 – 30,000</div>
+      <ul class="tier-rewards-list">
+        <li>เครื่องใช้ไฟฟ้า</li>
+        <li>ทุนการศึกษาบุตร</li>
+        <li>ลดดอกเบี้ย 0.5%</li>
+      </ul>
+    </div>
+    <div class="tier-card">
+      <div class="tier-rank">P</div>
+      <div class="tier-icon-wrap">💎</div>
+      <div class="tier-name-sm">Platinum</div>
+      <div class="tier-pts-range">30,001+</div>
+      <ul class="tier-rewards-list">
+        <li>กู้ดอกเบี้ย 0%</li>
+        <li>ทุนการศึกษาพิเศษ</li>
+        <li>VIP Priority Service</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Earn Points</div>
+      <h2 class="section-title">เกมสะสมแต้ม</h2>
+    </div>
+    <div class="section-num">02</div>
+  </div>
+  <div class="games-grid reveal">
+
+    <div class="game-card" onclick="openOverlay('oSpin')">
+      <div class="game-visual g1"><span class="big-icon">🎡</span></div>
+      <div class="game-body">
+        <div class="game-tag">Daily Game</div>
+        <div class="game-name">หมุนวงล้อนำโชค</div>
+        <div class="game-desc">สปินวงล้อรับแต้มสุ่มทุกวัน ลุ้นรับสูงสุด 500 แต้มต่อครั้ง</div>
+        <div class="game-footer">
+          <div>
+            <div class="game-pts-badge">10 – 500 แต้ม</div>
+            <div class="game-cooldown">รีเซ็ตทุกวัน 00:00 น.</div>
+          </div>
+          <div class="game-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openOverlay('oQuiz')">
+      <div class="game-visual g2"><span class="big-icon">🧠</span></div>
+      <div class="game-body">
+        <div class="game-tag">Knowledge</div>
+        <div class="game-name">Quiz สาระสหกรณ์</div>
+        <div class="game-desc">ตอบคำถามเกี่ยวกับสิทธิประโยชน์สมาชิก รับ 50 แต้มต่อข้อถูก</div>
+        <div class="game-footer">
+          <div>
+            <div class="game-pts-badge">50 แต้ม / ข้อ</div>
+            <div class="game-cooldown">5 ข้อต่อวัน</div>
+          </div>
+          <div class="game-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openOverlay('oCheckin')">
+      <div class="game-visual g3"><span class="big-icon">📅</span></div>
+      <div class="game-body">
+        <div class="game-tag">Daily Streak</div>
+        <div class="game-name">เช็คอินรายวัน</div>
+        <div class="game-desc">Login ติดต่อกันทุกวัน แต้มเพิ่มขึ้นตาม streak สูงสุด 200 แต้ม</div>
+        <div class="game-footer">
+          <div>
+            <div class="game-pts-badge">20 – 200 แต้ม</div>
+            <div class="game-cooldown">🔥 Streak: 7 วัน</div>
+          </div>
+          <div class="game-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="openOverlay('oRefer')">
+      <div class="game-visual g4"><span class="big-icon">🤝</span></div>
+      <div class="game-body">
+        <div class="game-tag">Referral</div>
+        <div class="game-name">ชวนเพื่อนสมัครสมาชิก</div>
+        <div class="game-desc">แชร์โค้ดชวนเพื่อน รับ 1,000 แต้มทุกคนที่สมัครผ่านลิงก์คุณ</div>
+        <div class="game-footer">
+          <div>
+            <div class="game-pts-badge">1,000 แต้ม / คน</div>
+            <div class="game-cooldown">ไม่จำกัดจำนวน</div>
+          </div>
+          <div class="game-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIN Runner — Mario style -->
+    <div class="game-card" onclick="location.href='mario.html'" style="position:relative">
+      <div class="game-visual" style="height:160px;background:linear-gradient(135deg,#060612,#0d0e28);position:relative;overflow:hidden;border-bottom:1px solid var(--line)">
+        <div style="position:absolute;bottom:0;left:0;right:0;height:18px;background:#2d6a1a"></div>
+        <div style="position:absolute;bottom:18px;left:0;right:0;height:4px;background:#4a3520"></div>
+        <!-- pixel coins floating -->
+        <div style="position:absolute;top:30px;left:20%;width:16px;height:16px;background:#f0c040;clip-path:polygon(8px 0%,16px 4px,16px 12px,8px 16px,0 12px,0 4px);animation:coinSpin 1s step-end infinite"></div>
+        <div style="position:absolute;top:20px;left:45%;width:16px;height:16px;background:#f0c040;clip-path:polygon(8px 0%,16px 4px,16px 12px,8px 16px,0 12px,0 4px);animation:coinSpin 1s step-end infinite;animation-delay:.3s"></div>
+        <div style="position:absolute;top:35px;left:65%;width:16px;height:16px;background:#f0c040;clip-path:polygon(8px 0%,16px 4px,16px 12px,8px 16px,0 12px,0 4px);animation:coinSpin 1s step-end infinite;animation-delay:.6s"></div>
+        <span class="big-icon" style="position:relative;z-index:1;font-size:2.8rem;bottom:-10px">🏃</span>
+        <div style="position:absolute;top:10px;right:12px;font-family:'Press Start 2P',monospace;font-size:.45rem;color:#f0c040;background:rgba(240,192,64,.12);border:1px solid rgba(240,192,64,.3);padding:2px 6px">NEW!</div>
+      </div>
+      <div class="game-body">
+        <div class="game-tag" style="font-family:'Press Start 2P',monospace;font-size:.45rem;letter-spacing:2px">🎮 MARIO STYLE</div>
+        <div class="game-name" style="font-size:1.4rem;margin-bottom:8px">FIN Runner</div>
+        <div class="game-desc">วิ่งกับน้อง FIN เก็บเหรียญออม กระโดดข้ามหนี้สิน ยิ่งอยู่ได้นาน ยิ่งได้แต้มมาก!</div>
+        <div class="game-footer">
+          <div>
+            <div class="game-pts-badge">⭐ 1 แต้ม / 10 คะแนน</div>
+            <div class="game-cooldown">🕐 Infinite runner · Double jump</div>
+          </div>
+          <div class="game-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <style>@keyframes coinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.1)}}</style>
+
+    <!-- FIN Challenge — full width card -->
+    <div class="game-card game-card-fin" onclick="location.href='game.html'">
+      <div class="game-visual" style="height:160px;background:linear-gradient(135deg,#08152c,#0e1f40,#162b55);position:relative;overflow:hidden">
+        <!-- subtle road line decoration -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(240,165,0,.4),transparent)"></div>
+        <div style="position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:24px;opacity:.25">
+          <div style="width:40px;height:3px;background:var(--gold);border-radius:2px"></div>
+          <div style="width:40px;height:3px;background:var(--gold);border-radius:2px"></div>
+          <div style="width:40px;height:3px;background:var(--gold);border-radius:2px"></div>
+          <div style="width:40px;height:3px;background:var(--gold);border-radius:2px"></div>
+          <div style="width:40px;height:3px;background:var(--gold);border-radius:2px"></div>
+        </div>
+        <span class="big-icon" style="position:relative;z-index:1;filter:drop-shadow(0 0 24px rgba(240,192,64,.6))"><svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 16 18" style="image-rendering:pixelated"><rect x="7" y="0" width="2" height="1" fill="#f0c040"/><rect x="6" y="1" width="1" height="1" fill="#f0c040"/><rect x="9" y="1" width="1" height="1" fill="#f0c040"/><rect x="3" y="2" width="10" height="1" fill="#f0c040"/><rect x="2" y="3" width="12" height="8" fill="#f0c040"/><rect x="3" y="11" width="10" height="1" fill="#f0c040"/><rect x="14" y="3" width="1" height="8" fill="#d4a020"/><rect x="3" y="12" width="11" height="1" fill="#d4a020"/><rect x="4" y="5" width="3" height="3" fill="#0a0a18"/><rect x="4" y="5" width="1" height="1" fill="#4488ff"/><rect x="9" y="5" width="3" height="3" fill="#0a0a18"/><rect x="9" y="5" width="1" height="1" fill="#4488ff"/><rect x="5" y="9" width="1" height="1" fill="#0a0a18"/><rect x="6" y="10" width="4" height="1" fill="#0a0a18"/><rect x="10" y="9" width="1" height="1" fill="#0a0a18"/><rect x="4" y="13" width="8" height="3" fill="#f0c040"/><rect x="5" y="16" width="2" height="2" fill="#f0c040"/><rect x="9" y="16" width="2" height="2" fill="#f0c040"/><rect x="12" y="13" width="1" height="3" fill="#d4a020"/><rect x="6" y="14" width="4" height="1" fill="#0a0a18"/></svg></span>
+        <div style="position:absolute;top:12px;right:16px">
+          <span class="fin-tag-new">NEW</span>
+        </div>
+      </div>
+      <div class="game-body" style="padding:28px 32px">
+        <div class="fin-badge">
+          🚍 FIN Challenge
+          <span class="fin-tag-new">ใหม่!</span>
+        </div>
+        <div class="game-name" style="font-size:1.8rem;margin-bottom:8px">เส้นทางสู่ความมั่นคง</div>
+        <div class="game-desc" style="max-width:520px;margin-bottom:20px">
+          เล่นเกมจำลองการตัดสินใจทางการเงินกับ <strong style="color:var(--gold2)">FIN</strong> ผู้ช่วย AI ของสหกรณ์ ผ่านทุกสถานการณ์ชีวิต — เงินเดือน เหตุฉุกเฉิน บ้าน และเกษียณ รับแต้มพร้อมเรียนรู้การออมเงินจริง
+        </div>
+        <div class="game-footer" style="border-top:1px solid var(--line);padding-top:16px">
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <div class="game-pts-badge">⭐ แต้มพิเศษ</div>
+            <div class="game-cooldown">🕐 เล่นจบใน 90 วินาที · 5 สถานการณ์</div>
+            <div class="game-cooldown">🎓 เรียนรู้การออมเงิน</div>
+          </div>
+          <div class="game-arrow" style="font-size:1.4rem">→</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHECKIN CALENDAR (inline) -->
+<div class="section" style="padding-top:0">
+  <div class="checkin-wrap reveal">
+    <div class="section-label">Weekly Streak</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--white);margin-bottom:4px">เช็คอินประจำสัปดาห์</div>
+    <div style="font-size:.8rem;color:var(--muted)">เช็คอินครบ 7 วัน รับโบนัส 200 แต้ม + Streak badge</div>
+    <div class="checkin-days" id="checkinInline"></div>
+    <button class="btn-gold" id="btnCheckinInline" onclick="doCheckinInline()">✓ เช็คอินวันนี้</button>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Leaderboard</div>
+      <h2 class="section-title">อันดับสมาชิก</h2>
+    </div>
+    <div class="section-num">03</div>
+  </div>
+  <ul class="lb-list reveal" id="lbList"></ul>
+</div>
+
+<!-- REWARDS CATALOG -->
+<div class="section">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">Redeem</div>
+      <h2 class="section-title">รางวัลที่แลกได้</h2>
+    </div>
+    <div class="section-num">04</div>
+  </div>
+  <div class="rewards-grid reveal" id="rewardGrid"></div>
+</div>
+
+<!-- FOOTER SPACE -->
+<div style="height:80px"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ====== OVERLAYS ====== -->
+
+<!-- SPIN -->
+<div class="overlay" id="oSpin">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('oSpin')">✕</button>
+    <div class="modal-tag">Daily Game</div>
+    <div class="modal-title">หมุนวงล้อนำโชค</div>
+    <div class="modal-sub">สปินได้ 1 ครั้งต่อวัน · รีเซ็ต 00:00 น. ทุกวัน</div>
+    <span class="wheel-pointer">▼</span>
+    <canvas id="spinWheel" width="280" height="280"></canvas>
+    <div class="spin-result-box" id="spinResult">
+      <div style="font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:6px">คุณได้รับ</div>
+      <div class="spin-result-num" id="spinResultNum">—</div>
+      <div style="font-size:.75rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase">POINTS</div>
+    </div>
+    <button class="btn-gold" id="btnSpin" onclick="doSpin()" style="width:100%;text-align:center">หมุนเลย</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="overlay" id="oQuiz">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('oQuiz')">✕</button>
+    <div class="modal-tag">Knowledge Quiz</div>
+    <div class="modal-title">Quiz สาระสหกรณ์</div>
+    <div class="modal-sub">ตอบถูก +50 แต้ม · ตอบผิด +5 แต้ม (รางวัลปลอบใจ)</div>
+    <div class="modal-hr"></div>
+    <div class="quiz-counter" id="quizCounter">ข้อ 1 / 5</div>
+    <div class="quiz-q" id="quizQ">loading...</div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFb"></div>
+  </div>
+</div>
+
+<!-- CHECKIN -->
+<div class="overlay" id="oCheckin">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('oCheckin')">✕</button>
+    <div class="modal-tag">Daily Streak</div>
+    <div class="modal-title">เช็คอินรายวัน</div>
+    <div class="modal-sub">เช็คอินต่อเนื่องทุกวัน แต้มจะเพิ่มขึ้นตาม Streak</div>
+    <div class="checkin-days" id="checkinModal" style="margin:24px 0;justify-content:center"></div>
+    <button class="btn-gold" id="btnCheckinM" onclick="doCheckinModal()" style="width:100%;text-align:center">✓ เช็คอินวันนี้</button>
+  </div>
+</div>
+
+<!-- REFERRAL -->
+<div class="overlay" id="oRefer">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('oRefer')">✕</button>
+    <div class="modal-tag">Referral Program</div>
+    <div class="modal-title">ชวนเพื่อนสมัครสมาชิก</div>
+    <div class="modal-sub">แชร์โค้ดส่วนตัว รับ 1,000 แต้มทุกคนที่สมัครผ่านลิงก์คุณ ไม่จำกัดจำนวน</div>
+    <div class="ref-code-display">
+      <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">รหัสชวนของคุณ</div>
+      <div class="ref-code-val" id="refCode">BMTA4521</div>
+      <div class="ref-link">bmta05.com/join?ref=BMTA4521</div>
+    </div>
+    <button class="btn-copy" onclick="copyRefCode()">📋 คัดลอกลิงก์ชวน</button>
+    <div class="ref-stats">
+      <div class="ref-stat">
+        <div class="ref-stat-num" id="refFriendsNum">3</div>
+        <div class="ref-stat-lbl">เพื่อนที่ชวนมา</div>
+      </div>
+      <div class="ref-stat">
+        <div class="ref-stat-num" id="refPtsNum">3,000</div>
+        <div class="ref-stat-lbl">แต้มจากการชวน</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+const S={
+  pts:3250, spinDone:false,
+  streak:7, checkinDone:false,
+  qIdx:0
+};
+
+// ── CURSOR ──
+document.addEventListener('mousemove',e=>{
+  const g=document.getElementById('cursorGlow');
+  g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+});
+
+// ── STAR CANVAS ──
+(function(){
+  const c=document.getElementById('starCanvas');
+  const ctx=c.getContext('2d');
+  let stars=[];
+  function resize(){
+    c.width=window.innerWidth;
+    c.height=c.parentElement.offsetHeight||window.innerHeight;
+  }
+  function init(){
+    resize();
+    stars=Array.from({length:120},()=>({
+      x:Math.random()*c.width,y:Math.random()*c.height,
+      r:Math.random()*.8+.2,a:Math.random(),
+      sp:Math.random()*.004+.001,ph:Math.random()*Math.PI*2
+    }));
+  }
+  function draw(t){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.ph+=s.sp;
+      const alpha=s.a*(0.5+0.5*Math.sin(s.ph));
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(212,160,23,${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',init);
+  init();draw(0);
+})();
+
+// ── SCROLL REVEAL ──
+(function(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // tier fill
+  setTimeout(()=>{
+    const fill=document.getElementById('tierFill');
+    if(fill) fill.style.width='65%';
+  },400);
+})();
+
+// ── OVERLAY ──
+function openOverlay(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='oSpin') drawWheel();
+  if(id==='oQuiz') loadQuiz();
+  if(id==='oCheckin') drawCheckinModal();
+}
+function closeOverlay(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el) el.classList.remove('open')});
+});
+
+// ── SPIN ──
+const segs=[
+  {label:'10',pts:10,color:'#0f172a'},{label:'50',pts:50,color:'#1e1b4b'},
+  {label:'20',pts:20,color:'#14532d'},{label:'100',pts:100,color:'#431407'},
+  {label:'30',pts:30,color:'#1e3a5f'},{label:'200',pts:200,color:'#4c1d95'},
+  {label:'15',pts:15,color:'#134e4a'},{label:'500!',pts:500,color:'#3b0764'},
+];
+let wAngle=0,wSpin=false;
+function drawWheel(extra=0){
+  const cv=document.getElementById('spinWheel');
+  const ctx=cv.getContext('2d');
+  const cx=140,cy=140,r=128,arc=Math.PI*2/segs.length;
+  ctx.clearRect(0,0,280,280);
+  segs.forEach((s,i)=>{
+    const st=extra+arc*i-Math.PI/2,en=st+arc;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,st,en);ctx.closePath();
+    ctx.fillStyle=s.color;ctx.fill();
+    ctx.strokeStyle='rgba(212,160,23,.2)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(extra+arc*i+arc/2-Math.PI/2);
+    ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.85)';
+    ctx.font='bold 14px Cormorant Garamond,serif';
+    ctx.fillText(s.label+' pts',r-8,5);ctx.restore();
+  });
+  // gold ring
+  ctx.beginPath();ctx.arc(cx,cy,r+2,0,Math.PI*2);
+  ctx.strokeStyle='rgba(212,160,23,.3)';ctx.lineWidth=2;ctx.stroke();
+  // center
+  ctx.beginPath();ctx.arc(cx,cy,20,0,Math.PI*2);
+  ctx.fillStyle='#d4a017';ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,16,0,Math.PI*2);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#080c14';ctx.fill();
+}
+function doSpin(){
+  if(wSpin||S.spinDone) return;
+  wSpin=true;
+  const btn=document.getElementById('btnSpin');
+  btn.disabled=true;btn.textContent='กำลังหมุน...';
+  document.getElementById('spinResult').style.display='none';
+  const arc=Math.PI*2/segs.length;
+  const tgt=Math.floor(Math.random()*segs.length);
+  const tgtAngle=Math.PI*2*6-tgt*arc-arc/2;
+  const dur=4000,from=wAngle,start=performance.now();
+  (function frame(now){
+    const t=Math.min((now-start)/dur,1);
+    const e=1-Math.pow(1-t,4);
+    wAngle=from+tgtAngle*e;
+    drawWheel(wAngle);
+    if(t<1){requestAnimationFrame(frame)}
+    else{
+      wSpin=false;S.spinDone=true;
+      const won=segs[tgt].pts;
+      addPts(won);
+      document.getElementById('spinResultNum').textContent=won.toLocaleString();
+      document.getElementById('spinResult').style.display='block';
+      btn.textContent='✓ สปินแล้ววันนี้';
+      showToast(`🎡 หมุนวงล้อ — ได้รับ <span class="pts">+${won} แต้ม</span>`);
+    }
+  })(performance.now());
+}
+
+// ── QUIZ ──
+const quizData=[
+  {q:"อัตราดอกเบี้ยเงินกู้สามัญของสหกรณ์ ขสมก. อยู่ที่เท่าไหร่?",
+   opts:["5.00% ต่อปี","6.00% ต่อปี","4.50% ต่อปี","7.00% ต่อปี"],ans:1},
+  {q:"สมาชิกสหกรณ์สามารถถือหุ้นได้สูงสุดกี่เปอร์เซ็นต์ของทุนทั้งหมด?",
+   opts:["5%","10%","20%","30%"],ans:1},
+  {q:"สหกรณ์ออมทรัพย์ ขสมก. ก่อตั้งมากี่ปีแล้ว?",
+   opts:["15 ปี","20 ปี","30+ ปี","40 ปี"],ans:2},
+  {q:"ทุนเรือนหุ้นของสหกรณ์ ขสมก. มีมูลค่าประมาณเท่าไหร่?",
+   opts:["100 ล้านบาท","250 ล้านบาท","450 ล้านบาท","600 ล้านบาท"],ans:2},
+  {q:"สมาชิกสหกรณ์ ขสมก. มีจำนวนประมาณเท่าใด?",
+   opts:["5,000 คน","8,000 คน","12,500+ คน","20,000 คน"],ans:2},
+];
+function loadQuiz(){
+  if(S.qIdx>=quizData.length){
+    document.getElementById('quizQ').textContent='✅ ตอบครบ 5 ข้อแล้ววันนี้ กลับมาพรุ่งนี้นะ!';
+    document.getElementById('quizOpts').innerHTML='';
+    document.getElementById('quizCounter').textContent='ครบแล้ว!';
+    return;
+  }
+  const q=quizData[S.qIdx];
+  document.getElementById('quizCounter').textContent=`ข้อ ${S.qIdx+1} / 5`;
+  document.getElementById('quizQ').textContent=q.q;
+  document.getElementById('quizFb').style.display='none';
+  document.getElementById('quizOpts').innerHTML=
+    q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+function answerQuiz(i){
+  const q=quizData[S.qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  const btns=[...document.querySelectorAll('.quiz-opt')];
+  const ok=i===q.ans;
+  btns[i].classList.add(ok?'correct':'wrong');
+  if(!ok) btns[q.ans].classList.add('correct');
+  const pts=ok?50:5;addPts(pts);
+  const fb=document.getElementById('quizFb');
+  fb.className='quiz-feedback '+(ok?'win':'lose');
+  fb.textContent=ok?`✓ ถูกต้อง  +${pts} แต้ม`:`✗ ผิด — คำตอบที่ถูกคือ "${q.opts[q.ans]}"  +${pts} แต้ม`;
+  fb.style.display='block';
+  showToast(`${ok?'✓':'✗'} ${ok?'ตอบถูก':'ตอบผิด'} <span class="pts">+${pts} แต้ม</span>`);
+  setTimeout(()=>{S.qIdx++;loadQuiz()},2000);
+}
+
+// ── CHECKIN ──
+const ciPts=[20,30,40,60,80,100,200];
+function buildCiDays(containerId,done,today){
+  document.getElementById(containerId).innerHTML=
+    ciPts.map((p,i)=>{
+      const d=i<done,t=i===today;
+      return `<div class="c-day ${d?'done':''} ${t?'today':''}">
+        <div class="d-num">${i+1}</div>
+        <div class="d-pts">+${p}</div>
+        <div class="d-lbl">Day</div>
+      </div>`;
+    }).join('');
+}
+function drawCheckinModal(){
+  const streak=S.streak,done=S.checkinDone;
+  buildCiDays('checkinModal',streak,done?streak:streak);
+  const btn=document.getElementById('btnCheckinM');
+  if(S.checkinDone){btn.disabled=true;btn.textContent='✓ เช็คอินแล้ว'}
+  else{btn.disabled=false;btn.textContent='✓ เช็คอินวันนี้'}
+}
+function doCheckinModal(){
+  if(S.checkinDone) return;
+  S.checkinDone=true;
+  const pts=ciPts[Math.min(S.streak,ciPts.length-1)];
+  addPts(pts);S.streak=Math.min(S.streak+1,7);
+  drawCheckinModal();drawCheckinInline();
+  showToast(`📅 เช็คอิน <span class="pts">+${pts} แต้ม</span> · Streak ${S.streak} วัน 🔥`);
+}
+function drawCheckinInline(){
+  buildCiDays('checkinInline',S.streak,S.checkinDone?-1:S.streak);
+  const btn=document.getElementById('btnCheckinInline');
+  if(S.checkinDone){btn.disabled=true;btn.textContent='✓ เช็คอินแล้ว'}
+}
+function doCheckinInline(){
+  openOverlay('oCheckin');
+}
+
+// ── REFERRAL ──
+function copyRefCode(){
+  navigator.clipboard.writeText('bmta05.com/join?ref=BMTA4521').then(()=>
+    showToast('📋 คัดลอกลิงก์แล้ว')
+  );
+}
+
+// ── POINTS ──
+function addPts(n){
+  S.pts+=n;
+  document.getElementById('heroPoints').textContent=S.pts.toLocaleString();
+  document.getElementById('tierCurrent').textContent=`${S.pts.toLocaleString()} / 5,000 แต้ม`;
+  document.getElementById('tierFill').style.width=Math.min((S.pts/5000)*100,100)+'%';
+}
+
+// ── TOAST ──
+function showToast(html){
+  const t=document.getElementById('toast');
+  t.innerHTML=html;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── LEADERBOARD ──
+const lbData=[
+  {name:'สมชาย ว.',init:'ส',tier:'Platinum',pts:42500},
+  {name:'สุดารัตน์ พ.',init:'ส',tier:'Gold',pts:28300},
+  {name:'ประกาศ ว.',init:'ป',tier:'Gold',pts:22100},
+  {name:'วิชัย ส.',init:'ว',tier:'Silver',pts:14200},
+  {name:'คุณ (คุณเอง)',init:'★',tier:'Silver',pts:3250},
+  {name:'ชัยณรงค์ ก.',init:'ช',tier:'Silver',pts:2800},
+  {name:'มนัส ล.',init:'ม',tier:'Bronze',pts:1200},
+];
+document.getElementById('lbList').innerHTML=lbData.map((r,i)=>`
+  <li class="lb-item">
+    <div class="lb-rank ${i<3?'top':''}">${i+1}</div>
+    <div class="lb-avatar">${r.init}</div>
+    <div style="flex:1">
+      <div class="lb-name">${r.name}</div>
+      <div class="lb-tier">${r.tier}</div>
+    </div>
+    <div style="text-align:right">
+      <div class="lb-pts">${r.pts.toLocaleString()}</div>
+      <div class="lb-pts-label">POINTS</div>
+    </div>
+  </li>`).join('');
+
+// ── REWARDS ──
+const rewardData=[
+  {icon:'🧢',name:'หมวก BMTA',pts:'500',lock:false},
+  {icon:'☂️',name:'ร่มสหกรณ์',pts:'800',lock:false},
+  {icon:'☕',name:'แก้วเก็บอุณหภูมิ',pts:'1,200',lock:false},
+  {icon:'👕',name:'เสื้อที่ระลึก',pts:'1,500',lock:false},
+  {icon:'💨',name:'พัดลมตั้งโต๊ะ',pts:'5,000',lock:true},
+  {icon:'🎒',name:'กระเป๋าเป้',pts:'6,000',lock:true},
+  {icon:'📱',name:'เครื่องใช้ไฟฟ้า',pts:'15,000',lock:true},
+  {icon:'🎓',name:'ทุนการศึกษา',pts:'20,000',lock:true},
+  {icon:'💰',name:'กู้ดอกเบี้ย 0%',pts:'30,000',lock:true},
+];
+document.getElementById('rewardGrid').innerHTML=rewardData.map(r=>`
+  <div class="reward-item ${r.lock?'locked':''}">
+    <span class="r-icon">${r.icon}</span>
+    <div class="r-name">${r.name}</div>
+    <div class="r-pts">${r.pts} แต้ม</div>
+    <div class="r-status ${r.lock?'':'unlocked'}">${r.lock?'🔒 ล็อก':'✓ แลกได้'}</div>
+  </div>`).join('');
+
+// ── INIT ──
+drawCheckinInline();
+drawWheel();
+</script>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIN Challenge — เส้นทางสู่ความมั่นคง</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════
+   8-BIT BASE
+═══════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box;image-rendering:pixelated}
+:root{
+  --px:#0a0a18;
+  --px2:#12122a;
+  --px3:#1a1a38;
+  --gold:#f0c040;
+  --gold2:#ffd860;
+  --green:#22dd66;
+  --red:#ff4455;
+  --blue:#4488ff;
+  --white:#e8e8f0;
+  --muted:#7878a0;
+  --border:#3a3a6a;
+}
+html,body{
+  background:var(--px);
+  font-family:'Sarabun',sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* scanline overlay */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,transparent 2px,
+    rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px
+  );
+}
+
+/* star bg */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 25% 40%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 40% 8%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 60% 25%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 75% 60%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 88% 12%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 15% 70%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 50% 85%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 90% 75%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 35% 55%,rgba(255,255,255,.3) 0%,transparent 100%);
+}
+
+/* pixel border mixin via box-shadow */
+.px-box{
+  position:relative;
+  background:var(--px2);
+  border:3px solid var(--border);
+  box-shadow:
+    -3px 0 0 var(--px), 3px 0 0 var(--px),
+    0 -3px 0 var(--px), 0 3px 0 var(--px),
+    -3px -3px 0 var(--border), 3px -3px 0 var(--border),
+    -3px 3px 0 var(--border), 3px 3px 0 var(--border);
+}
+.px-box-gold{
+  border-color:var(--gold);
+  box-shadow:
+    -3px 0 0 var(--px), 3px 0 0 var(--px),
+    0 -3px 0 var(--px), 0 3px 0 var(--px),
+    -3px -3px 0 var(--gold), 3px -3px 0 var(--gold),
+    -3px 3px 0 var(--gold), 3px 3px 0 var(--gold),
+    0 0 20px rgba(240,192,64,.15);
+}
+
+/* ═══ PAGE LAYOUT ═══ */
+.page{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 12px 60px;
+}
+
+/* ═══ HEADER ═══ */
+.game-header{
+  width:100%;max-width:560px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 12px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:6px;
+  color:var(--muted);font-size:.72rem;text-decoration:none;
+  font-family:'Press Start 2P',monospace;font-size:.5rem;
+  padding:6px 10px;border:2px solid var(--border);
+  transition:.2s;
+}
+.back-btn:hover{color:var(--gold);border-color:var(--gold)}
+.header-badge{
+  font-family:'Press Start 2P',monospace;
+  font-size:.5rem;color:var(--gold);
+  text-align:right;line-height:1.8;
+}
+
+/* ═══ PIXEL TITLE ═══ */
+.pixel-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(.85rem,3vw,1.2rem);
+  color:var(--gold);
+  text-align:center;
+  text-shadow:3px 3px 0 rgba(240,192,64,.3),6px 6px 0 rgba(240,192,64,.1);
+  letter-spacing:.05em;
+  margin-bottom:4px;
+}
+.pixel-sub{
+  font-family:'Press Start 2P',monospace;
+  font-size:.5rem;color:var(--muted);
+  text-align:center;margin-bottom:20px;
+  letter-spacing:.1em;
+}
+
+/* ═══ STEP DOTS ═══ */
+.step-progress{
+  width:100%;max-width:560px;
+  display:flex;align-items:center;gap:4px;margin-bottom:14px;
+}
+.step-dot{
+  flex:1;height:8px;background:var(--border);
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+  transition:.4s;
+}
+.step-dot.done{background:var(--green)}
+.step-dot.active{background:var(--gold);animation:blink-px .8s step-end infinite}
+@keyframes blink-px{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ═══ STABILITY BAR ═══ */
+.stability-wrap{
+  width:100%;max-width:560px;
+  padding:14px 16px;margin-bottom:18px;
+}
+.stability-top{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;
+}
+.stability-label{
+  font-family:'Press Start 2P',monospace;font-size:.5rem;
+  color:var(--gold);letter-spacing:.1em;
+}
+.stability-pct{
+  font-family:'Press Start 2P',monospace;font-size:.65rem;color:var(--green);
+  transition:.5s;
+}
+.stability-track{
+  display:flex;gap:3px;height:14px;
+}
+.stability-block{
+  flex:1;background:var(--border);
+  clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px);
+  transition:background .4s;
+}
+.stability-block.lit-green{background:var(--green)}
+.stability-block.lit-yellow{background:var(--gold)}
+.stability-block.lit-red{background:var(--red)}
+
+/* ═══ CARD ═══ */
+.card{
+  width:100%;max-width:560px;
+  margin-bottom:8px;
+  position:relative;z-index:1;
+}
+/* pixel corner border */
+.card-inner{
+  background:var(--px2);
+  border:3px solid var(--border);
+  position:relative;
+}
+.card-inner::before,
+.card-inner::after{
+  content:'';position:absolute;
+  width:10px;height:10px;background:var(--px2);
+  border:3px solid var(--gold);
+  z-index:2;
+}
+.card-inner::before{top:-3px;left:-3px}
+.card-inner::after{bottom:-3px;right:-3px}
+
+/* ═══ CARD HEADER ═══ */
+.card-header{
+  height:140px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;border-bottom:3px solid var(--border);
+}
+/* pixel scanline inside card */
+.card-header::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.12) 3px,rgba(0,0,0,.12) 4px);
+}
+.card-emoji{font-size:3.5rem;position:relative;z-index:1;filter:drop-shadow(0 0 16px rgba(240,192,64,.5))}
+
+/* step colors */
+.hdr-work{background:linear-gradient(135deg,#0a0a28,#0e1560)}
+.hdr-money{background:linear-gradient(135deg,#0a2014,#0e4828)}
+.hdr-emergency{background:linear-gradient(135deg,#280a0a,#601010)}
+.hdr-family{background:linear-gradient(135deg,#180a28,#381060)}
+.hdr-future{background:linear-gradient(135deg,#0a1828,#103060)}
+.hdr-intro{background:linear-gradient(135deg,#0a0a28,#141450)}
+.hdr-result-1{background:linear-gradient(135deg,#280a0a,#500e0e)}
+.hdr-result-2{background:linear-gradient(135deg,#0a0a28,#162050)}
+.hdr-result-3{background:linear-gradient(135deg,#0a2014,#0e3e1a)}
+
+/* ═══ STEP TAG ═══ */
+.step-tag{
+  display:inline-block;
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  color:var(--muted);letter-spacing:.1em;
+  padding:6px 12px;border-bottom:2px solid var(--border);
+  background:var(--px3);width:100%;
+}
+
+/* ═══ CARD BODY ═══ */
+.card-body{padding:18px 18px 4px}
+.scenario{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(.6rem,2vw,.8rem);
+  color:var(--gold2);line-height:1.7;margin-bottom:10px;
+  text-shadow:2px 2px 0 rgba(240,192,64,.2);
+}
+.detail{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px}
+
+/* ═══ FIN SPEECH ═══ */
+.fin-wrap{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--px3);border:2px solid var(--border);
+  border-left:4px solid var(--gold);
+  padding:12px 14px;margin-bottom:16px;
+}
+.fin-avatar{
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+.fin-name{
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  color:var(--gold);margin-bottom:4px;
+}
+.fin-text{font-size:.82rem;color:rgba(232,232,240,.8);line-height:1.7}
+.fin-text strong{color:var(--gold2)}
+
+/* ═══ CHOICES ═══ */
+.choices{padding:0 18px 18px;display:flex;flex-direction:column;gap:8px}
+.choice-btn{
+  display:flex;align-items:center;gap:12px;
+  background:var(--px3);border:2px solid var(--border);
+  padding:13px 16px;cursor:pointer;text-align:left;
+  font-family:'Sarabun',sans-serif;font-size:.92rem;color:var(--white);
+  transition:.15s;position:relative;overflow:hidden;
+  clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);
+}
+.choice-btn::before{
+  content:'▶';position:absolute;left:-20px;top:50%;transform:translateY(-50%);
+  font-family:'Press Start 2P',monospace;font-size:.5rem;color:var(--gold);
+  transition:left .2s;
+}
+.choice-btn:hover{
+  border-color:var(--gold);background:rgba(240,192,64,.08);color:var(--gold2);
+}
+.choice-btn:hover::before{left:8px}
+.choice-btn:hover .choice-text{padding-left:18px;transition:padding .2s}
+.choice-icon{font-size:1.4rem;flex-shrink:0}
+.choice-effect{
+  font-family:'Press Start 2P',monospace;font-size:.4rem;
+  color:var(--muted);margin-top:4px;display:none;
+}
+.choice-btn.sel-good{border-color:var(--green);background:rgba(34,221,102,.08);clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px)}
+.choice-btn.sel-good .choice-effect{display:block;color:var(--green)}
+.choice-btn.sel-mid{border-color:var(--gold);background:rgba(240,192,64,.08)}
+.choice-btn.sel-mid .choice-effect{display:block;color:var(--gold)}
+.choice-btn.sel-bad{border-color:var(--red);background:rgba(255,68,85,.08)}
+.choice-btn.sel-bad .choice-effect{display:block;color:var(--red)}
+.choice-btn.dimmed{opacity:.3;pointer-events:none}
+
+/* ═══ NEXT BUTTON ═══ */
+.next-wrap{padding:0 18px 18px}
+.btn-next{
+  display:none;width:100%;
+  font-family:'Press Start 2P',monospace;font-size:.6rem;
+  color:var(--px);background:var(--gold);
+  border:none;padding:14px;cursor:pointer;letter-spacing:.05em;
+  clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);
+  transition:.2s;text-transform:uppercase;
+}
+.btn-next:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-next.show{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ STATS GRID (step 1) ═══ */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 18px 18px}
+.stat-box{
+  background:var(--px3);border:2px solid var(--border);
+  padding:12px;text-align:center;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+.stat-ico{font-size:1.3rem;margin-bottom:4px}
+.stat-val{
+  font-family:'Press Start 2P',monospace;font-size:.55rem;
+  color:var(--gold2);line-height:1.6;
+}
+.stat-lbl{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+/* ═══ SIM CHART (step 5) ═══ */
+.sim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 18px 18px}
+.sim-col{
+  background:var(--px3);border:2px solid var(--border);
+  padding:14px 10px;text-align:center;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+.sim-col.featured{border-color:var(--gold);background:rgba(240,192,64,.06)}
+.sim-bar-wrap{
+  width:28px;height:90px;background:var(--border);margin:8px auto;
+  display:flex;align-items:flex-end;
+  clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px);
+}
+.sim-bar{
+  width:100%;background:var(--green);
+  transition:height 1.2s cubic-bezier(.16,1,.3,1);
+}
+.sim-col.featured .sim-bar{background:var(--gold)}
+.sim-per{font-family:'Press Start 2P',monospace;font-size:.4rem;color:var(--muted)}
+.sim-amt{font-family:'Press Start 2P',monospace;font-size:.5rem;color:var(--white);margin-top:4px}
+.sim-lbl{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+/* ═══ INTRO CARD ═══ */
+.intro-header{
+  padding:32px 20px 24px;text-align:center;
+  background:var(--hdr-intro,linear-gradient(135deg,#0a0a28,#141450));
+  border-bottom:3px solid var(--border);position:relative;overflow:hidden;
+}
+.intro-header::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);
+}
+.intro-eyebrow{
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  color:var(--gold);letter-spacing:.2em;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  position:relative;z-index:1;
+}
+.intro-eyebrow::before,.intro-eyebrow::after{content:'★';font-size:.5rem;color:var(--gold)}
+.fin-lg{
+  display:block;margin:0 auto 14px;width:80px;height:80px;
+  filter:drop-shadow(0 0 20px rgba(240,192,64,.5));
+  position:relative;z-index:1;
+  animation:float 3s ease-in-out infinite;
+  image-rendering:pixelated;
+}
+.fin-sm{
+  width:36px;height:36px;flex-shrink:0;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 0 6px rgba(240,192,64,.4));
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.intro-title-px{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(.9rem,3.5vw,1.4rem);
+  color:var(--gold);line-height:1.5;
+  text-shadow:4px 4px 0 rgba(240,192,64,.25),8px 8px 0 rgba(240,192,64,.1);
+  position:relative;z-index:1;margin-bottom:6px;
+}
+.intro-sub{
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  color:var(--green);letter-spacing:.15em;
+  position:relative;z-index:1;
+}
+.intro-body{padding:20px}
+.intro-desc{
+  font-size:.88rem;color:var(--muted);line-height:1.75;
+  text-align:center;margin-bottom:20px;
+}
+.intro-features{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.intro-feat{
+  display:flex;align-items:center;gap:12px;
+  background:var(--px3);border:2px solid var(--border);padding:12px 14px;
+}
+.feat-ico{font-size:1.3rem;flex-shrink:0}
+.feat-name{font-size:.85rem;font-weight:600;color:var(--white)}
+.feat-sub{font-size:.75rem;color:var(--muted);margin-top:2px}
+.btn-start{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:16px;border:none;cursor:pointer;
+  font-family:'Press Start 2P',monospace;font-size:.65rem;
+  color:var(--px);background:var(--gold);
+  letter-spacing:.05em;text-transform:uppercase;
+  clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px);
+  transition:.2s;
+}
+.btn-start:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* ═══ RESULT ═══ */
+.result-hero{
+  padding:32px 20px 24px;text-align:center;border-bottom:3px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.result-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);
+}
+.result-level{
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  letter-spacing:.2em;margin-bottom:10px;color:var(--muted);
+  position:relative;z-index:1;
+}
+.result-icon{font-size:3.5rem;display:block;margin:0 auto 12px;
+  filter:drop-shadow(0 0 20px rgba(240,192,64,.4));position:relative;z-index:1}
+.result-title{
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(.8rem,3vw,1.1rem);
+  line-height:1.6;margin-bottom:10px;position:relative;z-index:1;
+}
+.result-msg{font-size:.85rem;color:var(--muted);line-height:1.7;max-width:320px;margin:0 auto 16px;position:relative;z-index:1}
+.result-score{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Press Start 2P',monospace;font-size:.7rem;
+  background:rgba(240,192,64,.1);border:2px solid var(--gold);
+  padding:8px 18px;position:relative;z-index:1;
+}
+.result-body{padding:20px}
+.result-fin{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--px3);border:2px solid var(--border);border-left:4px solid var(--gold);
+  padding:14px;margin-bottom:20px;
+}
+.result-fin-text{font-size:.85rem;color:rgba(232,232,240,.8);line-height:1.75}
+.result-fin-text strong{color:var(--green)}
+.cta-label{
+  font-family:'Press Start 2P',monospace;font-size:.45rem;
+  color:var(--gold);letter-spacing:.15em;margin-bottom:10px;text-align:center;
+}
+.cta-grid{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.cta-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;cursor:pointer;border:none;
+  font-family:'Sarabun',sans-serif;font-size:.88rem;font-weight:600;
+  text-decoration:none;transition:.2s;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+.cta-btn.primary{background:var(--gold);color:var(--px)}
+.cta-btn.primary:hover{background:var(--gold2)}
+.cta-btn.outline{background:var(--px3);color:var(--white);border:2px solid var(--border)}
+.cta-btn.outline:hover{border-color:var(--gold);color:var(--gold2)}
+.replay-btn{
+  display:block;width:100%;padding:12px;
+  font-family:'Press Start 2P',monospace;font-size:.5rem;
+  background:transparent;border:2px solid var(--border);
+  color:var(--muted);cursor:pointer;text-transform:uppercase;
+  letter-spacing:.1em;transition:.2s;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+.replay-btn:hover{border-color:var(--gold);color:var(--gold)}
+.game-footer-note{
+  text-align:center;font-family:'Press Start 2P',monospace;font-size:.4rem;
+  color:var(--border);margin-top:16px;letter-spacing:.1em;
+}
+
+/* ═══ PIXEL COIN DECORATION ═══ */
+.px-coin{
+  display:inline-block;
+  font-family:'Press Start 2P',monospace;font-size:.5rem;
+  color:var(--gold);background:rgba(240,192,64,.1);
+  border:2px solid var(--gold);padding:3px 8px;
+  clip-path:polygon(4px 0%,calc(100% - 4px) 0%,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0% calc(100% - 4px),0% 4px);
+}
+
+/* MISC */
+.hidden{display:none!important}
+
+@media(max-width:400px){
+  .sim-grid{grid-template-columns:1fr;gap:6px}
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ FIN PIXEL ART SVG DEFINITION ═══ -->
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="fin-char" viewBox="0 0 16 18" shape-rendering="crispEdges">
+      <!-- Antenna -->
+      <rect x="7" y="0" width="2" height="1" fill="#f0c040"/>
+      <rect x="6" y="1" width="1" height="1" fill="#f0c040"/>
+      <rect x="9" y="1" width="1" height="1" fill="#f0c040"/>
+      <!-- Head -->
+      <rect x="3" y="2" width="10" height="1" fill="#f0c040"/>
+      <rect x="2" y="3" width="12" height="8" fill="#f0c040"/>
+      <rect x="3" y="11" width="10" height="1" fill="#f0c040"/>
+      <!-- Head shading (right+bottom) -->
+      <rect x="14" y="3" width="1" height="8" fill="#d4a020"/>
+      <rect x="3" y="12" width="11" height="1" fill="#d4a020"/>
+      <!-- Eyes (left) -->
+      <rect x="4" y="5" width="3" height="3" fill="#0a0a18"/>
+      <rect x="4" y="5" width="1" height="1" fill="#4488ff"/>
+      <!-- Eyes (right) -->
+      <rect x="9" y="5" width="3" height="3" fill="#0a0a18"/>
+      <rect x="9" y="5" width="1" height="1" fill="#4488ff"/>
+      <!-- Smile -->
+      <rect x="5" y="9" width="1" height="1" fill="#0a0a18"/>
+      <rect x="6" y="10" width="4" height="1" fill="#0a0a18"/>
+      <rect x="10" y="9" width="1" height="1" fill="#0a0a18"/>
+      <!-- Body -->
+      <rect x="4" y="13" width="8" height="3" fill="#f0c040"/>
+      <rect x="5" y="16" width="2" height="2" fill="#f0c040"/>
+      <rect x="9" y="16" width="2" height="2" fill="#f0c040"/>
+      <!-- Body shading -->
+      <rect x="12" y="13" width="1" height="3" fill="#d4a020"/>
+      <rect x="5" y="16" width="2" height="1" fill="#d4a020"/>
+      <rect x="9" y="16" width="2" height="1" fill="#d4a020"/>
+      <!-- FIN badge on chest -->
+      <rect x="6" y="14" width="4" height="1" fill="#0a0a18"/>
+      <rect x="6" y="15" width="1" height="1" fill="#0a0a18"/>
+      <rect x="8" y="15" width="2" height="1" fill="#0a0a18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="game-header">
+    <a href="rewards.html" class="back-btn">◄ BACK</a>
+    <div class="header-badge">BMTA COOP<br>SAVINGS GAME</div>
+  </div>
+
+  <!-- PIXEL TITLE -->
+  <div class="pixel-title">FIN CHALLENGE</div>
+  <div class="pixel-sub">▶ เส้นทางสู่ความมั่นคง ◀</div>
+
+  <!-- STEP PROGRESS -->
+  <div class="step-progress" id="stepProgress" style="display:none">
+    <div class="step-dot" id="sd1"></div>
+    <div class="step-dot" id="sd2"></div>
+    <div class="step-dot" id="sd3"></div>
+    <div class="step-dot" id="sd4"></div>
+    <div class="step-dot" id="sd5"></div>
+  </div>
+
+  <!-- STABILITY BAR -->
+  <div class="stability-wrap px-box" id="stabilityWrap" style="display:none">
+    <div class="stability-top">
+      <span class="stability-label">STABILITY</span>
+      <span class="stability-pct" id="stabilityPct">20%</span>
+    </div>
+    <div class="stability-track" id="stabilityTrack">
+      <div class="stability-block" id="sb0"></div>
+      <div class="stability-block" id="sb1"></div>
+      <div class="stability-block" id="sb2"></div>
+      <div class="stability-block" id="sb3"></div>
+      <div class="stability-block" id="sb4"></div>
+      <div class="stability-block" id="sb5"></div>
+      <div class="stability-block" id="sb6"></div>
+      <div class="stability-block" id="sb7"></div>
+      <div class="stability-block" id="sb8"></div>
+      <div class="stability-block" id="sb9"></div>
+    </div>
+  </div>
+
+  <!-- ════ INTRO ════ -->
+  <div class="card" id="screenIntro">
+    <div class="card-inner">
+      <div class="intro-header hdr-intro">
+        <div class="intro-eyebrow">BMTA SAVINGS GAME</div>
+        <svg class="fin-lg"><use href="#fin-char"/></svg>
+        <div class="intro-title-px">FIN CHALLENGE</div>
+        <div class="intro-sub">▶ INSERT COIN TO PLAY ◀</div>
+      </div>
+      <div class="intro-body">
+        <p class="intro-desc">
+          ลองตัดสินใจเรื่องการเงินในแต่ละช่วงชีวิต<br>
+          แล้วดูว่าคุณจะสร้างความมั่นคงได้แค่ไหน
+        </p>
+        <div class="intro-features">
+          <div class="intro-feat">
+            <div class="feat-ico">🎮</div>
+            <div><div class="feat-name">5 สถานการณ์ · เล่นจบใน 90 วินาที</div><div class="feat-sub">เงินเดือน · ฉุกเฉิน · บ้าน · อนาคต</div></div>
+          </div>
+          <div class="intro-feat">
+            <div class="feat-ico">⭐</div>
+            <div><div class="feat-name">Stability Index 0–100%</div><div class="feat-sub">ทุกการตัดสินใจส่งผลต่อคะแนน</div></div>
+          </div>
+          <div class="intro-feat">
+            <div class="feat-ico"><svg width="28" height="28"><use href="#fin-char"/></svg></div>
+            <div><div class="feat-name">FIN ให้คำแนะนำตลอดเกม</div><div class="feat-sub">ผู้ช่วย AI ทางการเงินของสหกรณ์</div></div>
+          </div>
+        </div>
+        <button class="btn-start" onclick="startGame()">▶ START GAME</button>
+        <p class="game-footer-note">ทุกการออมวันนี้ คือความมั่นคงในวันข้างหน้า</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ STEP 1 ════ -->
+  <div class="card hidden" id="screen1">
+    <div class="card-inner">
+      <div class="card-header hdr-work"><span class="card-emoji">🚍</span></div>
+      <div class="step-tag">STAGE 01/05 · เริ่มต้นชีวิตการทำงาน</div>
+      <div class="card-body">
+        <div class="scenario">START: วันแรกของการทำงาน</div>
+        <div class="detail">คุณอายุ 25 ปี เริ่มงานกับ ขสมก. สมัครเป็นสมาชิกสหกรณ์แล้ว เส้นทางสู่ความมั่นคงทางการเงินเริ่มต้นแล้ว</div>
+        <div class="fin-wrap">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="fin-text">สวัสดีครับ! ผม <strong>FIN</strong> ผู้ช่วยทางการเงิน การตัดสินใจเล็กๆ ตั้งแต่วันนี้ จะส่งผลต่ออนาคตของคุณมากครับ</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-ico">👤</div><div class="stat-val">25 PTS</div><div class="stat-lbl">อายุ</div></div>
+        <div class="stat-box"><div class="stat-ico">💵</div><div class="stat-val">18,000฿</div><div class="stat-lbl">รายได้/เดือน</div></div>
+        <div class="stat-box"><div class="stat-ico">🏦</div><div class="stat-val">0฿</div><div class="stat-lbl">เงินออม</div></div>
+        <div class="stat-box"><div class="stat-ico">🎯</div><div class="stat-val">RETIRE</div><div class="stat-lbl">เป้าหมาย</div></div>
+      </div>
+      <div class="next-wrap">
+        <button class="btn-next show" onclick="goStep(2)">▶ NEXT STAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ STEP 2 ════ -->
+  <div class="card hidden" id="screen2">
+    <div class="card-inner">
+      <div class="card-header hdr-money"><span class="card-emoji">💰</span></div>
+      <div class="step-tag">STAGE 02/05 · เงินเดือนเดือนแรก</div>
+      <div class="card-body">
+        <div class="scenario">CHOOSE: จัดการเงินเดือน 18,000฿</div>
+        <div class="detail">หลังหักค่าใช้จ่ายจำเป็น คุณมีเงินเหลือ — จะออมเท่าไหร่?</div>
+        <div class="fin-wrap">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="fin-text"><strong>หลักการ 50-30-20</strong> — 50% ค่าใช้จ่าย 30% ไลฟ์สไตล์ <strong>20% ออม</strong> แม้ออมได้น้อย ก็ดีกว่าไม่ออมเลยครับ</div>
+          </div>
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="choose2(0)">
+          <span class="choice-icon">🛍️</span>
+          <div class="choice-text">ใช้จ่ายทั้งหมด ยังไม่ออม<div class="choice-effect">+0% · NO SAVE = NO GAIN</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose2(1)">
+          <span class="choice-icon">🪙</span>
+          <div class="choice-text">ออม 10% = 1,800฿/เดือน<div class="choice-effect">+15% STABILITY · GOOD START!</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose2(2)">
+          <span class="choice-icon">💚</span>
+          <div class="choice-text">ออม 20% = 3,600฿/เดือน<div class="choice-effect">+25% STABILITY · GREAT MOVE!</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose2(3)">
+          <span class="choice-icon">⭐</span>
+          <div class="choice-text">ออม 30% = 5,400฿/เดือน<div class="choice-effect">+35% STABILITY · MAX SCORE!</div></div>
+        </button>
+      </div>
+      <div class="next-wrap">
+        <button class="btn-next" id="next2" onclick="goStep(3)">▶ NEXT STAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ STEP 3 ════ -->
+  <div class="card hidden" id="screen3">
+    <div class="card-inner">
+      <div class="card-header hdr-emergency"><span class="card-emoji">🚗</span></div>
+      <div class="step-tag">STAGE 03/05 · เหตุการณ์ไม่คาดคิด</div>
+      <div class="card-body">
+        <div class="scenario">DANGER! รถเสียกะทันหัน -8,000฿</div>
+        <div class="detail">เหตุฉุกเฉินมาแล้วโดยไม่ทันตั้งตัว จะจัดการอย่างไร?</div>
+        <div class="fin-wrap">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="fin-text"><strong>นี่แหละคือสิ่งที่เงินฉุกเฉินมีไว้เพื่อ!</strong> ควรมีสำรองอย่างน้อย 3-6 เท่าของเงินเดือนครับ</div>
+          </div>
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="choose3(0)">
+          <span class="choice-icon">🏦</span>
+          <div class="choice-text">ใช้เงินออมที่สะสมไว้<div class="choice-effect">RESILIENCE BONUS! · NO DEBT</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose3(1)">
+          <span class="choice-icon">😰</span>
+          <div class="choice-text">ยืมเงินจากเพื่อน/ครอบครัว<div class="choice-effect">-15% STABILITY · DEBT LOADED</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose3(2)">
+          <span class="choice-icon">💳</span>
+          <div class="choice-text">ผ่อนจ่าย / กู้ฉุกเฉินสหกรณ์<div class="choice-effect">-5% STABILITY · MANAGEABLE</div></div>
+        </button>
+      </div>
+      <div class="next-wrap">
+        <button class="btn-next" id="next3" onclick="goStep(4)">▶ NEXT STAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ STEP 4 ════ -->
+  <div class="card hidden" id="screen4">
+    <div class="card-inner">
+      <div class="card-header hdr-family"><span class="card-emoji">🏠</span></div>
+      <div class="step-tag">STAGE 04/05 · เป้าหมายครอบครัว</div>
+      <div class="card-body">
+        <div class="scenario">MISSION: วางแผนบ้านหลังแรก</div>
+        <div class="detail">คุณเริ่มฝันถึงบ้านและครอบครัว จะวางแผนอย่างไร?</div>
+        <div class="fin-wrap">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="fin-text">เป้าหมายใหญ่ต้องวางแผนระยะยาวครับ <strong>ยิ่งเริ่มเร็ว ยิ่งได้เปรียบ</strong> ดอกเบี้ยทบต้นจะทำงานให้คุณ!</div>
+          </div>
+        </div>
+      </div>
+      <div class="choices">
+        <button class="choice-btn" onclick="choose4(3)">
+          <span class="choice-icon">🤷</span>
+          <div class="choice-text">ยังไม่เริ่มวางแผน รอดูก่อน<div class="choice-effect">-5% STABILITY · GOAL DELAYED</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose4(0)">
+          <span class="choice-icon">📌</span>
+          <div class="choice-text">ออมเท่าเดิมต่อไป<div class="choice-effect">+10% STABILITY · STEADY</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose4(1)">
+          <span class="choice-icon">📈</span>
+          <div class="choice-text">เพิ่มเงินออมเดือนละ 1,000฿<div class="choice-effect">+20% STABILITY · LEVELED UP!</div></div>
+        </button>
+        <button class="choice-btn" onclick="choose4(2)">
+          <span class="choice-icon">✂️</span>
+          <div class="choice-text">ลดรายจ่ายฟุ่มเฟือย ออมเต็มที่<div class="choice-effect">+25% STABILITY · MAX BONUS!</div></div>
+        </button>
+      </div>
+      <div class="next-wrap">
+        <button class="btn-next" id="next4" onclick="goStep(5)">▶ NEXT STAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ STEP 5 ════ -->
+  <div class="card hidden" id="screen5">
+    <div class="card-inner">
+      <div class="card-header hdr-future"><span class="card-emoji">🌅</span></div>
+      <div class="step-tag">STAGE 05/05 · การออมระยะยาว</div>
+      <div class="card-body">
+        <div class="scenario">DATA: เงินออมของคุณในอีก 10 ปี</div>
+        <div class="detail">ออมต่อเนื่องกับสหกรณ์ทุกเดือน ผลลัพธ์ใน 10 ปีจะเป็นแบบนี้</div>
+        <div class="fin-wrap">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="fin-text"><strong>ความมั่นคงไม่ได้เกิดจากการออมครั้งเดียว</strong> แต่เกิดจากการออมอย่างสม่ำเสมอทุกเดือนครับ!</div>
+          </div>
+        </div>
+      </div>
+      <div class="sim-grid">
+        <div class="sim-col">
+          <div class="sim-per">500฿/เดือน</div>
+          <div class="sim-bar-wrap"><div class="sim-bar" id="bar1" style="height:0%"></div></div>
+          <div class="sim-amt">82,000฿</div>
+          <div class="sim-lbl">ใน 10 ปี</div>
+        </div>
+        <div class="sim-col featured">
+          <div class="sim-per">1,000฿/เดือน</div>
+          <div class="sim-bar-wrap"><div class="sim-bar" id="bar2" style="height:0%"></div></div>
+          <div class="sim-amt">164,000฿</div>
+          <div class="sim-lbl">ใน 10 ปี</div>
+        </div>
+        <div class="sim-col">
+          <div class="sim-per">2,000฿/เดือน</div>
+          <div class="sim-bar-wrap"><div class="sim-bar" id="bar3" style="height:0%"></div></div>
+          <div class="sim-amt">328,000฿</div>
+          <div class="sim-lbl">ใน 10 ปี</div>
+        </div>
+      </div>
+      <div class="next-wrap">
+        <button class="btn-next show" onclick="showResult()">▶ SEE RESULT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ RESULT ════ -->
+  <div class="card hidden" id="screenResult">
+    <div class="card-inner">
+      <div class="result-hero" id="resultHero">
+        <div class="result-level" id="resultLevel">GAME CLEAR</div>
+        <span class="result-icon" id="resultIcon">🏆</span>
+        <div class="result-title" id="resultTitle">RESULT</div>
+        <p class="result-msg" id="resultMsg"></p>
+        <div class="result-score">
+          STABILITY: <span id="resultScore">0</span>%
+        </div>
+      </div>
+      <div class="result-body">
+        <div class="result-fin">
+          <svg class="fin-sm"><use href="#fin-char"/></svg>
+          <div>
+            <div class="fin-name">FIN SAYS:</div>
+            <div class="result-fin-text" id="finAdvice"></div>
+          </div>
+        </div>
+        <div class="cta-label">▶ NEXT MISSION</div>
+        <div class="cta-grid">
+          <a href="services.html" class="cta-btn primary">🏦 เริ่มออมกับสหกรณ์วันนี้</a>
+          <a href="services.html" class="cta-btn outline">📊 ดูข้อมูลเงินฝาก</a>
+          <a href="contact.html" class="cta-btn outline">💬 ปรึกษา FIN เพิ่มเติม</a>
+        </div>
+        <button class="replay-btn" onclick="replayGame()">↺ PLAY AGAIN</button>
+        <p class="game-footer-note">BMTA SAVINGS CO-OP · FIN CHALLENGE v1.0</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── STATE ──
+let stability=20, step2Choice=-1;
+
+function setStability(val){
+  stability=Math.max(0,Math.min(100,val));
+  document.getElementById('stabilityPct').textContent=stability+'%';
+  // update 10 blocks
+  const lit=Math.round(stability/10);
+  for(let i=0;i<10;i++){
+    const b=document.getElementById('sb'+i);
+    b.className='stability-block';
+    if(i<lit){
+      if(stability<40) b.classList.add('lit-red');
+      else if(stability<70) b.classList.add('lit-yellow');
+      else b.classList.add('lit-green');
+    }
+  }
+}
+
+function showScreen(id){
+  ['screenIntro','screen1','screen2','screen3','screen4','screen5','screenResult']
+    .forEach(s=>document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateSteps(active){
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('sd'+i);
+    el.className='step-dot';
+    if(i<active) el.classList.add('done');
+    else if(i===active) el.classList.add('active');
+  }
+}
+
+function startGame(){
+  document.getElementById('stepProgress').style.display='flex';
+  document.getElementById('stabilityWrap').style.display='block';
+  setStability(20);
+  goStep(1);
+}
+
+function goStep(n){
+  updateSteps(n);showScreen('screen'+n);
+  if(n===5){
+    setTimeout(()=>{
+      document.getElementById('bar1').style.height='25%';
+      document.getElementById('bar2').style.height='50%';
+      document.getElementById('bar3').style.height='100%';
+    },300);
+  }
+}
+
+function choose2(opt){
+  const btns=document.querySelectorAll('#screen2 .choice-btn');
+  const effects=[0,15,25,35];
+  const cls=['sel-bad','sel-mid','sel-good','sel-good'];
+  step2Choice=opt;
+  btns.forEach((b,i)=>b.className='choice-btn '+(i===opt?cls[opt]:'dimmed'));
+  setStability(stability+effects[opt]);
+  document.getElementById('next2').classList.add('show');
+}
+
+function choose3(opt){
+  const btns=document.querySelectorAll('#screen3 .choice-btn');
+  const cls=['sel-good','sel-bad','sel-mid'];
+  btns.forEach((b,i)=>b.className='choice-btn '+(i===opt?cls[opt]:'dimmed'));
+  const delta=opt===0?(step2Choice>0?10:0):[10,-15,-5][opt];
+  setStability(stability+delta);
+  document.getElementById('next3').classList.add('show');
+}
+
+function choose4(opt){
+  const btns=document.querySelectorAll('#screen4 .choice-btn');
+  const scoreMap={3:-5,0:10,1:20,2:25};
+  const clsMap={3:'sel-bad',0:'sel-mid',1:'sel-good',2:'sel-good'};
+  const btnOpts=[3,0,1,2];
+  btns.forEach((b,i)=>b.className='choice-btn '+(btnOpts[i]===opt?clsMap[opt]:'dimmed'));
+  setStability(stability+scoreMap[opt]);
+  document.getElementById('next4').classList.add('show');
+}
+
+function showResult(){
+  showScreen('screenResult');
+  document.getElementById('resultScore').textContent=stability;
+  const hero=document.getElementById('resultHero');
+  const icon=document.getElementById('resultIcon');
+  const level=document.getElementById('resultLevel');
+  const title=document.getElementById('resultTitle');
+  const msg=document.getElementById('resultMsg');
+  const advice=document.getElementById('finAdvice');
+  if(stability<=40){
+    hero.className='result-hero hdr-result-1';
+    icon.textContent='⚠️'; level.textContent='GAME OVER';
+    title.innerHTML='<span style="color:var(--red)">ยังมีความเสี่ยง</span>';
+    msg.textContent='คุณยังมีความเสี่ยงทางการเงิน หากเกิดเหตุฉุกเฉิน อาจต้องพึ่งพาการกู้ยืม';
+    advice.innerHTML='ลองเริ่มออม<strong>เพียงเดือนละ 500-1,000 บาท</strong>กับสหกรณ์ก่อนก็ได้ครับ แค่เริ่มต้น แล้วค่อยเพิ่มขึ้นทีละนิด FIN';
+  } else if(stability<=70){
+    hero.className='result-hero hdr-result-2';
+    icon.textContent='📈'; level.textContent='STAGE CLEAR';
+    title.innerHTML='<span style="color:var(--gold)">เริ่มมั่นคงแล้ว!</span>';
+    msg.textContent='คุณเริ่มมีวินัยทางการเงินดีแล้ว มีเงินออมช่วยรองรับเหตุฉุกเฉิน';
+    advice.innerHTML='เยี่ยมมากครับ! <strong>ถ้าออมต่อเนื่องได้ทุกเดือน</strong> ความมั่นคงจะเพิ่มขึ้นเรื่อยๆ อย่าหยุดนะครับ FIN';
+  } else {
+    hero.className='result-hero hdr-result-3';
+    icon.textContent='🏆'; level.textContent='PERFECT CLEAR!';
+    title.innerHTML='<span style="color:var(--green)">มั่นคงแล้ว!</span>';
+    msg.textContent='ยินดีด้วย! คุณมีแผนการเงินที่ดี มีเงินออม มีเป้าหมาย พร้อมรับมืออนาคต';
+    advice.innerHTML='<strong>การออมอย่างสม่ำเสมอ คือรากฐานของชีวิตที่มั่นคง</strong> คุณพิสูจน์แล้วว่าทำได้ครับ! FIN';
+  }
+}
+
+function replayGame(){
+  stability=20; step2Choice=-1;
+  document.querySelectorAll('.choice-btn').forEach(b=>b.className='choice-btn');
+  ['next2','next3','next4'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('show');
+  });
+  ['bar1','bar2','bar3'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.height='0%'; });
+  setStability(20);
+  showScreen('screenIntro');
+  document.getElementById('stepProgress').style.display='none';
+  document.getElementById('stabilityWrap').style.display='none';
+}
+</script>
+</body>
+</html>

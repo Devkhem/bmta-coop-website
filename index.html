@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>สหกรณ์ออมทรัพย์ — หน้าแรก</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* 60% */
+  --navy:#0e1f40;
+  --navy-d:#08152c;
+  --navy-l:#162b55;
+  /* 30% */
+  --white:#ffffff;
+  --off:#f4f7ff;
+  --off2:#e8edf8;
+  /* 10% accent */
+  --gold:#f0a500;
+  --gold-l:#ffc234;
+  --gold-d:#c87800;
+  /* Text */
+  --tx:#0e1f40;
+  --tx-2:#4a5680;
+  --tx-3:#8892b0;
+  /* UI */
+  --border:#dde4f5;
+  --r:16px;
+  --r-sm:10px;
+  --sh:0 4px 24px rgba(14,31,64,.08);
+  --sh-l:0 12px 48px rgba(14,31,64,.14);
+  --sh-gold:0 8px 32px rgba(201,168,76,.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sarabun',sans-serif;background:var(--off);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy-d);padding:.42rem 0;font-size:.77rem;color:rgba(255,255,255,.38);letter-spacing:.02em}
+.topbar .wrap{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:rgba(255,255,255,.38);transition:color .2s}.topbar a:hover{color:var(--gold)}
+.topbar-l,.topbar-r{display:flex;align-items:center;gap:1.25rem}
+
+/* ── HEADER ── */
+header{background:var(--navy);position:sticky;top:0;z-index:300;box-shadow:0 2px 0 rgba(255,255,255,.05)}
+.header .wrap{max-width:1200px;margin:0 auto;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.875rem;cursor:default;flex-shrink:0}
+.logo-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 4px 14px rgba(201,168,76,.35);flex-shrink:0}
+.logo-name{font-size:.925rem;font-weight:700;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.logo-sub{font-size:.7rem;color:rgba(255,255,255,.35);letter-spacing:.02em;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:.1rem}
+.nav-links a{color:rgba(255,255,255,.55);padding:.45rem .825rem;border-radius:8px;font-size:.845rem;font-weight:500;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-links a.active{color:var(--gold);font-weight:600}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy-d);font-family:'Sarabun',sans-serif;font-size:.845rem;font-weight:700;padding:.5rem 1.2rem;border-radius:9px;border:none;cursor:pointer;transition:all .25s;white-space:nowrap}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--sh-gold)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}
+.hbg span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ── TICKER ── */
+.ticker{background:rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.12);padding:.4rem 0;overflow:hidden}
+.ticker .wrap{display:flex;align-items:center;gap:1rem;max-width:1200px;margin:0 auto;padding:0 2rem}
+.t-pill{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy-d);font-size:.68rem;font-weight:800;padding:.15rem .65rem;border-radius:3px;flex-shrink:0;letter-spacing:.06em}
+.ticker-text{white-space:nowrap;animation:tick 35s linear infinite;font-size:.79rem;color:var(--tx-2)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{background:var(--navy);min-height:88vh;display:grid;grid-template-columns:1fr 420px;align-items:center;gap:4rem;padding:7rem 2rem 6rem;max-width:1200px;margin:0 auto;position:relative}
+.hero-wrap{background:var(--navy);margin:0 calc(-1*(50vw - 600px));padding:7rem calc(50vw - 600px + 2rem) 6rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold-l);padding:.3rem 1rem;border-radius:50px;font-size:.77rem;font-weight:600;letter-spacing:.05em;margin-bottom:2rem}
+.hero-eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);flex-shrink:0}
+.hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:1.5rem;color:#fff}
+.hero h1 .accent{background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .muted{color:rgba(255,255,255,.25);font-weight:300}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.5);line-height:1.85;max-width:460px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:.875rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy-d);font-family:'Sarabun',sans-serif;font-size:.925rem;font-weight:700;padding:.8rem 1.75rem;border-radius:10px;border:none;cursor:pointer;transition:all .25s;letter-spacing:.01em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--sh-gold)}
+.btn-secondary{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);font-family:'Sarabun',sans-serif;font-size:.925rem;font-weight:600;padding:.8rem 1.75rem;border-radius:10px;border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:all .25s}
+.btn-secondary:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* Hero rate card */
+.rcard{background:rgba(255,255,255,.055);border:1px solid rgba(201,168,76,.18);border-radius:22px;padding:1.75rem;backdrop-filter:blur(16px)}
+.rcard-title{font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+.rcard-title::before{content:'';height:1px;width:16px;background:var(--gold);opacity:.5}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.rr:last-child{border-bottom:none}
+.rr-n{font-size:.82rem;color:rgba(255,255,255,.45)}
+.rr-v{font-size:.95rem;font-weight:700;color:rgba(255,255,255,.85)}
+.rr-v.hl{color:var(--gold-l)}
+.rr-v .new-badge{font-size:.6rem;background:var(--gold);color:var(--navy-d);padding:.08rem .38rem;border-radius:3px;margin-left:.3rem;font-weight:800;vertical-align:middle}
+.rcard-cta{display:block;text-align:center;margin-top:1.25rem;padding:.72rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy-d);font-weight:700;font-size:.85rem;border-radius:12px;transition:all .2s}
+.rcard-cta:hover{transform:translateY(-2px);box-shadow:var(--sh-gold)}
+
+/* ── STATS ── */
+.stats-band{background:var(--white);border-bottom:1px solid var(--border);box-shadow:var(--sh)}
+.stats-band .wrap{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-cell{padding:1.6rem 1rem;text-align:center;border-right:1px solid var(--border);transition:background .25s;position:relative}
+.stat-cell:last-child{border-right:none}
+.stat-cell::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:2.5px;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:1px;transition:width .3s}
+.stat-cell:hover{background:rgba(201,168,76,.025)}.stat-cell:hover::after{width:60%}
+.stat-ico{font-size:1.5rem;margin-bottom:.35rem}
+.stat-n{font-size:1.55rem;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.stat-n .g{color:var(--gold-d)}
+.stat-l{font-size:.77rem;color:var(--tx-3);margin-top:.2rem;letter-spacing:.01em}
+
+/* ── SECTION TEMPLATE ── */
+.section{padding:5.5rem 2rem}
+.section.alt{background:var(--off2)}
+.section.dark{background:var(--navy);color:#fff}
+.s-wrap{max-width:1200px;margin:0 auto}
+.s-head{text-align:center;margin-bottom:3.25rem}
+.s-tag{display:inline-block;background:rgba(201,168,76,.1);color:var(--gold-d);padding:.26rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;margin-bottom:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.section.dark .s-tag{background:rgba(201,168,76,.12);color:var(--gold-l)}
+.s-head h2{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--navy)}
+.section.dark .s-head h2{color:#fff}
+.s-head p{color:var(--tx-2);max-width:440px;margin:0 auto;line-height:1.75;font-size:.95rem}
+.section.dark .s-head p{color:rgba(255,255,255,.5)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1.25rem}
+
+/* ── NEWS CARDS ── */
+.nc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .3s;cursor:pointer;display:block}
+.nc:hover{transform:translateY(-7px);box-shadow:var(--sh-l);border-color:rgba(201,168,76,.2)}
+.nc-img{height:178px;background:linear-gradient(135deg,var(--navy-l),var(--navy));display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.nc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,31,64,.4))}
+.nc-body{padding:1.3rem}
+.nc-cat{font-size:.68rem;font-weight:700;color:var(--gold-d);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
+.nc-body h3{font-size:.95rem;font-weight:700;line-height:1.5;margin-bottom:.4rem;color:var(--tx)}
+.nc-body p{font-size:.83rem;color:var(--tx-2);line-height:1.65;margin-bottom:.875rem}
+.nc-meta{display:flex;gap:.75rem;font-size:.77rem;color:var(--tx-3)}
+
+/* ── SERVICE CARDS ── */
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;transition:all .3s;position:relative;overflow:hidden;cursor:pointer;display:block}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));opacity:0;transition:opacity .3s}
+.sc:hover{transform:translateY(-7px);box-shadow:var(--sh-l);border-color:rgba(201,168,76,.18)}.sc:hover::before{opacity:1}
+.sc-ico{width:58px;height:58px;background:rgba(14,31,64,.05);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto .875rem;transition:all .3s}
+.sc:hover .sc-ico{background:linear-gradient(135deg,var(--gold),var(--gold-l))}
+.sc h3{font-size:.975rem;font-weight:700;margin-bottom:.4rem;color:var(--navy)}
+.sc p{font-size:.83rem;color:var(--tx-2);line-height:1.65}
+.sc-link{display:inline-block;margin-top:.875rem;color:var(--gold-d);font-size:.83rem;font-weight:700}
+
+/* ── ACTIVITY CARDS ── */
+.ac{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;transition:all .3s;cursor:pointer;display:flex}
+.ac:hover{transform:translateY(-4px);box-shadow:var(--sh-l)}
+.ac-date{background:var(--navy);padding:1rem .875rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;flex-shrink:0}
+.ac-day{font-size:1.75rem;font-weight:900;line-height:1;color:var(--gold)}
+.ac-month{font-size:.68rem;opacity:.6;margin-top:.2rem;color:#fff;letter-spacing:.03em}
+.ac-body{padding:.95rem 1.2rem}
+.ac-body h3{font-size:.93rem;font-weight:700;margin-bottom:.2rem;line-height:1.4;color:var(--tx)}
+.ac-body p{font-size:.81rem;color:var(--tx-2)}
+.ac-tag{display:inline-block;background:rgba(201,168,76,.1);color:var(--gold-d);padding:.14rem .58rem;border-radius:50px;font-size:.7rem;font-weight:700;margin-top:.45rem}
+
+/* ── CTA STRIP ── */
+/* ── CTA STRIP ── */
+.cta-strip{background:linear-gradient(160deg,#06101f 0%,#0d1c38 40%,#0a1828 100%);padding:7rem 2rem;text-align:center;position:relative;overflow:hidden}
+
+/* pulsing centre glow */
+.cta-strip::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,0,.13) 0%,transparent 65%);animation:cta-pulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes cta-pulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.18);opacity:1}}
+
+/* floating orbs */
+.cta-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.cta-orb1{width:340px;height:340px;background:rgba(240,165,0,.12);top:-80px;left:-60px;animation:cta-drift1 12s ease-in-out infinite}
+.cta-orb2{width:260px;height:260px;background:rgba(37,99,235,.14);bottom:-60px;right:-40px;animation:cta-drift2 15s ease-in-out infinite}
+.cta-orb3{width:180px;height:180px;background:rgba(240,165,0,.08);top:30%;right:8%;animation:cta-drift1 9s ease-in-out infinite reverse}
+@keyframes cta-drift1{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,15px)}}
+@keyframes cta-drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,-30px)}}
+
+/* grid lines overlay */
+.cta-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 40%,transparent 100%);pointer-events:none}
+
+/* content */
+.cta-inner{position:relative;z-index:2}
+.cta-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.25);border-radius:20px;padding:.35rem .9rem;font-size:.72rem;font-weight:700;color:var(--gold-l);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.5rem}
+.cta-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:cta-pulse 1.5s ease-in-out infinite}
+.cta-strip h3{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:.5rem;letter-spacing:-.03em}
+.cta-strip h3 span{background:linear-gradient(90deg,var(--gold) 0%,var(--gold-l) 40%,#fff8dc 60%,var(--gold-l) 80%,var(--gold) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:cta-shimmer 3s linear infinite}
+@keyframes cta-shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.cta-strip p{color:rgba(255,255,255,.45);margin-bottom:2.5rem;font-size:1rem}
+
+/* stats row */
+.cta-stats{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cta-stat{text-align:center}
+.cta-stat-n{font-size:1.6rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em}
+.cta-stat-l{font-size:.7rem;color:rgba(255,255,255,.4);margin-top:.2rem;text-transform:uppercase;letter-spacing:.06em}
+.cta-divider{width:1px;background:rgba(255,255,255,.1);align-self:stretch}
+
+/* buttons */
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-btn-main{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy-d);font-family:'Sarabun',sans-serif;font-size:1rem;font-weight:800;padding:.85rem 2rem;border-radius:12px;border:none;cursor:pointer;text-decoration:none;transition:all .25s;box-shadow:0 0 0 0 rgba(240,165,0,.5);animation:cta-glow 2.5s ease-in-out infinite}
+@keyframes cta-glow{0%,100%{box-shadow:0 4px 20px rgba(240,165,0,.3)}50%{box-shadow:0 4px 40px rgba(240,165,0,.65),0 0 60px rgba(240,165,0,.25)}}
+.cta-btn-main:hover{transform:translateY(-2px) scale(1.03)}
+.cta-btn-sec{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);font-family:'Sarabun',sans-serif;font-size:1rem;font-weight:600;padding:.85rem 2rem;border-radius:12px;border:1px solid rgba(255,255,255,.15);cursor:pointer;text-decoration:none;transition:all .25s;backdrop-filter:blur(8px)}
+.cta-btn-sec:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ── FOOTER ── */
+footer{background:var(--navy-d);color:rgba(255,255,255,.4);padding:4rem 2rem 1.5rem}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{font-size:.82rem;margin-top:.875rem;line-height:1.85;color:rgba(255,255,255,.28);max-width:240px}
+.f-line{width:26px;height:1.5px;background:linear-gradient(90deg,var(--gold),var(--gold-l));margin:.7rem 0}
+.fc h4{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.1em}
+.fc li{margin-bottom:.4rem}
+.fc a{font-size:.82rem;color:rgba(255,255,255,.32);transition:color .2s}
+.fc a:hover{color:var(--gold)}
+.footer-btm{max-width:1200px;margin:1.25rem auto 0;display:flex;justify-content:space-between;font-size:.75rem;color:rgba(255,255,255,.18);flex-wrap:wrap;gap:.5rem}
+
+/* ── MISC ── */
+.tc{text-align:center}.mt2{margin-top:2rem}.mt3{margin-top:3rem}
+.link-more{display:inline-flex;align-items:center;gap:.4rem;color:var(--tx-2);font-size:.875rem;font-weight:600;padding:.5rem 1.1rem;border-radius:8px;border:1.5px solid var(--border);transition:all .2s}
+.link-more:hover{border-color:var(--gold);color:var(--gold-d)}
+
+/* ══════════════════════════════════════
+   PROMO POPUP MODAL
+══════════════════════════════════════ */
+.pm-overlay{
+  position:fixed;inset:0;z-index:9000;
+  background:rgba(4,9,20,.72);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;
+  opacity:0;pointer-events:none;
+  transition:opacity .4s ease;
+}
+.pm-overlay.show{opacity:1;pointer-events:all;}
+
+.pm-box{
+  position:relative;
+  background:#08152c;
+  border:1px solid rgba(240,165,0,.22);
+  border-radius:24px;
+  width:100%;max-width:960px;
+  max-height:92vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(240,165,0,.12);
+  transform:translateY(40px) scale(.97);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  scrollbar-width:thin;scrollbar-color:rgba(240,165,0,.3) transparent;
+}
+.pm-box::-webkit-scrollbar{width:4px;}
+.pm-box::-webkit-scrollbar-thumb{background:rgba(240,165,0,.3);border-radius:2px;}
+.pm-overlay.show .pm-box{transform:translateY(0) scale(1);}
+
+/* Close button */
+.pm-close{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:flex-end;
+  padding:.75rem 1rem .25rem;
+  background:linear-gradient(180deg,rgba(8,21,44,1) 60%,transparent);
+  pointer-events:none;
+}
+.pm-close-btn{
+  pointer-events:all;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:1rem;color:#fff;
+  transition:all .2s;flex-shrink:0;
+}
+.pm-close-btn:hover{background:rgba(239,68,68,.25);border-color:rgba(239,68,68,.5);color:#f87171;transform:scale(1.08);}
+
+/* Urgent bar inside popup */
+.pm-urgent{
+  background:linear-gradient(90deg,#c62828,#e53935,#c62828);
+  padding:.5rem 2rem;text-align:center;font-size:.82rem;font-weight:700;
+  letter-spacing:.04em;animation:urgentPulse 2s ease-in-out infinite;
+}
+@keyframes urgentPulse{0%,100%{opacity:1}50%{opacity:.85}}
+.pm-urgent span{background:rgba(255,255,255,.2);padding:.1rem .5rem;border-radius:4px;margin:0 .4rem;font-size:.78rem;}
+
+/* Hero inside popup */
+.pm-hero{
+  position:relative;overflow:hidden;
+  padding:3rem 2rem 2.5rem;text-align:center;
+}
+.pm-hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(240,165,0,.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.pm-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.4);
+  color:#ffc234;font-size:.78rem;font-weight:700;
+  padding:.4rem 1rem;border-radius:50px;letter-spacing:.08em;margin-bottom:1.2rem;
+}
+.pm-badge .dot{width:7px;height:7px;border-radius:50%;background:#f0a500;animation:dotBlink 1.2s ease-in-out infinite;}
+@keyframes dotBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.pm-hero h2{
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.15;
+  letter-spacing:-.03em;color:#fff;margin-bottom:.75rem;
+}
+.pm-hero h2 .g{color:#ffc234;}
+.pm-sub{font-size:.95rem;color:rgba(255,255,255,.58);margin-bottom:1.75rem;line-height:1.7;}
+
+/* Countdown */
+.pm-cd{
+  display:inline-flex;gap:1.2rem;align-items:center;
+  background:rgba(255,255,255,.05);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:1.25rem 2rem;margin-bottom:2rem;
+}
+.pm-cd-unit{text-align:center;min-width:60px;}
+.pm-cd-num{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;color:#fff;display:block;line-height:1;font-variant-numeric:tabular-nums;}
+.pm-cd-label{font-size:.65rem;font-weight:700;color:rgba(255,255,255,.38);letter-spacing:.1em;margin-top:.25rem;display:block;}
+.pm-cd-sep{font-size:2rem;font-weight:900;color:#f0a500;opacity:.7;animation:sepBlink 1s ease-in-out infinite;align-self:flex-start;padding-top:.15rem;}
+@keyframes sepBlink{0%,100%{opacity:.7}50%{opacity:.2}}
+
+/* CTA row */
+.pm-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.pm-btn-gold{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,#c87800,#f0a500,#ffc234);
+  color:#08152c;font-family:'Sarabun',sans-serif;font-weight:800;font-size:1rem;
+  padding:.9rem 2.2rem;border-radius:12px;border:none;cursor:pointer;
+  transition:all .3s;letter-spacing:.01em;text-decoration:none;
+}
+.pm-btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(240,165,0,.5);}
+.pm-btn-outline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);
+  font-family:'Sarabun',sans-serif;font-weight:600;font-size:.9rem;
+  padding:.9rem 1.8rem;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  cursor:pointer;transition:all .25s;text-decoration:none;
+}
+.pm-btn-outline:hover{background:rgba(255,255,255,.14);color:#fff;}
+.pm-trust{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  color:rgba(255,255,255,.32);font-size:.77rem;flex-wrap:wrap;
+}
+.pm-trust span{display:flex;align-items:center;gap:.3rem;}
+
+/* Deals inside popup */
+.pm-deals{padding:1.5rem 1.5rem 2rem;}
+.pm-deals-title{text-align:center;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:.4rem;}
+.pm-deals-sub{text-align:center;color:rgba(255,255,255,.4);font-size:.85rem;margin-bottom:1.5rem;}
+.pm-deals-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+@media(max-width:580px){.pm-deals-grid{grid-template-columns:1fr;}}
+
+.pm-deal-card{
+  background:linear-gradient(145deg,rgba(22,43,85,.85),rgba(14,31,64,.98));
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:1.25rem;transition:all .3s;position:relative;overflow:hidden;
+}
+.pm-deal-card:hover{transform:translateY(-3px);border-color:rgba(240,165,0,.25);box-shadow:0 12px 36px rgba(14,31,64,.5);}
+.pm-deal-card.featured{border-color:rgba(240,165,0,.35);}
+.pm-deal-card.featured::after{content:'ยอดนิยม';position:absolute;top:.75rem;right:.75rem;background:linear-gradient(135deg,#c87800,#f0a500);color:#08152c;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:.2rem .6rem;border-radius:20px;}
+
+.pm-deal-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.875rem;}
+.pm-deal-tag{font-size:.65rem;font-weight:800;letter-spacing:.1em;color:#f0a500;margin-bottom:.3rem;}
+.pm-deal-title{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:.3rem;line-height:1.35;}
+.pm-deal-desc{font-size:.78rem;color:rgba(255,255,255,.45);margin-bottom:.875rem;line-height:1.6;}
+.pm-deal-hl{
+  background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.15);
+  border-radius:10px;padding:.7rem .9rem;margin-bottom:.875rem;
+}
+.pm-deal-hl-val{font-size:1.5rem;font-weight:900;color:#ffc234;letter-spacing:-.02em;line-height:1.1;}
+.pm-deal-hl-old{font-size:.75rem;color:rgba(255,255,255,.3);text-decoration:line-through;margin-left:.3rem;}
+.pm-deal-hl-label{font-size:.68rem;color:rgba(255,255,255,.38);}
+.pm-deal-slots{display:flex;align-items:center;gap:.5rem;font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:.75rem;}
+.pm-slots-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;flex:1;overflow:hidden;}
+.pm-slots-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#c87800,#ffc234);}
+.pm-deal-btn{
+  display:block;text-align:center;padding:.65rem;
+  background:linear-gradient(135deg,#c87800,#ffc234);
+  color:#08152c;font-weight:800;font-size:.85rem;
+  border-radius:10px;text-decoration:none;transition:all .2s;
+}
+.pm-deal-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(240,165,0,.4);}
+
+/* Dismiss bar */
+.pm-dismiss{
+  text-align:center;padding:1rem 1.5rem 1.5rem;
+  font-size:.78rem;color:rgba(255,255,255,.25);
+}
+.pm-dismiss button{
+  background:none;border:none;color:rgba(255,255,255,.35);
+  font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;
+  padding:.3rem .8rem;border-radius:6px;transition:color .2s;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.pm-dismiss button:hover{color:rgba(255,255,255,.6);}
+
+/* Overlay no-scroll */
+body.pm-open{overflow:hidden;}
+
+/* ══════════════════════════════════
+   น้องฟิน CALCULATOR SECTION
+══════════════════════════════════ */
+.fin-section{background:linear-gradient(135deg,var(--navy-d) 0%,#0d1f45 50%,#1a1035 100%);padding:5rem 2rem;position:relative;overflow:hidden}
+.fin-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(240,165,0,.08),transparent 65%);pointer-events:none}
+.fin-section::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+
+.fin-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;position:relative;z-index:1}
+
+/* Mascot side */
+.fin-mascot-side{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
+.fin-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(240,165,0,.12);border:1px solid rgba(240,165,0,.3);color:#ffc234;font-size:.75rem;font-weight:700;padding:.35rem 1rem;border-radius:50px;letter-spacing:.06em}
+.fin-badge .fin-pulse{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:finPulse 1.4s ease-in-out infinite}
+@keyframes finPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.fin-avatar-wrap{position:relative;display:inline-block}
+.fin-avatar{
+  width:120px;height:120px;border-radius:28px;
+  background:linear-gradient(135deg,#f0a500,#f5c842);
+  display:flex;align-items:center;justify-content:center;font-size:3.5rem;
+  box-shadow:0 8px 40px rgba(240,165,0,.45),0 0 0 1px rgba(240,165,0,.2);
+  animation:finFloat 3s ease-in-out infinite;
+}
+@keyframes finFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fin-speech{
+  position:absolute;top:-18px;left:130px;
+  background:#fff;color:#0e1f40;font-size:.78rem;font-weight:700;
+  padding:.4rem .875rem;border-radius:20px;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.fin-speech::before{content:'';position:absolute;left:-8px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:#fff}
+
+.fin-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;color:#fff;line-height:1.2;letter-spacing:-.02em}
+.fin-title span{background:linear-gradient(135deg,var(--gold),#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fin-desc{color:rgba(255,255,255,.5);font-size:.95rem;line-height:1.75;max-width:380px}
+.fin-trust{display:flex;gap:1.5rem;flex-wrap:wrap}
+.fin-trust-item{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:rgba(255,255,255,.4)}
+.fin-trust-item .tick{color:var(--gold);font-size:1rem}
+
+/* Calculator card */
+.fin-calc-card{
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;
+  padding:2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  position:relative;
+}
+.fin-calc-card::before{content:'';position:absolute;inset:0;border-radius:24px;background:linear-gradient(135deg,rgba(240,165,0,.06),transparent 60%);pointer-events:none}
+
+.fin-calc-header{display:flex;align-items:center;gap:.875rem;margin-bottom:1.5rem}
+.fin-calc-ico{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#f5c842);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 16px rgba(240,165,0,.35)}
+.fin-calc-title{font-size:1.05rem;font-weight:800;color:#fff}
+.fin-calc-sub{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.1rem}
+
+/* Slider group */
+.fin-slider-group{display:flex;flex-direction:column;gap:1.25rem;margin-bottom:1.5rem}
+.fin-sl-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.fin-sl-name{font-size:.82rem;color:rgba(255,255,255,.5);font-weight:500}
+.fin-sl-val{font-size:1rem;font-weight:800;color:var(--gold)}
+.fin-sl-val small{font-size:.65rem;font-weight:400;color:rgba(255,255,255,.3);margin-left:.2rem}
+.fin-range{
+  width:100%;height:5px;border-radius:3px;
+  -webkit-appearance:none;appearance:none;
+  background:linear-gradient(to right,var(--gold) var(--pct,40%),rgba(255,255,255,.15) var(--pct,40%));
+  cursor:pointer;outline:none;
+}
+.fin-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f5c842);box-shadow:0 2px 10px rgba(240,165,0,.5);cursor:pointer;border:2px solid rgba(255,255,255,.3)}
+
+/* Result boxes */
+.fin-results{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.fin-res-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:.875rem 1rem;text-align:center}
+.fin-res-label{font-size:.68rem;color:rgba(255,255,255,.35);margin-bottom:.3rem;font-weight:500}
+.fin-res-val{font-size:1.3rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.fin-res-val.gold{color:var(--gold)}
+.fin-res-val.green{color:#4ade80}
+
+/* Lock / CTA */
+.fin-cta-area{position:relative}
+.fin-lock-overlay{
+  position:absolute;inset:0;z-index:5;
+  background:linear-gradient(180deg,transparent 0%,rgba(8,14,28,.95) 40%);
+  border-radius:0 0 10px 10px;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5rem;
+}
+.fin-lock-inner{text-align:center}
+.fin-lock-icon{font-size:1.5rem;margin-bottom:.3rem}
+.fin-lock-text{font-size:.75rem;color:rgba(255,255,255,.5)}
+
+.fin-more-rows{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem;filter:blur(3px);pointer-events:none}
+.fin-more-row{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.8rem}
+.fin-more-row span:first-child{color:rgba(255,255,255,.35)}
+.fin-more-row span:last-child{font-weight:700;color:rgba(255,255,255,.6)}
+
+.fin-btn-primary{
+  width:100%;padding:.9rem;margin-top:.5rem;
+  background:linear-gradient(135deg,var(--gold),#f5c842);
+  color:#08152c;font-family:'Sarabun',sans-serif;font-weight:800;font-size:1rem;
+  border:none;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(240,165,0,.4);
+  transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.fin-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(240,165,0,.6)}
+.fin-btn-primary .lock-ico{font-size:.85rem;opacity:.8}
+
+/* ── SAVINGS ROADMAP CARD ── */
+.fin-roadmap-card .rm-section-label{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.6rem}
+.rm-rec-box{
+  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.18);
+  border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.4rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.rm-rec-left{display:flex;flex-direction:column;gap:.2rem}
+.rm-rec-label{font-size:.72rem;color:rgba(255,255,255,.4);font-weight:500}
+.rm-rec-amount{font-size:1.5rem;font-weight:900;color:#4ade80;font-variant-numeric:tabular-nums}
+.rm-rec-amount small{font-size:.6rem;font-weight:400;color:rgba(255,255,255,.3);margin-left:.2rem}
+.rm-rec-pct{font-size:.65rem;font-weight:700;color:rgba(74,222,128,.6);background:rgba(74,222,128,.1);padding:.2rem .6rem;border-radius:8px}
+
+/* bars chart */
+.rm-chart{display:flex;align-items:flex-end;gap:.5rem;height:130px;margin-bottom:.6rem;padding:0 .2rem}
+.rm-col{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;gap:.3rem}
+.rm-bar-track{width:100%;flex:1;display:flex;align-items:flex-end;position:relative}
+.rm-bar{
+  width:100%;border-radius:6px 6px 3px 3px;
+  transition:height .5s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;min-height:6px;
+}
+.rm-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent)}
+.rm-bar-y1 {background:linear-gradient(180deg,#86efac,#4ade80)}
+.rm-bar-y3 {background:linear-gradient(180deg,#4ade80,#22c55e)}
+.rm-bar-y5 {background:linear-gradient(180deg,#22c55e,#16a34a)}
+.rm-bar-y10{background:linear-gradient(180deg,#16a34a,#166534)}
+.rm-val{font-size:.62rem;font-weight:800;color:#4ade80;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm-yr{font-size:.62rem;color:rgba(255,255,255,.3);font-weight:600}
+
+/* interest note */
+.rm-interest-note{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:.6rem .9rem;margin-top:.75rem;
+}
+.rm-int-item{text-align:center}
+.rm-int-label{font-size:.6rem;color:rgba(255,255,255,.3);margin-bottom:.15rem}
+.rm-int-val{font-size:.8rem;font-weight:800;color:rgba(255,255,255,.6)}
+
+/* ── AUTH MODAL ── */
+.auth-overlay{
+  position:fixed;inset:0;z-index:10000;
+  background:rgba(4,9,20,.8);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.auth-overlay.open{opacity:1;pointer-events:all}
+.auth-modal{
+  background:#0e1f40;border:1px solid rgba(240,165,0,.2);
+  border-radius:24px;width:100%;max-width:420px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+  transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.auth-overlay.open .auth-modal{transform:translateY(0) scale(1)}
+
+.auth-top{
+  background:linear-gradient(135deg,#08152c,#0e1f40);
+  padding:2rem 2rem 1.5rem;text-align:center;position:relative;
+}
+.auth-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.08);border:none;color:rgba(255,255,255,.5);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;transition:all .2s}
+.auth-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.auth-avatar{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--gold),#f5c842);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 6px 24px rgba(240,165,0,.4)}
+.auth-title{font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:.3rem}
+.auth-subtitle{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.6}
+
+/* Tabs */
+.auth-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.08)}
+.auth-tab{flex:1;padding:.875rem;text-align:center;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.35);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.auth-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+.auth-body{padding:1.5rem}
+.auth-form{display:flex;flex-direction:column;gap:.875rem}
+.auth-field label{display:block;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.45);margin-bottom:.35rem;letter-spacing:.04em;text-transform:uppercase}
+.auth-field input{
+  width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:.75rem 1rem;color:#fff;font-family:'Sarabun',sans-serif;
+  font-size:.95rem;outline:none;transition:border-color .2s;
+}
+.auth-field input:focus{border-color:rgba(240,165,0,.5);background:rgba(255,255,255,.1)}
+.auth-field input::placeholder{color:rgba(255,255,255,.25)}
+.auth-submit{
+  width:100%;padding:.875rem;margin-top:.25rem;
+  background:linear-gradient(135deg,var(--gold),#f5c842);
+  color:#08152c;font-family:'Sarabun',sans-serif;font-weight:800;font-size:1rem;
+  border:none;border-radius:12px;cursor:pointer;transition:all .25s;
+}
+.auth-submit:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(240,165,0,.4)}
+.auth-divider{display:flex;align-items:center;gap:.75rem;color:rgba(255,255,255,.2);font-size:.78rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.auth-social{
+  width:100%;padding:.75rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;color:rgba(255,255,255,.6);font-family:'Sarabun',sans-serif;
+  font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:all .2s;
+}
+.auth-social:hover{background:rgba(255,255,255,.12);color:#fff}
+.auth-footer{text-align:center;margin-top:.875rem;font-size:.78rem;color:rgba(255,255,255,.3)}
+.auth-footer a{color:var(--gold);cursor:pointer;font-weight:600}
+.auth-footer a:hover{text-decoration:underline}
+.auth-benefit{
+  background:rgba(240,165,0,.07);border:1px solid rgba(240,165,0,.15);
+  border-radius:10px;padding:.875rem;margin-bottom:.875rem;
+  font-size:.78rem;color:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:.35rem;
+}
+.auth-benefit-item{display:flex;align-items:center;gap:.5rem}
+.auth-benefit-item .abi{color:var(--gold)}
+
+@media(max-width:900px){
+  .fin-wrap{grid-template-columns:1fr}
+  .fin-mascot-side{align-items:center;text-align:center}
+  .fin-desc{max-width:100%;text-align:center}
+  .fin-trust{justify-content:center}
+  .fin-speech{display:none}
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}
+.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:3rem}.rcard{display:none}
+  .g4{grid-template-columns:1fr 1fr}.stats-band .wrap{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  .g3,.g2{grid-template-columns:1fr}.topbar-l{display:none}
+  .nav-links,.nav-cta{display:none}
+  .hbg{display:flex}
+  nav.open .nav-links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--navy);padding:1rem 1.5rem;gap:.2rem}
+  nav.open .nav-links a{display:block;padding:.6rem .75rem}
+  .hero{padding:5rem 1.5rem 4rem;min-height:auto}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:480px){
+  .stats-band .wrap{grid-template-columns:1fr 1fr}
+  .stat-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-cell:nth-child(odd){border-right:1px solid var(--border)}
+  .stat-cell:nth-last-child(-n+2){border-bottom:none}
+}
+
+/* ── VIKTOR ODDY ADAPTATIONS ── */
+
+/* Scroll reveal */
+.vo-reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.vo-reveal.vo-in{opacity:1;transform:translateY(0)}
+.vo-reveal.vo-d1{transition-delay:.1s}
+.vo-reveal.vo-d2{transition-delay:.2s}
+.vo-reveal.vo-d3{transition-delay:.3s}
+
+/* Image marquee */
+.vo-marquee-outer{overflow:hidden;padding:48px 0;background:var(--off2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.vo-marquee-track{display:flex;width:max-content;animation:voMarquee 35s linear infinite}
+.vo-marquee-track:hover{animation-play-state:paused}
+.vo-marquee-card{
+  flex-shrink:0;width:220px;height:150px;border-radius:16px;
+  margin:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-l));
+  box-shadow:0 4px 20px rgba(14,31,64,.15);
+  color:#fff;font-size:1.5rem;cursor:default;transition:transform .3s;
+}
+.vo-marquee-card:hover{transform:translateY(-4px) scale(1.03)}
+.vo-marquee-card span{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.5px}
+.vo-marquee-card .vo-mc-num{font-size:1.3rem;font-weight:900;color:var(--gold-l);line-height:1}
+@keyframes voMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Testimonial carousel */
+.vo-testi-section{padding:5rem 0;overflow:hidden;background:var(--white)}
+.vo-testi-header{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.vo-testi-header h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.vo-testi-header h2 em{font-style:normal;color:var(--gold-d)}
+.vo-stars{display:flex;align-items:center;gap:8px}
+.vo-stars svg{width:18px;height:18px;fill:var(--navy);flex-shrink:0}
+.vo-stars span{font-size:.8rem;font-weight:700;color:var(--navy)}
+.vo-testi-track-wrap{position:relative}
+.vo-testi-track{display:flex;gap:20px;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.vo-testi-card{
+  flex-shrink:0;width:380px;
+  background:var(--white);border:1px solid var(--border);border-radius:28px;
+  padding:28px 28px 24px;
+  box-shadow:0 4px 20px rgba(14,31,64,.07);
+  transition:box-shadow .3s,transform .3s;
+}
+.vo-testi-card:hover{box-shadow:0 10px 40px rgba(14,31,64,.13);transform:translateY(-4px)}
+.vo-testi-quote{font-size:.88rem;color:var(--tx);line-height:1.75;margin:12px 0 20px}
+.vo-testi-author{display:flex;align-items:center;gap:12px}
+.vo-testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--off2)}
+.vo-testi-name{font-size:.85rem;font-weight:700;color:var(--navy)}
+.vo-testi-role{font-size:.75rem;color:var(--tx-3)}
+.vo-testi-nav{display:flex;gap:10px;padding:0 2rem;max-width:1200px;margin:1.5rem auto 0}
+.vo-testi-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(14,31,64,.18);
+  background:var(--white);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;
+}
+.vo-testi-btn:hover{background:var(--off);border-color:var(--navy)}
+.vo-testi-btn svg{width:18px;height:18px;color:var(--navy)}
+
+/* Fixed bottom nav */
+.vo-bottom-nav{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:9000;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:50px;padding:8px 8px 8px 20px;
+  box-shadow:0 8px 40px rgba(14,31,64,.18),0 2px 8px rgba(14,31,64,.08),0 0 0 1px rgba(14,31,64,.06);
+  white-space:nowrap;
+}
+.vo-bn-logo{font-size:.82rem;font-weight:700;color:var(--navy);letter-spacing:.5px}
+.vo-bn-cta{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:linear-gradient(135deg,var(--navy),var(--navy-l));
+  color:#fff;font-family:'Sarabun',sans-serif;font-size:.85rem;font-weight:700;
+  padding:10px 22px;border-radius:50px;border:none;cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 2px 8px rgba(14,31,64,.3),inset 0 1px 0 rgba(255,255,255,.15);
+  transition:.2s;
+}
+.vo-bn-cta:hover{opacity:.9;transform:translateY(-1px)}
+
+@media(max-width:640px){
+  .vo-marquee-card{width:160px;height:110px}
+  .vo-testi-card{width:300px}
+  .vo-testi-header{flex-direction:column;align-items:flex-start;gap:12px}
+  .vo-bottom-nav{padding:6px 6px 6px 14px;bottom:14px}
+  .vo-bn-logo{font-size:.72rem}
+  .vo-bn-cta{font-size:.78rem;padding:8px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-l"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-r" style="gap:.4rem">
+      <a href="admin-dashboard.html" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(240,165,0,.15);color:var(--gold-l);font-size:.72rem;font-weight:700;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(240,165,0,.3);transition:all .2s" onmouseover="this.style.background='rgba(240,165,0,.25)'" onmouseout="this.style.background='rgba(240,165,0,.15)'">🔐 Admin</a>
+      <a href="attendance.html" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:.72rem;font-weight:600;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(255,255,255,.1);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.13)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.color='rgba(255,255,255,.6)'">📋 ลา/มาสาย</a>
+      <a href="car-booking.html" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:.72rem;font-weight:600;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(255,255,255,.1);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.13)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.color='rgba(255,255,255,.6)'">🚗 จองรถ</a>
+      <a href="staff.html" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);font-size:.72rem;font-weight:600;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(255,255,255,.1);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.13)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.07)';this.style.color='rgba(255,255,255,.6)'">🔐 เจ้าหน้าที่</a>
+      <a href="agent-office.html" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(59,130,246,.15);color:#60a5fa;font-size:.72rem;font-weight:700;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(59,130,246,.3);transition:all .2s" onmouseover="this.style.background='rgba(59,130,246,.25)';this.style.color='#93c5fd'" onmouseout="this.style.background='rgba(59,130,246,.15)';this.style.color='#60a5fa'">🤖 AI Office</a>
+      <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;background:rgba(212,175,55,.15);color:#d4af37;font-size:.72rem;font-weight:700;padding:.28rem .65rem;border-radius:6px;border:1px solid rgba(212,175,55,.3);transition:all .2s" onmouseover="this.style.background='rgba(212,175,55,.25)';this.style.color='#f0c84a'" onmouseout="this.style.background='rgba(212,175,55,.15)';this.style.color='#d4af37'">⚙️ Admin Fino</a>
+      <span style="width:1px;height:14px;background:rgba(255,255,255,.12);margin:0 .2rem"></span>
+      <span style="color:rgba(255,255,255,.38)">วันที่ 15 พฤษภาคม 2568</span>
+      <a href="#" style="color:rgba(255,255,255,.55)">เข้าสู่ระบบสมาชิก →</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="hdr">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA Logo" style="height:44px;width:auto;object-fit:contain;filter:brightness(0) invert(1)"/>
+      <div><div class="logo-name">สหกรณ์ออมทรัพย์ ขสมก.</div><div class="logo-sub">BMTA SAVINGS AND CREDIT CO-OPERATIVE</div></div>
+    </a>
+    <div class="hbg" id="hbg" onclick="this.closest('.wrap').parentElement.classList.toggle('open')"><span></span><span></span><span></span></div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">หน้าแรก</a>
+      <a href="news.html">ข่าวสาร</a>
+      <a href="daily-news.html">ข่าวรายวัน</a>
+      <a href="activities.html">กิจกรรม</a>
+      <a href="services.html">บริการ</a>
+      <a href="shares.html">หุ้น</a>
+      <a href="contact.html">ติดต่อ</a>
+    </nav>
+    <a href="search.html" class="nav-search-btn" title="ค้นหา" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:1rem;text-decoration:none;transition:.2s;flex-shrink:0" onmouseover="this.style.background='rgba(240,165,0,.25)';this.style.borderColor='rgba(240,165,0,.5)'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(255,255,255,.2)'">🔍</a>
+    <a href="contact.html" class="nav-cta">สมัครสมาชิก →</a>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="wrap">
+    <span class="t-pill">ด่วน</span>
+    <div style="overflow:hidden;flex:1">
+      <span class="ticker-text">🔥 <a href="search.html" style="color:var(--gold);font-weight:700">โปรโมชั่นพิเศษ! ดอกเบี้ยลด 1% + รับหุ้นฟรี 10,000฿ →</a> &nbsp;|&nbsp; 📌 เปิดรับสมาชิกใหม่ 2568 &nbsp;|&nbsp; 💰 ดอกเบี้ยเงินกู้สามัญ 6.00% ต่อปี &nbsp;|&nbsp; 📅 ประชุมใหญ่ 20 มิ.ย. 2568 &nbsp;|&nbsp; ⚡ เงินกู้ฉุกเฉินอนุมัติ 24 ชม. &nbsp;|&nbsp; 🎓 ทุนการศึกษาบุตรสมาชิกเปิดรับสมัครแล้ว &nbsp;|&nbsp; 🔥 <a href="search.html" style="color:var(--gold);font-weight:700">โปรโมชั่นพิเศษ! ดอกเบี้ยลด 1% + รับหุ้นฟรี 10,000฿ →</a> &nbsp;|&nbsp; 📌 เปิดรับสมาชิกใหม่ 2568 &nbsp;|&nbsp; 💰 ดอกเบี้ยเงินกู้สามัญ 6.00% ต่อปี &nbsp;|&nbsp; 📅 ประชุมใหญ่ 20 มิ.ย. 2568 &nbsp;|&nbsp; ⚡ เงินกู้ฉุกเฉินอนุมัติ 24 ชม.</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div style="position:relative;overflow:hidden;background:var(--navy)">
+
+  <!-- Building image with 3D parallax -->
+  <div id="heroBg" style="position:absolute;inset:0;z-index:0;transform-origin:center center;will-change:transform;transition:transform .1s linear">
+    <img src="building.jpg?v=2"
+      style="width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.08);filter:brightness(.45) saturate(1.1)" alt="อาคารสหกรณ์ออมทรัพย์"/>
+  </div>
+
+  <!-- Cinematic gradient overlays -->
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,14,28,.92) 0%,rgba(8,14,28,.7) 45%,rgba(8,14,28,.35) 100%)"></div>
+  <div style="position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 50%,rgba(8,14,28,.95) 100%)"></div>
+
+  <!-- Yellow glow from building accent -->
+  <div style="position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:800px;height:300px;background:radial-gradient(ellipse,rgba(240,165,0,.12) 0%,transparent 70%);z-index:2;pointer-events:none"></div>
+
+  <!-- Horizontal scan lines (cinematic effect) -->
+  <div style="position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.03) 3px,rgba(0,0,0,.03) 4px);pointer-events:none"></div>
+
+  <!-- Corner accent -->
+  <div style="position:absolute;top:0;right:0;width:300px;height:300px;border-right:2px solid rgba(240,165,0,.15);border-top:2px solid rgba(240,165,0,.15);z-index:3;pointer-events:none"></div>
+  <div style="position:absolute;bottom:0;left:0;width:200px;height:200px;border-left:2px solid rgba(240,165,0,.1);border-bottom:2px solid rgba(240,165,0,.1);z-index:3;pointer-events:none"></div>
+
+<div style="max-width:1200px;margin:0 auto;padding:7rem 2rem 6rem;display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center;position:relative;z-index:10" class="hero-layout">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span>ก่อตั้งมากกว่า 30 ปี · ไว้วางใจได้</div>
+      <!-- Phase 4 UX Writing -->
+      <h1 style="font-size:clamp(2.5rem,5vw,3.75rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;color:#fff;margin-bottom:1.5rem">
+        สหกรณ์ออมทรัพย์<br/>
+        <span style="background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">องค์การขนส่งมวลชนกรุงเทพ</span><br/>
+        <span style="color:rgba(255,255,255,.22);font-weight:300;font-size:80%">เพื่อสมาชิกและครอบครัว</span>
+      </h1>
+      <p style="font-size:1.05rem;color:rgba(255,255,255,.5);line-height:1.85;max-width:460px;margin-bottom:1.75rem">บริการสินเชื่อ เงินฝาก และสวัสดิการครบวงจร สำหรับสมาชิกกว่า 12,500 คน ด้วยความไว้วางใจมากกว่า 3 ทศวรรษ</p>
+
+      <!-- ── AI SEARCH BAR ── -->
+      <div style="max-width:480px;margin-bottom:1.75rem">
+        <div id="heroSearchBox" style="display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.6rem .6rem .6rem 1.25rem;box-shadow:0 4px 32px rgba(0,0,0,.3);transition:all .25s">
+          <span style="font-size:1rem;opacity:.6;flex-shrink:0">🔍</span>
+          <input id="heroSearchInput"
+            placeholder="ค้นหา เงินกู้ สวัสดิการ ระเบียบ..."
+            style="flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Sarabun',sans-serif;font-size:.95rem;min-width:0"
+            onkeydown="if(event.key==='Enter') heroSearch()"
+            onfocus="document.getElementById('heroSearchBox').style.borderColor='rgba(240,165,0,.6)';document.getElementById('heroSearchBox').style.background='rgba(255,255,255,.14)'"
+            onblur="document.getElementById('heroSearchBox').style.borderColor='rgba(255,255,255,.2)';document.getElementById('heroSearchBox').style.background='rgba(255,255,255,.1)'"
+          />
+          <button onclick="heroSearch()" style="background:linear-gradient(135deg,#f0a500,#f5c842);border:none;border-radius:40px;padding:.55rem 1.2rem;color:#08152c;font-family:'Sarabun',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;flex-shrink:0;white-space:nowrap;transition:all .2s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">ค้นหา AI ✨</button>
+        </div>
+        <!-- Quick chips -->
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">
+          <button onclick="heroSearchQ('เงินกู้สามัญ')" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.3rem .85rem;color:rgba(255,255,255,.65);font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s" onmouseover="this.style.borderColor='rgba(240,165,0,.5)';this.style.color='#f0a500'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.65)'">💰 เงินกู้สามัญ</button>
+          <button onclick="heroSearchQ('ดอกเบี้ย')" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.3rem .85rem;color:rgba(255,255,255,.65);font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s" onmouseover="this.style.borderColor='rgba(240,165,0,.5)';this.style.color='#f0a500'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.65)'">📈 ดอกเบี้ย</button>
+          <button onclick="heroSearchQ('สวัสดิการสมาชิก')" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.3rem .85rem;color:rgba(255,255,255,.65);font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s" onmouseover="this.style.borderColor='rgba(240,165,0,.5)';this.style.color='#f0a500'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.65)'">❤️ สวัสดิการ</button>
+          <button onclick="heroSearchQ('สมัครสมาชิก')" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.3rem .85rem;color:rgba(255,255,255,.65);font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s" onmouseover="this.style.borderColor='rgba(240,165,0,.5)';this.style.color='#f0a500'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.65)'">👥 สมัครสมาชิก</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:.875rem;flex-wrap:wrap">
+        <a href="services.html" class="btn-primary">สอบถามสิทธิ์ของคุณ →</a>
+        <a href="contact.html" class="btn-secondary">ติดต่อเจ้าหน้าที่</a>
+      </div>
+      <!-- Trust indicators -->
+      <div style="display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07)">
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.38)"><span style="color:var(--gold);font-size:1.1rem">✓</span>ดอกเบี้ยต่ำกว่าธนาคาร</div>
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.38)"><span style="color:var(--gold);font-size:1.1rem">✓</span>อนุมัติรวดเร็ว</div>
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.38)"><span style="color:var(--gold);font-size:1.1rem">✓</span>สวัสดิการครบวงจร</div>
+      </div>
+    </div>
+    <!-- ══ FINO EMBEDDED WINDOW ══ -->
+    <div style="
+      background:rgba(6,14,30,.85);
+      border:1px solid rgba(240,165,0,.2);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(240,165,0,.08);
+      backdrop-filter:blur(20px);
+      display:flex;flex-direction:column;
+      height:520px;
+    " id="heroFinoWin">
+
+      <!-- Title bar (macOS style) -->
+      <div style="
+        background:linear-gradient(135deg,#08152c,#0e1f40);
+        padding:.625rem 1rem;
+        display:flex;align-items:center;gap:.75rem;
+        border-bottom:1px solid rgba(240,165,0,.12);
+        flex-shrink:0;
+      ">
+        <!-- Traffic lights -->
+        <div style="display:flex;gap:6px;align-items:center">
+          <div style="width:12px;height:12px;border-radius:50%;background:#ff5f57;cursor:pointer" title="ปิด"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#febc2e;cursor:pointer" title="ย่อ"></div>
+          <div style="width:12px;height:12px;border-radius:50%;background:#28c840;cursor:pointer;font-size:8px;display:flex;align-items:center;justify-content:center" onclick="window.open('fino.html')" title="เปิดเต็มจอ">⤢</div>
+        </div>
+        <!-- Avatar + name -->
+        <div style="width:1px;height:16px;background:rgba(255,255,255,.1)"></div>
+        <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#f0a500,#f5c842);display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 2px 8px rgba(240,165,0,.4)">🤖</div>
+        <div>
+          <div style="font-size:.8rem;font-weight:700;color:#fff;line-height:1.2">น้องฟิน <span style="color:#f0a500;font-size:.65rem;font-weight:600">AI Assistant</span></div>
+          <div style="font-size:.62rem;color:#4ade80;display:flex;align-items:center;gap:3px">
+            <span style="width:5px;height:5px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse 2s infinite"></span>Online
+          </div>
+        </div>
+        <a href="fino.html" style="margin-left:auto;font-size:.7rem;color:rgba(255,255,255,.3);background:rgba(255,255,255,.06);padding:.2rem .625rem;border-radius:6px;text-decoration:none;transition:.2s" onmouseover="this.style.color='#f0a500'" onmouseout="this.style.color='rgba(255,255,255,.3)'">เปิดเต็มจอ →</a>
+      </div>
+
+      <!-- Quick chips -->
+      <div style="
+        padding:.5rem .875rem;
+        display:flex;gap:.4rem;overflow-x:auto;
+        border-bottom:1px solid rgba(255,255,255,.05);
+        flex-shrink:0;scrollbar-width:none;
+      " id="heroFinoChips">
+        <style>#heroFinoChips::-webkit-scrollbar{display:none}</style>
+        <button onclick="heroFinoAsk('ดอกเบี้ยเงินกู้เท่าไร?')" style="padding:.3rem .7rem;border-radius:16px;font-size:.7rem;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);color:#f5c842;white-space:nowrap;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0">💰 ดอกเบี้ยเงินกู้</button>
+        <button onclick="heroFinoAsk('กู้ได้สูงสุดเท่าไร?')" style="padding:.3rem .7rem;border-radius:16px;font-size:.7rem;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);color:#f5c842;white-space:nowrap;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0">📊 วงเงินกู้</button>
+        <button onclick="heroFinoAsk('สมัครสมาชิกทำอย่างไร?')" style="padding:.3rem .7rem;border-radius:16px;font-size:.7rem;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);color:#f5c842;white-space:nowrap;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0">📝 สมัครสมาชิก</button>
+        <button onclick="heroFinoAsk('สวัสดิการมีอะไรบ้าง?')" style="padding:.3rem .7rem;border-radius:16px;font-size:.7rem;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);color:#f5c842;white-space:nowrap;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0">🎁 สวัสดิการ</button>
+        <button onclick="heroFinoAsk('เงินฝากดอกเบี้ยเท่าไร?')" style="padding:.3rem .7rem;border-radius:16px;font-size:.7rem;background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);color:#f5c842;white-space:nowrap;cursor:pointer;font-family:'Sarabun',sans-serif;flex-shrink:0">🏦 เงินฝาก</button>
+      </div>
+
+      <!-- Chat messages -->
+      <div id="heroFinoChat" style="flex:1;overflow-y:auto;padding:.875rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:thin;scrollbar-color:rgba(240,165,0,.2) transparent">
+        <!-- Welcome msg -->
+        <div style="display:flex;gap:.5rem;align-items:flex-start">
+          <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#f0a500,#f5c842);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0">🤖</div>
+          <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:14px;border-bottom-left-radius:3px;padding:.6rem .875rem;font-size:.8rem;line-height:1.65;color:#e8eaf0;max-width:88%">
+            สวัสดีครับ! ผม <strong style="color:#f5c842">น้องฟิน</strong> 😊<br/>
+            ถามเรื่อง<strong style="color:#f0a500">เงินกู้ เงินฝาก สวัสดิการ</strong>ได้เลยนะครับ
+          </div>
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <div style="
+        border-top:1px solid rgba(240,165,0,.1);
+        padding:.6rem .875rem;
+        display:flex;gap:.5rem;align-items:center;
+        background:#08152c;flex-shrink:0;
+      ">
+        <input id="heroFinoInput" type="text"
+          placeholder="พิมพ์คำถามที่นี่..."
+          style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:.5rem .875rem;color:#fff;font-family:'Sarabun',sans-serif;font-size:.82rem;outline:none;"
+          onkeydown="if(event.key==='Enter')heroFinoSend()"
+          onfocus="this.style.borderColor='rgba(240,165,0,.4)'"
+          onblur="this.style.borderColor='rgba(255,255,255,.1)'"
+        />
+        <button onclick="heroFinoSend()" style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f0a500,#f5c842);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:.2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">➤</button>
+      </div>
+
+    </div>
+    <!-- ══ END FINO WINDOW ══ -->
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="wrap">
+    <div class="stat-cell"><div class="stat-ico">👥</div><div class="stat-n"><span class="counter" data-t="12500">0</span><small style="font-size:.85rem;font-weight:500;color:var(--tx-3)"> คน</small></div><div class="stat-l">สมาชิกทั้งหมด</div></div>
+    <div class="stat-cell"><div class="stat-ico">💎</div><div class="stat-n"><span class="counter g" data-t="450">0</span><small style="font-size:.85rem;font-weight:500;color:var(--tx-3)"> ล้านบาท</small></div><div class="stat-l">ทุนเรือนหุ้น</div></div>
+    <div class="stat-cell"><div class="stat-ico">📈</div><div class="stat-n"><span class="counter" data-t="680">0</span><small style="font-size:.85rem;font-weight:500;color:var(--tx-3)"> ล้านบาท</small></div><div class="stat-l">สินทรัพย์รวม</div></div>
+    <div class="stat-cell"><div class="stat-ico">🏆</div><div class="stat-n"><span class="g">30</span><span style="color:var(--gold-d);font-weight:700">+</span><small style="font-size:.85rem;font-weight:500;color:var(--tx-3)"> ปี</small></div><div class="stat-l">แห่งความไว้วางใจ</div></div>
+  </div>
+</div>
+
+<!-- ══ MARQUEE (Viktor Oddy adapted) ══ -->
+<div class="vo-marquee-outer">
+  <div class="vo-marquee-track" id="voMarqueeTrack">
+    <div class="vo-marquee-card"><div>💰</div><div class="vo-mc-num">6.00%</div><span>เงินกู้สามัญ/ปี</span></div>
+    <div class="vo-marquee-card"><div>⚡</div><div class="vo-mc-num">4.00%</div><span>เงินกู้ฉุกเฉิน/ปี</span></div>
+    <div class="vo-marquee-card"><div>🏦</div><div class="vo-mc-num">3.25%</div><span>เงินฝากพิเศษ/ปี</span></div>
+    <div class="vo-marquee-card"><div>🎓</div><div class="vo-mc-num">2,500฿</div><span>ทุนการศึกษาบุตร</span></div>
+    <div class="vo-marquee-card"><div>👥</div><div class="vo-mc-num">12,500+</div><span>สมาชิกทั้งหมด</span></div>
+    <div class="vo-marquee-card"><div>💎</div><div class="vo-mc-num">450 ล้าน</div><span>ทุนเรือนหุ้น</span></div>
+    <div class="vo-marquee-card"><div>🛡️</div><div class="vo-mc-num">30+</div><span>ปีแห่งความไว้วางใจ</span></div>
+    <div class="vo-marquee-card"><div>🏠</div><div class="vo-mc-num">2.40%</div><span>เงินกู้ซ่อมบ้าน/ปี</span></div>
+    <!-- duplicated for seamless loop -->
+    <div class="vo-marquee-card"><div>💰</div><div class="vo-mc-num">6.00%</div><span>เงินกู้สามัญ/ปี</span></div>
+    <div class="vo-marquee-card"><div>⚡</div><div class="vo-mc-num">4.00%</div><span>เงินกู้ฉุกเฉิน/ปี</span></div>
+    <div class="vo-marquee-card"><div>🏦</div><div class="vo-mc-num">3.25%</div><span>เงินฝากพิเศษ/ปี</span></div>
+    <div class="vo-marquee-card"><div>🎓</div><div class="vo-mc-num">2,500฿</div><span>ทุนการศึกษาบุตร</span></div>
+    <div class="vo-marquee-card"><div>👥</div><div class="vo-mc-num">12,500+</div><span>สมาชิกทั้งหมด</span></div>
+    <div class="vo-marquee-card"><div>💎</div><div class="vo-mc-num">450 ล้าน</div><span>ทุนเรือนหุ้น</span></div>
+    <div class="vo-marquee-card"><div>🛡️</div><div class="vo-mc-num">30+</div><span>ปีแห่งความไว้วางใจ</span></div>
+    <div class="vo-marquee-card"><div>🏠</div><div class="vo-mc-num">2.40%</div><span>เงินกู้ซ่อมบ้าน/ปี</span></div>
+  </div>
+</div>
+
+<!-- ══ CALCULATOR + ROADMAP ══ -->
+<section class="fin-section">
+  <div class="fin-wrap">
+
+    <!-- LEFT: Calculator card -->
+    <div class="fin-calc-card rv">
+      <div class="fin-calc-header">
+        <div class="fin-calc-ico">🧮</div>
+        <div>
+          <div class="fin-calc-title">คำนวณเงินกู้สามัญ</div>
+          <div class="fin-calc-sub">ปรับ slider แล้วดูผลทันที</div>
+        </div>
+      </div>
+
+      <div class="fin-slider-group">
+        <div>
+          <div class="fin-sl-label">
+            <span class="fin-sl-name">💼 เงินเดือนของคุณ</span>
+            <span class="fin-sl-val" id="finSalaryDisp">25,000 <small>บาท</small></span>
+          </div>
+          <input type="range" class="fin-range" id="finSalary" min="10000" max="80000" value="25000" step="500" oninput="calcFin()" style="--pct:20%"/>
+          <div style="display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.2);margin-top:.2rem"><span>10,000</span><span>80,000</span></div>
+        </div>
+        <div>
+          <div class="fin-sl-label">
+            <span class="fin-sl-name">📅 จำนวนงวด</span>
+            <span class="fin-sl-val" id="finTermDisp">60 <small>งวด</small></span>
+          </div>
+          <input type="range" class="fin-range" id="finTerm" min="12" max="96" value="60" step="6" oninput="calcFin()" style="--pct:50%"/>
+          <div style="display:flex;justify-content:space-between;font-size:.65rem;color:rgba(255,255,255,.2);margin-top:.2rem"><span>12 งวด</span><span>96 งวด</span></div>
+        </div>
+      </div>
+
+      <div class="fin-results">
+        <div class="fin-res-box">
+          <div class="fin-res-label">💰 กู้ได้สูงสุด</div>
+          <div class="fin-res-val gold" id="finMax">750,000</div>
+          <div style="font-size:.65rem;color:rgba(255,255,255,.3);margin-top:.2rem">บาท</div>
+        </div>
+        <div class="fin-res-box">
+          <div class="fin-res-label">📅 ผ่อน/เดือน</div>
+          <div class="fin-res-val green" id="finMonthly">13,750</div>
+          <div style="font-size:.65rem;color:rgba(255,255,255,.3);margin-top:.2rem">บาท</div>
+        </div>
+      </div>
+
+      <div class="fin-cta-area">
+        <div class="fin-more-rows" id="finMoreRows">
+          <div class="fin-more-row"><span>💸 ดอกเบี้ยรวม</span><span id="finInt">xxxxxxxx บาท</span></div>
+          <div class="fin-more-row"><span>🧾 ยอดชำระรวม</span><span id="finTotal">xxxxxxxx บาท</span></div>
+          <div class="fin-more-row"><span>📊 อัตราดอกเบี้ย</span><span>11.00% ต่อปี</span></div>
+          <div class="fin-more-row"><span>⏱ ระยะเวลา</span><span id="finYears">5 ปี</span></div>
+        </div>
+        <div class="fin-lock-overlay">
+          <div class="fin-lock-inner">
+            <div class="fin-lock-icon">🔒</div>
+            <div class="fin-lock-text">เข้าสู่ระบบเพื่อดูผลลัพธ์เต็ม</div>
+          </div>
+        </div>
+        <button class="fin-btn-primary" onclick="openAuth('login')">
+          <span class="lock-ico">🔐</span>
+          เข้าสู่ระบบ / สมัคร เพื่อดูผลเต็ม + ยื่นกู้
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Savings Roadmap card -->
+    <div class="fin-calc-card fin-roadmap-card">
+      <div class="fin-calc-header">
+        <div class="fin-calc-ico" style="background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 16px rgba(34,197,94,.35)">🌱</div>
+        <div>
+          <div class="fin-calc-title">Road Map เงินฝาก</div>
+          <div class="fin-calc-sub">แผนความยั่งยืนทางการเงิน</div>
+        </div>
+      </div>
+
+      <!-- Recommended savings -->
+      <div class="rm-rec-box">
+        <div class="rm-rec-left">
+          <div class="rm-rec-label">แนะนำออมต่อเดือน</div>
+          <div class="rm-rec-amount" id="rmRecSaving">2,500<small>บาท</small></div>
+          <div style="font-size:.65rem;color:rgba(74,222,128,.5);margin-top:.15rem">เชื่อมกับเงินเดือนด้านซ้ายอัตโนมัติ</div>
+        </div>
+        <div class="rm-rec-pct">10% ของเงินเดือน</div>
+      </div>
+
+      <!-- Visual bar chart -->
+      <div class="rm-section-label">การเติบโตของเงินออม (ดอกเบี้ย 3.25%/ปี)</div>
+      <div class="rm-chart">
+        <div class="rm-col">
+          <div class="rm-val" id="rmVal1">-</div>
+          <div class="rm-bar-track"><div class="rm-bar rm-bar-y1" id="rmBar1" style="height:8%"></div></div>
+          <div class="rm-yr">1 ปี</div>
+        </div>
+        <div class="rm-col">
+          <div class="rm-val" id="rmVal3">-</div>
+          <div class="rm-bar-track"><div class="rm-bar rm-bar-y3" id="rmBar3" style="height:25%"></div></div>
+          <div class="rm-yr">3 ปี</div>
+        </div>
+        <div class="rm-col">
+          <div class="rm-val" id="rmVal5">-</div>
+          <div class="rm-bar-track"><div class="rm-bar rm-bar-y5" id="rmBar5" style="height:45%"></div></div>
+          <div class="rm-yr">5 ปี</div>
+        </div>
+        <div class="rm-col">
+          <div class="rm-val" id="rmVal10">-</div>
+          <div class="rm-bar-track"><div class="rm-bar rm-bar-y10" id="rmBar10" style="height:100%"></div></div>
+          <div class="rm-yr">10 ปี</div>
+        </div>
+      </div>
+
+      <!-- Summary notes -->
+      <div class="rm-interest-note">
+        <div class="rm-int-item">
+          <div class="rm-int-label">เงินฝากออมทรัพย์พิเศษ</div>
+          <div class="rm-int-val">3.25% / ปี</div>
+        </div>
+        <div class="rm-int-item">
+          <div class="rm-int-label">ออมขั้นต่ำ</div>
+          <div class="rm-int-val">100,000 บาท</div>
+        </div>
+        <div class="rm-int-item">
+          <div class="rm-int-label">ถอนได้</div>
+          <div class="rm-int-val">1 ครั้ง/เดือน</div>
+        </div>
+      </div>
+
+      <button class="fin-btn-primary" style="background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 24px rgba(34,197,94,.35);margin-top:.85rem" onclick="openAuth('register')">
+        <span>🌱</span> เริ่มออมเพื่ออนาคต
+      </button>
+    </div>
+
+  </div>
+</section>
+<!-- ══ END CALCULATOR + ROADMAP ══ -->
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-modal">
+    <div class="auth-top">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+      <div class="auth-avatar">🤖</div>
+      <div class="auth-title" id="authTitle">เข้าสู่ระบบสมาชิก</div>
+      <div class="auth-subtitle" id="authSub">เพื่อดูผลคำนวณเต็ม และยื่นคำขอกู้เงินออนไลน์</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">เข้าสู่ระบบ</div>
+      <div class="auth-tab" id="tabRegister" onclick="switchTab('register')">สมัครสมาชิก</div>
+    </div>
+    <div class="auth-body">
+
+      <!-- Login benefits -->
+      <div class="auth-benefit">
+        <div class="auth-benefit-item"><span class="abi">✨</span>ดูผลคำนวณเงินกู้แบบเต็ม</div>
+        <div class="auth-benefit-item"><span class="abi">📋</span>ยื่นคำขอกู้เงินออนไลน์</div>
+        <div class="auth-benefit-item"><span class="abi">📊</span>ดูสถานะ Credit Score ของตัวเอง</div>
+        <div class="auth-benefit-item"><span class="abi">💬</span>คุยกับน้องฟิน AI ได้ไม่จำกัด</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form">
+        <div class="auth-field">
+          <label>รหัสพนักงาน / เลขสมาชิก</label>
+          <input type="text" placeholder="เช่น 12345 หรือ M-00142" id="loginId"/>
+        </div>
+        <div class="auth-field">
+          <label>รหัสผ่าน</label>
+          <input type="password" placeholder="รหัสผ่านของคุณ" id="loginPwd"/>
+        </div>
+        <button class="auth-submit" onclick="doLogin()">🔐 เข้าสู่ระบบ</button>
+        <div class="auth-divider">หรือ</div>
+        <button class="auth-social" onclick="doSocialLogin()">
+          <span>🏢</span> เข้าสู่ระบบด้วยบัตรประชาชน
+        </button>
+        <div class="auth-footer">
+          ยังไม่มีบัญชี? <a onclick="switchTab('register')">สมัครสมาชิกฟรี →</a><br/>
+          <a style="color:rgba(255,255,255,.3);font-size:.72rem">ลืมรหัสผ่าน? ติดต่อ 02-197-6690</a>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" class="auth-form" style="display:none">
+        <div class="auth-field">
+          <label>รหัสพนักงาน ขสมก.</label>
+          <input type="text" placeholder="กรอกรหัสพนักงาน 5 หลัก" id="regEmpId"/>
+        </div>
+        <div class="auth-field">
+          <label>เลขบัตรประชาชน</label>
+          <input type="text" placeholder="x-xxxx-xxxxx-xx-x" id="regNatId" maxlength="13"/>
+        </div>
+        <div class="auth-field">
+          <label>เบอร์มือถือ</label>
+          <input type="tel" placeholder="0xx-xxx-xxxx" id="regPhone"/>
+        </div>
+        <div class="auth-field">
+          <label>ตั้งรหัสผ่าน</label>
+          <input type="password" placeholder="อย่างน้อย 8 ตัวอักษร" id="regPwd"/>
+        </div>
+        <button class="auth-submit" onclick="doRegister()">✨ สมัครสมาชิกฟรี</button>
+        <div class="auth-footer">
+          มีบัญชีแล้ว? <a onclick="switchTab('login')">← เข้าสู่ระบบ</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<section class="section">
+  <div class="s-wrap">
+    <div class="s-head"><div class="s-tag">📰 ข่าวสาร</div><h2 class="rv">ข่าวสารล่าสุด</h2><p class="rv d1">ประกาศและความเคลื่อนไหวสำคัญ</p></div>
+    <div class="g3">
+      <a href="https://bmta05.com/%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b8%97%e0%b8%b2%e0%b8%87%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%95%e0%b8%b4%e0%b8%94%e0%b8%95%e0%b9%88%e0%b8%ad/" target="_blank" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#1e3a6e)">📣</div>
+        <div class="nc-body">
+          <div class="nc-cat">ข่าวสารสหกรณ์</div>
+          <h3>ช่องทางการติดต่อสหกรณ์ออมทรัพย์ ขสมก.</h3>
+          <p>ข้อมูลช่องทางการติดต่อและการให้บริการสมาชิกทุกประเภท</p>
+          <div class="nc-meta"><span>📅 7 พ.ค. 2569</span><span>🔗 bmta05.com</span></div>
+        </div>
+      </a>
+      <a href="https://bmta05.com/%e0%b8%9c%e0%b8%b9%e0%b9%89%e0%b9%84%e0%b8%94%e0%b9%89%e0%b8%a3%e0%b8%b1%e0%b8%9a%e0%b8%97%e0%b8%b8%e0%b8%99%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%a8%e0%b8%b6%e0%b8%81%e0%b8%a9%e0%b8%b2%e0%b8%9a%e0%b8%b8/" target="_blank" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#064e3b,#065f46)">🎓</div>
+        <div class="nc-body">
+          <div class="nc-cat">สวัสดิการ</div>
+          <h3>รายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก</h3>
+          <p>ประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิกประจำปี</p>
+          <div class="nc-meta"><span>📅 4 มี.ค. 2569</span><span>🔗 bmta05.com</span></div>
+        </div>
+      </a>
+      <a href="https://bmta05.com/%e0%b8%9b%e0%b8%a3%e0%b8%b0%e0%b8%8a%e0%b8%b2%e0%b8%aa%e0%b8%b1%e0%b8%a1%e0%b8%9e%e0%b8%b1%e0%b8%99%e0%b8%98%e0%b9%8c-%e0%b9%80%e0%b8%a1-%e0%b8%a2-2569/" target="_blank" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#78350f,#92400e)">📰</div>
+        <div class="nc-body">
+          <div class="nc-cat">ประชาสัมพันธ์</div>
+          <h3>ประชาสัมพันธ์ เมษายน 2569</h3>
+          <p>ข่าวประชาสัมพันธ์และกิจกรรมของสหกรณ์ประจำเดือนเมษายน 2569</p>
+          <div class="nc-meta"><span>📅 20 ม.ค. 2569</span><span>🔗 bmta05.com</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="tc mt2"><a href="https://bmta05.com/news-and-event/" target="_blank" class="link-more">ดูข่าวสารทั้งหมดที่ bmta05.com →</a></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section alt">
+  <div class="s-wrap">
+    <div class="s-head"><div class="s-tag">🏦 บริการ</div><h2 class="rv">บริการของเรา</h2><p class="rv d1">บริการทางการเงินครบวงจรที่ออกแบบมาเพื่อสมาชิก</p></div>
+    <div class="g4">
+      <a href="services.html" class="sc rv d1"><div class="sc-ico">💰</div><h3>เงินกู้สามัญ</h3><p>กู้สูงสุด 80 เท่า ดอกเบี้ยต่ำ ผ่อนยาวสูงสุด 25 ปี</p><div class="sc-link">รายละเอียด →</div></a>
+      <a href="services.html" class="sc rv d2"><div class="sc-ico">⚡</div><h3>เงินกู้ฉุกเฉิน</h3><p>อนุมัติ 24 ชม. วงเงิน 3 เท่าเงินเดือน ไม่ต้องค้ำ</p><div class="sc-link">รายละเอียด →</div></a>
+      <a href="services.html" class="sc rv d3"><div class="sc-ico">🏠</div><h3>เงินกู้พิเศษ</h3><p>บ้าน รถยนต์ ลงทุน มีหลักประกัน</p><div class="sc-link">รายละเอียด →</div></a>
+      <a href="services.html" class="sc rv d4"><div class="sc-ico">🎁</div><h3>สวัสดิการ</h3><p>ทุนการศึกษา รักษาพยาบาล อัคคีภัย ครบ</p><div class="sc-link">รายละเอียด →</div></a>
+    </div>
+    <div class="tc mt2"><a href="services.html" class="link-more">ดูบริการทั้งหมด →</a></div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="section">
+  <div class="s-wrap">
+    <div class="s-head"><div class="s-tag">🎉 กิจกรรม</div><h2 class="rv">กิจกรรมที่กำลังจะมาถึง</h2></div>
+    <div class="g2">
+      <a href="activities.html" class="ac rv d1"><div class="ac-date"><span class="ac-day">20</span><span class="ac-month">มิ.ย.</span></div><div class="ac-body"><h3>ประชุมใหญ่สามัญประจำปี 2568</h3><p>ห้องประชุมใหญ่ ชั้น 5 เวลา 09.00 น.</p><span class="ac-tag">ประชุม</span></div></a>
+      <a href="activities.html" class="ac rv d2"><div class="ac-date" style="background:#064e3b"><span class="ac-day">5</span><span class="ac-month">ก.ค.</span></div><div class="ac-body"><h3>อบรมการออมเพื่อวัยเกษียณ</h3><p>ห้องอบรม 201 รับ 80 คน ฟรี</p><span class="ac-tag">อบรม</span></div></a>
+      <a href="activities.html" class="ac rv d1"><div class="ac-date" style="background:#78350f"><span class="ac-day">15</span><span class="ac-month">ก.ค.</span></div><div class="ac-body"><h3>CSR บำเพ็ญประโยชน์ 2568</h3><p>กิจกรรมจิตอาสา มอบทุนการศึกษา</p><span class="ac-tag">CSR</span></div></a>
+      <a href="activities.html" class="ac rv d2"><div class="ac-date" style="background:#2e1065"><span class="ac-day">10</span><span class="ac-month">ส.ค.</span></div><div class="ac-body"><h3>ทัศนศึกษาเชียงใหม่ 3 วัน 2 คืน</h3><p>สมาชิกและครอบครัว 2,500 บาท/คน</p><span class="ac-tag">ท่องเที่ยว</span></div></a>
+    </div>
+    <div class="tc mt2"><a href="activities.html" class="link-more">ดูกิจกรรมทั้งหมด →</a></div>
+  </div>
+</section>
+
+<!-- ══ FIN CHALLENGE SECTION ══ -->
+<section class="section vo-reveal" style="background:var(--navy-d);padding:4rem 2rem">
+  <div class="s-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1000px;margin:0 auto">
+      <!-- Left: text -->
+      <div>
+        <div class="s-tag" style="background:rgba(240,165,0,.12);color:var(--gold-l);margin-bottom:1rem">🎮 MINI GAME</div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:1rem;line-height:1.2">
+          เล่นเกม<br>
+          <span style="background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;background-clip:text;color:transparent">FIN Challenge</span>
+        </h2>
+        <p style="color:rgba(255,255,255,.5);font-size:.95rem;line-height:1.8;margin-bottom:1.75rem">
+          จำลองการตัดสินใจทางการเงินในชีวิตจริง กับ FIN ผู้ช่วย AI ของสหกรณ์ เล่นจบใน 90 วินาที รู้เลยว่าคุณมั่นคงแค่ไหน
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.25rem">
+          <span style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);font-size:.78rem;padding:.3rem .875rem;border-radius:50px;border:1px solid rgba(255,255,255,.1)">🕐 90 วินาที</span>
+          <span style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);font-size:.78rem;padding:.3rem .875rem;border-radius:50px;border:1px solid rgba(255,255,255,.1)">🎯 5 สถานการณ์</span>
+          <span style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);font-size:.78rem;padding:.3rem .875rem;border-radius:50px;border:1px solid rgba(255,255,255,.1)">🤖 มีน้อง FIN แนะนำ</span>
+        </div>
+        <a href="game.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:.5rem">▶ เริ่มเล่นเลย</a>
+      </div>
+      <!-- Right: 8-bit preview card -->
+      <div style="display:flex;justify-content:center">
+        <a href="game.html" style="text-decoration:none;display:block;width:100%;max-width:280px">
+          <div style="background:#0a0a18;border:3px solid #3a3a6a;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(240,165,0,.15)'" onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+            <!-- scanlines -->
+            <div style="position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.1) 2px,rgba(0,0,0,.1) 4px);z-index:2"></div>
+            <!-- header -->
+            <div style="height:120px;background:linear-gradient(135deg,#0a0a28,#141450);display:flex;align-items:center;justify-content:center;border-bottom:3px solid #3a3a6a;position:relative">
+              <span style="display:block;animation:float 3s ease-in-out infinite"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 16 18" style="image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(240,192,64,.6))"><rect x="7" y="0" width="2" height="1" fill="#f0c040"/><rect x="6" y="1" width="1" height="1" fill="#f0c040"/><rect x="9" y="1" width="1" height="1" fill="#f0c040"/><rect x="3" y="2" width="10" height="1" fill="#f0c040"/><rect x="2" y="3" width="12" height="8" fill="#f0c040"/><rect x="3" y="11" width="10" height="1" fill="#f0c040"/><rect x="14" y="3" width="1" height="8" fill="#d4a020"/><rect x="3" y="12" width="11" height="1" fill="#d4a020"/><rect x="4" y="5" width="3" height="3" fill="#0a0a18"/><rect x="4" y="5" width="1" height="1" fill="#4488ff"/><rect x="9" y="5" width="3" height="3" fill="#0a0a18"/><rect x="9" y="5" width="1" height="1" fill="#4488ff"/><rect x="5" y="9" width="1" height="1" fill="#0a0a18"/><rect x="6" y="10" width="4" height="1" fill="#0a0a18"/><rect x="10" y="9" width="1" height="1" fill="#0a0a18"/><rect x="4" y="13" width="8" height="3" fill="#f0c040"/><rect x="5" y="16" width="2" height="2" fill="#f0c040"/><rect x="9" y="16" width="2" height="2" fill="#f0c040"/><rect x="12" y="13" width="1" height="3" fill="#d4a020"/><rect x="6" y="14" width="4" height="1" fill="#0a0a18"/></svg></span>
+              <div style="position:absolute;top:8px;right:10px;font-family:'Press Start 2P',monospace;font-size:.45rem;color:var(--gold);background:rgba(240,165,0,.12);padding:2px 6px;border:1px solid rgba(240,165,0,.3)">NEW!</div>
+            </div>
+            <!-- body -->
+            <div style="padding:14px 16px">
+              <div style="font-family:'Press Start 2P',monospace;font-size:.55rem;color:#f0c040;margin-bottom:6px;text-shadow:2px 2px 0 rgba(240,192,64,.2)">FIN CHALLENGE</div>
+              <div style="font-size:.78rem;color:#7878a0;margin-bottom:10px;line-height:1.5">เส้นทางสู่ความมั่นคง</div>
+              <!-- pixel bar -->
+              <div style="display:flex;gap:3px;height:8px;margin-bottom:10px">
+                <div style="flex:1;background:#22dd66;clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px)"></div>
+                <div style="flex:1;background:#22dd66;clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px)"></div>
+                <div style="flex:1;background:#f0c040;clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px)"></div>
+                <div style="flex:1;background:#3a3a6a;clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px)"></div>
+                <div style="flex:1;background:#3a3a6a;clip-path:polygon(2px 0%,calc(100% - 2px) 0%,100% 2px,100% calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,0% calc(100% - 2px),0% 2px)"></div>
+              </div>
+              <div style="font-family:'Press Start 2P',monospace;font-size:.45rem;color:#f0c040;text-align:center;padding:8px;background:rgba(240,192,64,.08);border:2px solid rgba(240,192,64,.2)">▶ PRESS START</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:700px){
+  .fin-challenge-grid{grid-template-columns:1fr!important}
+}
+</style>
+
+<!-- ══ TESTIMONIALS (Viktor Oddy adapted) ══ -->
+<div class="vo-testi-section">
+  <div class="vo-testi-header vo-reveal">
+    <h2>สมาชิกพูดถึง<em>สหกรณ์</em></h2>
+    <div class="vo-stars">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>5/5 สมาชิกพอใจ</span>
+    </div>
+  </div>
+  <div class="vo-testi-track-wrap" style="padding:0 2rem;max-width:1200px;margin:0 auto;overflow:hidden">
+    <div class="vo-testi-track" id="voTestiTrack">
+      <div class="vo-testi-card">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M0 18V11.5C0 8.833.611 6.556 1.833 4.667 3.056 2.778 5.056 1.333 7.833.333L9 2.167C7.556 2.778 6.389 3.611 5.5 4.667c-.889 1.056-1.389 2.222-1.5 3.5H7V18H0ZM12.333 18V11.5c0-2.667.611-4.944 1.834-6.833C15.389 2.778 17.389 1.333 20.167.333L21.333 2.167c-1.444.611-2.611 1.444-3.5 2.5-.889 1.056-1.389 2.222-1.5 3.5H19.5V18H12.333Z" fill="#0e1f40" fill-opacity=".12"/></svg>
+        <p class="vo-testi-quote">สหกรณ์ช่วยให้ผมผ่านวิกฤตได้หลายครั้ง ทั้งเรื่องซ่อมบ้านและค่าเทอมลูก ดอกเบี้ยต่ำและอนุมัติเร็วมาก เจ้าหน้าที่ใจดีมากครับ</p>
+        <div class="vo-testi-author">
+          <div class="vo-testi-avatar" style="background:linear-gradient(135deg,var(--navy),var(--navy-l));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem">ส</div>
+          <div><div class="vo-testi-name">พิทวัส จ.</div><div class="vo-testi-role">พนักงานขับรถ · สมาชิก 12 ปี</div></div>
+        </div>
+      </div>
+      <div class="vo-testi-card">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M0 18V11.5C0 8.833.611 6.556 1.833 4.667 3.056 2.778 5.056 1.333 7.833.333L9 2.167C7.556 2.778 6.389 3.611 5.5 4.667c-.889 1.056-1.389 2.222-1.5 3.5H7V18H0ZM12.333 18V11.5c0-2.667.611-4.944 1.834-6.833C15.389 2.778 17.389 1.333 20.167.333L21.333 2.167c-1.444.611-2.611 1.444-3.5 2.5-.889 1.056-1.389 2.222-1.5 3.5H19.5V18H12.333Z" fill="#0e1f40" fill-opacity=".12"/></svg>
+        <p class="vo-testi-quote">ออมเงินกับสหกรณ์มา 8 ปีแล้ว ดอกเบี้ยดีกว่าธนาคารทั่วไป และได้เงินปันผลทุกปี ภูมิใจที่เป็นสมาชิกค่ะ</p>
+        <div class="vo-testi-author">
+          <div class="vo-testi-avatar" style="background:linear-gradient(135deg,#c87800,var(--gold));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem">ว</div>
+          <div><div class="vo-testi-name">วิไลพร ร.</div><div class="vo-testi-role">พนักงานธุรการ · สมาชิก 8 ปี</div></div>
+        </div>
+      </div>
+      <div class="vo-testi-card">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M0 18V11.5C0 8.833.611 6.556 1.833 4.667 3.056 2.778 5.056 1.333 7.833.333L9 2.167C7.556 2.778 6.389 3.611 5.5 4.667c-.889 1.056-1.389 2.222-1.5 3.5H7V18H0ZM12.333 18V11.5c0-2.667.611-4.944 1.834-6.833C15.389 2.778 17.389 1.333 20.167.333L21.333 2.167c-1.444.611-2.611 1.444-3.5 2.5-.889 1.056-1.389 2.222-1.5 3.5H19.5V18H12.333Z" fill="#0e1f40" fill-opacity=".12"/></svg>
+        <p class="vo-testi-quote">ลูกได้รับทุนการศึกษาจากสหกรณ์ต่อเนื่อง 3 ปี ช่วยแบ่งเบาภาระได้มากครับ ขอบคุณสหกรณ์ ขสมก. จากใจจริง</p>
+        <div class="vo-testi-author">
+          <div class="vo-testi-avatar" style="background:linear-gradient(135deg,#166534,#22c55e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem">ป</div>
+          <div><div class="vo-testi-name">ประเสริฐ น.</div><div class="vo-testi-role">ช่างซ่อมบำรุง · สมาชิก 15 ปี</div></div>
+        </div>
+      </div>
+      <div class="vo-testi-card">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M0 18V11.5C0 8.833.611 6.556 1.833 4.667 3.056 2.778 5.056 1.333 7.833.333L9 2.167C7.556 2.778 6.389 3.611 5.5 4.667c-.889 1.056-1.389 2.222-1.5 3.5H7V18H0ZM12.333 18V11.5c0-2.667.611-4.944 1.834-6.833C15.389 2.778 17.389 1.333 20.167.333L21.333 2.167c-1.444.611-2.611 1.444-3.5 2.5-.889 1.056-1.389 2.222-1.5 3.5H19.5V18H12.333Z" fill="#0e1f40" fill-opacity=".12"/></svg>
+        <p class="vo-testi-quote">กู้เงินฉุกเฉินได้ภายใน 24 ชั่วโมง ตอนลูกเข้าโรงพยาบาล ไม่ต้องวิ่งหาเงินที่ไหน สหกรณ์ช่วยได้ทันทีเลยค่ะ</p>
+        <div class="vo-testi-author">
+          <div class="vo-testi-avatar" style="background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem">น</div>
+          <div><div class="vo-testi-name">นภาพร ม.</div><div class="vo-testi-role">พนักงานเก็บค่าโดยสาร · สมาชิก 6 ปี</div></div>
+        </div>
+      </div>
+      <div class="vo-testi-card">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none"><path d="M0 18V11.5C0 8.833.611 6.556 1.833 4.667 3.056 2.778 5.056 1.333 7.833.333L9 2.167C7.556 2.778 6.389 3.611 5.5 4.667c-.889 1.056-1.389 2.222-1.5 3.5H7V18H0ZM12.333 18V11.5c0-2.667.611-4.944 1.834-6.833C15.389 2.778 17.389 1.333 20.167.333L21.333 2.167c-1.444.611-2.611 1.444-3.5 2.5-.889 1.056-1.389 2.222-1.5 3.5H19.5V18H12.333Z" fill="#0e1f40" fill-opacity=".12"/></svg>
+        <p class="vo-testi-quote">ทำงาน ขสมก. มา 20 ปี สหกรณ์คือเพื่อนที่ไว้วางใจได้เสมอ ไม่ว่าจะเรื่องออมหรือกู้ยืม บริหารชัดเจน โปร่งใสดีมากครับ</p>
+        <div class="vo-testi-author">
+          <div class="vo-testi-avatar" style="background:linear-gradient(135deg,var(--navy-d),var(--navy-xl,#1e3a6e));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem">อ</div>
+          <div><div class="vo-testi-name">อนันต์ ช.</div><div class="vo-testi-role">หัวหน้าพนักงาน · สมาชิก 20 ปี</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vo-testi-nav">
+    <button class="vo-testi-btn" id="voTestiPrev" aria-label="ก่อนหน้า">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="vo-testi-btn" id="voTestiNext" aria-label="ถัดไป">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="cta-orb cta-orb1"></div>
+  <div class="cta-orb cta-orb2"></div>
+  <div class="cta-orb cta-orb3"></div>
+  <div class="cta-grid"></div>
+  <div class="cta-inner">
+    <div class="cta-badge rv"><span class="cta-badge-dot"></span>สหกรณ์ออมทรัพย์ ขสมก. · ก่อตั้งปี 2518</div>
+    <h3 class="rv">เริ่มต้นออมวันนี้<br/><span>กับสหกรณ์ออมทรัพย์</span></h3>
+    <p class="rv d1">สมัครสมาชิกและรับสิทธิประโยชน์ครบทุกบริการทันที</p>
+    <div class="cta-stats rv d1">
+      <div class="cta-stat"><div class="cta-stat-n">50,000+</div><div class="cta-stat-l">สมาชิก</div></div>
+      <div class="cta-divider"></div>
+      <div class="cta-stat"><div class="cta-stat-n">6.00%</div><div class="cta-stat-l">ดอกเบี้ยเงินกู้</div></div>
+      <div class="cta-divider"></div>
+      <div class="cta-stat"><div class="cta-stat-n">24 ชม.</div><div class="cta-stat-l">อนุมัติเงินกู้ฉุกเฉิน</div></div>
+      <div class="cta-divider"></div>
+      <div class="cta-stat"><div class="cta-stat-n">50 ปี</div><div class="cta-stat-l">แห่งความไว้วางใจ</div></div>
+    </div>
+    <div class="cta-btns rv d2">
+      <a href="contact.html" class="cta-btn-main">✦ สมัครสมาชิกเลย</a>
+      <a href="services.html" class="cta-btn-sec">ดูบริการทั้งหมด →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">
+        <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA Logo" style="height:48px;width:auto;object-fit:contain"/>
+        <div><div class="logo-name" style="color:#fff">สหกรณ์ออมทรัพย์ ขสมก.</div><div class="logo-sub">BMTA SAVINGS CO-OPERATIVE</div></div>
+      </div>
+      <div class="f-line"></div>
+      <p class="footer-brand">สหกรณ์ออมทรัพย์องค์การขนส่งมวลชนกรุงเทพ จำกัด ให้บริการทางการเงินด้วยความซื่อสัตย์ โปร่งใส และเป็นธรรม</p>
+    </div>
+    <div class="fc"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="daily-news.html">ข่าวรายวัน</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="fc"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li><li><a href="services.html">สวัสดิการ</a></li></ul></div>
+    <div class="fc"><h4>ติดต่อ</h4><ul><li><a href="#">📍 123 ถ.พหลโยธิน กทม.</a></li><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ–ศ 08:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-btm"><span>© 2568 สหกรณ์ออมทรัพย์ สงวนลิขสิทธิ์</span><span>นโยบายความเป็นส่วนตัว · เงื่อนไขการใช้งาน</span></div>
+</footer>
+
+<!-- ══ PROMO POPUP MODAL ══ -->
+<div class="pm-overlay" id="pmOverlay">
+  <div class="pm-box" id="pmBox">
+
+    <!-- CLOSE BTN (sticky) -->
+    <div class="pm-close">
+      <button class="pm-close-btn" onclick="closePromo()" title="ปิด">✕</button>
+    </div>
+
+    <!-- URGENT BANNER -->
+    <div class="pm-urgent">
+      🔥 ข้อเสนอพิเศษสุด! มีเวลาจำกัด — <span>เหลือโควต้าเพียง 200 สิทธิ์</span> สมัครก่อนหมดเวลา!
+    </div>
+
+    <!-- HERO -->
+    <div class="pm-hero">
+      <div class="pm-hero-bg"></div>
+      <div class="pm-badge"><span class="dot"></span>โปรโมชั่นพิเศษ พ.ค. — มิ.ย. 2568</div>
+      <h2>ข้อเสนอสุดพิเศษ<br/><span class="g">ที่คุณไม่ควรพลาด!</span></h2>
+      <p class="pm-sub">ดิลสุดคุ้มจากสหกรณ์ออมทรัพย์ ขสมก. เงินกู้ดอกเบี้ยต่ำ — ฝากได้ดอกสูง<br/>โอกาสนี้มีครั้งเดียว! หมดเวลาแล้วหมดเลย</p>
+
+      <!-- COUNTDOWN -->
+      <div class="pm-cd" id="pmCd">
+        <div class="pm-cd-unit"><span class="pm-cd-num" id="pmD">00</span><span class="pm-cd-label">วัน</span></div>
+        <span class="pm-cd-sep">:</span>
+        <div class="pm-cd-unit"><span class="pm-cd-num" id="pmH">00</span><span class="pm-cd-label">ชั่วโมง</span></div>
+        <span class="pm-cd-sep">:</span>
+        <div class="pm-cd-unit"><span class="pm-cd-num" id="pmM">00</span><span class="pm-cd-label">นาที</span></div>
+        <span class="pm-cd-sep">:</span>
+        <div class="pm-cd-unit"><span class="pm-cd-num" id="pmS">00</span><span class="pm-cd-label">วินาที</span></div>
+      </div>
+
+      <div class="pm-cta">
+        <a href="contact.html" class="pm-btn-gold">🎯 รับสิทธิ์ตอนนี้เลย!</a>
+        <a href="search.html" class="pm-btn-outline">ค้นหาข้อมูล BMTA AI Search →</a>
+      </div>
+      <div class="pm-trust">
+        <span>✅ ไม่มีค่าสมัคร</span>
+        <span>🔒 ปลอดภัย 100%</span>
+        <span>⭐ สมาชิก 12,000+ คน</span>
+        <span>📋 อนุมัติภายใน 3 วัน</span>
+      </div>
+    </div>
+
+    <!-- DEALS -->
+    <div class="pm-deals">
+      <p style="text-align:center;color:#f0a500;font-size:.72rem;font-weight:800;letter-spacing:.1em;margin-bottom:.4rem">SPECIAL DEALS</p>
+      <div class="pm-deals-title">ดิลสุดพิเศษ เฉพาะช่วงนี้เท่านั้น!</div>
+      <div class="pm-deals-sub">เลือกโปรโมชั่นที่ใช่สำหรับคุณ — จำกัดจำนวนสิทธิ์</div>
+      <div class="pm-deals-grid">
+
+        <div class="pm-deal-card featured">
+          <div class="pm-deal-icon" style="background:rgba(240,165,0,.15);border:1px solid rgba(240,165,0,.25)">💰</div>
+          <div class="pm-deal-tag">HOT DEAL · เงินกู้สามัญ</div>
+          <div class="pm-deal-title">ดอกเบี้ยเงินกู้ลด 1%<br/>สำหรับสมาชิกใหม่</div>
+          <div class="pm-deal-desc">สมัครสมาชิกใหม่ กู้เงินสามัญรับดอกเบี้ยพิเศษทันที</div>
+          <div class="pm-deal-hl">
+            <div style="display:flex;align-items:baseline;gap:.35rem">
+              <span class="pm-deal-hl-val">5.00%</span>
+              <span class="pm-deal-hl-old">6.00%</span>
+            </div>
+            <div class="pm-deal-hl-label">ต่อปี — ลดทันที 1% นาน 12 เดือน</div>
+          </div>
+          <div class="pm-deal-slots">
+            <span>เหลือ 83 สิทธิ์</span>
+            <div class="pm-slots-bar"><div class="pm-slots-fill" style="width:58%"></div></div>
+            <span>58%</span>
+          </div>
+          <a href="contact.html" class="pm-deal-btn">รับสิทธิ์เลย →</a>
+        </div>
+
+        <div class="pm-deal-card">
+          <div class="pm-deal-icon" style="background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.2)">🏦</div>
+          <div class="pm-deal-tag">LIMITED · ฝากออมทรัพย์</div>
+          <div class="pm-deal-title">ออมทรัพย์พิเศษ<br/>ดอกเบี้ยสูงถึง 3.5%</div>
+          <div class="pm-deal-desc">ฝากเงินออมทรัพย์พิเศษรอบใหม่ จำกัดวงเงินรวม 50 ล้านบาท</div>
+          <div class="pm-deal-hl">
+            <span class="pm-deal-hl-val">3.50%</span>
+            <div class="pm-deal-hl-label">ต่อปี — ฝากขั้นต่ำ 10,000 บาท</div>
+          </div>
+          <div class="pm-deal-slots">
+            <span>เหลือ 41 สิทธิ์</span>
+            <div class="pm-slots-bar"><div class="pm-slots-fill" style="width:79%"></div></div>
+            <span>79%</span>
+          </div>
+          <a href="contact.html" class="pm-deal-btn">จองสิทธิ์ด่วน →</a>
+        </div>
+
+        <div class="pm-deal-card">
+          <div class="pm-deal-icon" style="background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.2)">⚡</div>
+          <div class="pm-deal-tag">FAST TRACK · กู้ฉุกเฉิน</div>
+          <div class="pm-deal-title">เงินกู้ฉุกเฉิน<br/>0% ดอกเบี้ย 3 เดือน</div>
+          <div class="pm-deal-desc">กู้เงินฉุกเฉินอนุมัติ 24 ชั่วโมง รับเงินเข้าบัญชีโดยตรง</div>
+          <div class="pm-deal-hl">
+            <span class="pm-deal-hl-val">0%</span>
+            <div class="pm-deal-hl-label">3 เดือนแรก — วงเงินสูงสุด 50,000 บาท</div>
+          </div>
+          <div class="pm-deal-slots">
+            <span>เหลือ 120 สิทธิ์</span>
+            <div class="pm-slots-bar"><div class="pm-slots-fill" style="width:40%"></div></div>
+            <span>40%</span>
+          </div>
+          <a href="contact.html" class="pm-deal-btn">กดรับสิทธิ์ →</a>
+        </div>
+
+        <div class="pm-deal-card">
+          <div class="pm-deal-icon" style="background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.2)">🎁</div>
+          <div class="pm-deal-tag">BONUS · สมาชิกใหม่</div>
+          <div class="pm-deal-title">รับหุ้นฟรี 100 หุ้น<br/>มูลค่า 10,000 บาท</div>
+          <div class="pm-deal-desc">สมัครสมาชิกใหม่ในช่วงโปรโมชั่น รับหุ้นสมทบทุนฟรี 100 หุ้น</div>
+          <div class="pm-deal-hl">
+            <span class="pm-deal-hl-val">10,000฿</span>
+            <div class="pm-deal-hl-label">มูลค่าหุ้นสมทบทุนฟรี</div>
+          </div>
+          <div class="pm-deal-slots">
+            <span>เหลือ 28 สิทธิ์</span>
+            <div class="pm-slots-bar"><div class="pm-slots-fill" style="width:86%"></div></div>
+            <span>86%</span>
+          </div>
+          <a href="contact.html" class="pm-deal-btn">รับของขวัญฟรี →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DISMISS -->
+    <div class="pm-dismiss">
+      <button onclick="closePromo()">ไม่สนใจ ปิด</button>
+    </div>
+
+  </div>
+</div>
+<!-- ══ END PROMO POPUP ══ -->
+
+<script>
+// ── Fino Hero Embedded Chat ──
+const FINO_QA = [
+  {k:['ดอกเบี้ย','interest','%'],a:'อัตราดอกเบี้ยปัจจุบัน ครับ 😊<br>• เงินกู้สามัญ <b style="color:#f5c842">6.00%</b>/ปี<br>• เงินกู้ฉุกเฉิน <b style="color:#4ade80">4.00%</b>/ปี ↓ ลดใหม่!<br>• เงินกู้พิเศษ <b style="color:#f5c842">5.50%</b>/ปี<br>• ซ่อมบ้าน <b style="color:#4ade80">2.40%</b>/ปี'},
+  {k:['กู้ได้','วงเงิน','สูงสุด','30 เท่า'],a:'เงินกู้สามัญ กู้ได้สูงสุด <b style="color:#f0a500">30 เท่าของเงินเดือน</b> ครับ<br>ตามอายุงาน:<br>• 3 เดือน–3 ปี → ≤ 150,000 บาท<br>• 3–5 ปี → ≤ 300,000 บาท<br>• 5 ปีขึ้นไป → ≤ 30 เท่า'},
+  {k:['สมัคร','สมาชิก','เข้าเป็น'],a:'สมัครสมาชิกได้ถ้า:<br>✓ เป็นพนักงาน/ลูกจ้างประจำ <b style="color:#f0a500">ขสมก.</b><br>✓ หรือผู้เกษียณอายุจาก ขสมก.<br>✓ ค่าธรรมเนียมแรกเข้า <b style="color:#f5c842">10 บาท</b> เท่านั้น'},
+  {k:['สวัสดิการ','welfare','สงเคราะห์'],a:'สวัสดิการหลักครับ ❤️<br>• เสียชีวิต: <b style="color:#f0a500">10,000–20,000 บาท</b><br>• ค่ารักษาผู้ป่วยนอก: ≤2,000 บาท/ครั้ง<br>• ผู้ป่วยใน: ≤50,000 บาท<br>• ทุนการศึกษาบุตร: 2,500 บาท'},
+  {k:['เงินฝาก','ฝาก','ออมทรัพย์','savings'],a:'เงินฝากออมทรัพย์พิเศษครับ 🏦<br>• เปิดบัญชีขั้นต่ำ <b style="color:#f0a500">100,000 บาท</b><br>• ดอกเบี้ย <b style="color:#4ade80">2.00–3.00%</b>/ปี<br>• ถอนฟรี 1 ครั้ง/เดือน'},
+  {k:['ยื่นกู้','สมัครกู้','ขอกู้','ต้องการกู้'],a:'🔐 กรุณา <b style="color:#f0a500">เข้าสู่ระบบ</b> เพื่อยื่นคำขอกู้ออนไลน์นะครับ!'},
+  {k:['ติดต่อ','โทร','เบอร์','สาขา'],a:'ติดต่อสหกรณ์ครับ 📞<br>• โทร: <b style="color:#f0a500">02-197-6690</b><br>• LINE OA: <b style="color:#4ade80">@BMTA05</b><br>• เว็บ: bmta05.com<br>• วันจ-ศ 08:30–16:30 น.'},
+];
+
+function heroFinoAsk(q){
+  document.getElementById('heroFinoInput').value=q;
+  heroFinoSend();
+}
+
+function heroFinoSend(){
+  const inp=document.getElementById('heroFinoInput');
+  const q=inp.value.trim(); if(!q) return;
+  inp.value='';
+  heroFinoAddMsg(q,'user');
+  const lower=q.toLowerCase();
+  setTimeout(()=>{
+    let ans=null;
+    for(const item of FINO_QA){
+      if(item.k.some(k=>lower.includes(k))){ans=item.a;break;}
+    }
+    if(!ans) ans='ขออภัยครับ ไม่เข้าใจคำถาม 😅<br>ลองถามเรื่อง <b style="color:#f0a500">เงินกู้ ดอกเบี้ย สวัสดิการ</b> หรือ <a href="fino.html" style="color:#f0a500">คุยกับน้องฟินเต็มรูปแบบ →</a>';
+    if(ans.includes('เข้าสู่ระบบ')){
+      heroFinoAddMsg(ans,'ai');
+      setTimeout(()=>openAuth('login'),600);
+    } else {
+      heroFinoAddMsg(ans,'ai');
+    }
+  },500);
+}
+
+function heroFinoAddMsg(text,from){
+  const c=document.getElementById('heroFinoChat');
+  const wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;gap:.5rem;align-items:flex-start;'+(from==='user'?'flex-direction:row-reverse;':'');
+  const isAI=from==='ai';
+  wrap.innerHTML=`
+    <div style="width:28px;height:28px;border-radius:8px;background:${isAI?'linear-gradient(135deg,#f0a500,#f5c842)':'rgba(255,255,255,.12)'};display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0">${isAI?'🤖':'👤'}</div>
+    <div style="background:${isAI?'rgba(255,255,255,.08)':'linear-gradient(135deg,#f0a500,#f5c842)'};border:${isAI?'1px solid rgba(255,255,255,.08)':'none'};border-radius:14px;${isAI?'border-bottom-left-radius:3px':'border-bottom-right-radius:3px'};padding:.6rem .875rem;font-size:.8rem;line-height:1.65;color:${isAI?'#e8eaf0':'#08152c'};font-weight:${isAI?'400':'500'};max-width:88%">${text}</div>
+  `;
+  c.appendChild(wrap);
+  c.scrollTop=c.scrollHeight;
+}
+
+// ── น้องฟิน Calculator ──
+function calcFin(){
+  const salary = +document.getElementById('finSalary').value;
+  const term   = +document.getElementById('finTerm').value;
+  const rate   = 0.11/12;
+  const max    = salary * 30;
+  const monthly = max * rate * Math.pow(1+rate,term) / (Math.pow(1+rate,term)-1);
+  const totalPay = monthly * term;
+  const totalInt = totalPay - max;
+
+  document.getElementById('finSalary').style.setProperty('--pct', ((salary-10000)/(80000-10000)*100)+'%');
+  document.getElementById('finTerm').style.setProperty('--pct',   ((term-12)/(96-12)*100)+'%');
+  document.getElementById('finSalaryDisp').innerHTML = salary.toLocaleString('th-TH')+'<small> บาท</small>';
+  document.getElementById('finTermDisp').innerHTML   = term+'<small> งวด</small>';
+  document.getElementById('finMax').textContent      = Math.round(max).toLocaleString('th-TH');
+  document.getElementById('finMonthly').textContent  = Math.round(monthly).toLocaleString('th-TH');
+  document.getElementById('finInt').textContent      = Math.round(totalInt).toLocaleString('th-TH')+' บาท';
+  document.getElementById('finTotal').textContent    = Math.round(totalPay).toLocaleString('th-TH')+' บาท';
+  document.getElementById('finYears').textContent    = (term/12).toFixed(1)+' ปี';
+
+  // Sync roadmap
+  updateRoadmap(salary);
+}
+
+// ── Savings Roadmap ──
+function updateRoadmap(salary){
+  const dep = Math.round(salary * 0.1);           // 10% monthly deposit
+  const r   = 0.0325 / 12;                         // 3.25% annual → monthly
+  const fv  = n => dep * ((Math.pow(1+r,n)-1)/r); // future value
+  const v1  = fv(12), v3 = fv(36), v5 = fv(60), v10 = fv(120);
+
+  const fmt = v => {
+    if(v >= 1000000) return (v/1000000).toFixed(1)+'M';
+    if(v >= 1000)    return Math.round(v/1000)+'K';
+    return Math.round(v).toLocaleString('th-TH');
+  };
+
+  document.getElementById('rmRecSaving').innerHTML = dep.toLocaleString('th-TH')+'<small>บาท</small>';
+  document.getElementById('rmVal1').textContent  = fmt(v1);
+  document.getElementById('rmVal3').textContent  = fmt(v3);
+  document.getElementById('rmVal5').textContent  = fmt(v5);
+  document.getElementById('rmVal10').textContent = fmt(v10);
+
+  document.getElementById('rmBar1').style.height  = (v1/v10*100).toFixed(1)+'%';
+  document.getElementById('rmBar3').style.height  = (v3/v10*100).toFixed(1)+'%';
+  document.getElementById('rmBar5').style.height  = (v5/v10*100).toFixed(1)+'%';
+  document.getElementById('rmBar10').style.height = '100%';
+}
+calcFin();
+
+// ── Auth Modal ──
+function openAuth(tab='login'){
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  switchTab(tab);
+}
+function closeAuth(){
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchTab(tab){
+  const isLogin = tab==='login';
+  document.getElementById('tabLogin').classList.toggle('active',isLogin);
+  document.getElementById('tabRegister').classList.toggle('active',!isLogin);
+  document.getElementById('loginForm').style.display = isLogin?'flex':'none';
+  document.getElementById('registerForm').style.display = isLogin?'none':'flex';
+  document.getElementById('authTitle').textContent = isLogin?'เข้าสู่ระบบสมาชิก':'สมัครสมาชิกใหม่';
+  document.getElementById('authSub').textContent = isLogin
+    ?'เพื่อดูผลคำนวณเต็ม และยื่นคำขอกู้เงินออนไลน์'
+    :'สมัครฟรี เพื่อเข้าถึงทุกบริการออนไลน์';
+}
+function doLogin(){
+  const id  = document.getElementById('loginId').value.trim();
+  const pwd = document.getElementById('loginPwd').value;
+  if(!id||!pwd){alert('กรุณากรอกข้อมูลให้ครบครับ');return;}
+  // Demo: show success then redirect
+  const btn = document.querySelector('#loginForm .auth-submit');
+  btn.textContent='⏳ กำลังตรวจสอบ...';btn.disabled=true;
+  setTimeout(()=>{
+    closeAuth();
+    alert('✅ เข้าสู่ระบบสำเร็จ!\nยินดีต้อนรับครับ 😊\n\n(ในระบบจริงจะ redirect ไปหน้า Dashboard)');
+    btn.textContent='🔐 เข้าสู่ระบบ';btn.disabled=false;
+  },1200);
+}
+function doRegister(){
+  const empId = document.getElementById('regEmpId').value.trim();
+  const natId = document.getElementById('regNatId').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pwd   = document.getElementById('regPwd').value;
+  if(!empId||!natId||!phone||!pwd){alert('กรุณากรอกข้อมูลให้ครบครับ');return;}
+  const btn = document.querySelector('#registerForm .auth-submit');
+  btn.textContent='⏳ กำลังสมัคร...';btn.disabled=true;
+  setTimeout(()=>{
+    closeAuth();
+    alert('🎉 สมัครสมาชิกสำเร็จ!\nเจ้าหน้าที่จะติดต่อกลับภายใน 1 วันทำการครับ');
+    btn.textContent='✨ สมัครสมาชิกฟรี';btn.disabled=false;
+  },1400);
+}
+function doSocialLogin(){
+  alert('🔐 ระบบยืนยันตัวตนด้วยบัตรประชาชน\n(อยู่ระหว่างพัฒนา — ติดต่อเจ้าหน้าที่ที่ 02-197-6690)');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth();});
+
+// Hero AI Search
+function heroSearch(){
+  const q = document.getElementById('heroSearchInput').value.trim();
+  if(!q) return;
+  window.location.href = 'search.html?q=' + encodeURIComponent(q);
+}
+function heroSearchQ(q){
+  document.getElementById('heroSearchInput').value = q;
+  heroSearch();
+}
+
+// Counter
+const ob=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting){const el=e.target,t=+el.dataset.t,s=performance.now();(function u(n){const p=Math.min((n-s)/2000,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*t).toLocaleString('th-TH');if(p<1)requestAnimationFrame(u)})(s);ob.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>ob.observe(el));
+// Scroll reveal
+const ro=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+// Hero responsive fix
+function heroFix(){const h=document.querySelector('.hero-layout');if(h){h.style.gridTemplateColumns=window.innerWidth<1024?'1fr':'1fr 400px'}}
+heroFix();window.addEventListener('resize',heroFix);
+
+// ── PROMO POPUP ──
+(function(){
+  setTimeout(()=>{
+    const el=document.getElementById('pmOverlay');
+    if(el){el.classList.add('show');document.body.classList.add('pm-open');}
+  },600);
+  // Countdown
+  const TARGET=new Date('2026-06-30T23:59:59');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    const d=TARGET-new Date();
+    if(d<=0){document.getElementById('pmCd').style.display='none';return;}
+    document.getElementById('pmD').textContent=pad(Math.floor(d/864e5));
+    document.getElementById('pmH').textContent=pad(Math.floor((d%864e5)/36e5));
+    document.getElementById('pmM').textContent=pad(Math.floor((d%36e5)/6e4));
+    document.getElementById('pmS').textContent=pad(Math.floor((d%6e4)/1e3));
+  }
+  tick(); setInterval(tick,1000);
+  // Click overlay to close
+  document.getElementById('pmOverlay').addEventListener('click',function(e){
+    if(e.target===this) closePromo();
+  });
+  // ESC to close
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') closePromo();});
+})();
+
+function closePromo(){
+  const el=document.getElementById('pmOverlay');
+  if(el){
+    el.style.transition='opacity .3s ease';
+    el.classList.remove('show');
+  }
+  document.body.classList.remove('pm-open');
+}
+
+// ── Viktor Oddy: Scroll Reveal ──
+(function(){
+  const els=document.querySelectorAll('.section,.stats-band,.fin-section,.cta-strip,.vo-testi-section,footer');
+  els.forEach((el,i)=>{
+    el.classList.add('vo-reveal');
+    el.classList.add(['vo-d1','vo-d2','vo-d3'][i%3]);
+  });
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vo-in');io.unobserve(e.target);}});
+  },{threshold:.08});
+  document.querySelectorAll('.vo-reveal').forEach(el=>io.observe(el));
+})();
+
+// ── Viktor Oddy: Testimonial Carousel ──
+(function(){
+  const track=document.getElementById('voTestiTrack');
+  const prevBtn=document.getElementById('voTestiPrev');
+  const nextBtn=document.getElementById('voTestiNext');
+  if(!track||!prevBtn||!nextBtn) return;
+  const cards=track.querySelectorAll('.vo-testi-card');
+  const total=cards.length;
+  let idx=0;
+  let paused=false;
+  let timer;
+
+  function cardW(){
+    const c=cards[0];
+    return c ? c.offsetWidth+20 : 400;
+  }
+  function update(){
+    track.style.transform=`translateX(-${idx*cardW()}px)`;
+  }
+  function next(){idx=Math.min(idx+1,total-1);if(idx>=total-1)idx=0;update();}
+  function prev(){idx=Math.max(idx-1,0);update();}
+
+  nextBtn.addEventListener('click',()=>{next();resetTimer();});
+  prevBtn.addEventListener('click',()=>{prev();resetTimer();});
+  track.parentElement.addEventListener('mouseenter',()=>paused=true);
+  track.parentElement.addEventListener('mouseleave',()=>paused=false);
+
+  function resetTimer(){clearInterval(timer);timer=setInterval(()=>{if(!paused)next();},3000);}
+  resetTimer();
+  window.addEventListener('resize',update);
+})();
+
+// Parallax on scroll
+const heroBg=document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  if(!heroBg)return;
+  const y=window.scrollY;
+  heroBg.style.transform=`translateY(${y*0.35}px)`;
+},{ passive:true });
+
+// Mouse move 3D tilt on hero
+const heroSection=heroBg?.parentElement;
+if(heroSection){
+  heroSection.addEventListener('mousemove',e=>{
+    const r=heroSection.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    heroBg.style.transform=`translateY(${window.scrollY*.35}px) translate(${x*12}px,${y*8}px)`;
+  });
+}
+</script>
+<!-- ══ BOTTOM NAV (Viktor Oddy adapted) ══ -->
+<div class="vo-bottom-nav" id="voBottomNav">
+  <span class="vo-bn-logo">สหกรณ์ ขสมก.</span>
+  <a href="contact.html" class="vo-bn-cta">สมัครสมาชิก →</a>
+</div>
+
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+
+<!-- Lenis Smooth Scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(isTouch||reduced) return;
+
+  const lenis=new Lenis({
+    lerp:0.08,
+    duration:1.2,
+    easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),
+  });
+
+  function raf(time){lenis.raf(time);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();lenis.scrollTo(t,{offset:-80,duration:1.4});}
+    });
+  });
+})();
+</script>
+</body>
+</html>

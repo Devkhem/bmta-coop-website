@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แจ้งขาด/ลา/มาสาย — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0e1f40;--navy-d:#08152c;--navy-l:#162b55;
+  --gold:#f0a500;--gold-l:#ffc234;--gold-d:#c87800;
+  --white:#fff;--off:#f4f7ff;--muted:#6b7a99;--border:#dde4f5;
+  --green:#16a34a;--red:#dc2626;--yellow:#d97706;--blue:#2563eb;
+}
+body{font-family:'Sarabun',sans-serif;background:var(--off);color:var(--navy);min-height:100vh}
+a{text-decoration:none;color:inherit}
+/* HEADER */
+header{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.hdr{max-width:1100px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:36px}
+.logo-text{font-size:.88rem;font-weight:700;color:#fff}
+.logo-text small{display:block;font-size:.62rem;color:rgba(255,255,255,.4);font-weight:400}
+.back-btn{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:.82rem;transition:.2s}
+.back-btn:hover{color:var(--gold)}
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+/* FORM CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 2px 16px rgba(14,31,64,.07)}
+.card-head{background:linear-gradient(135deg,var(--navy),var(--navy-l));padding:20px 24px;color:#fff}
+.card-head h2{font-size:1.1rem;font-weight:700;margin-bottom:3px}
+.card-head p{font-size:.78rem;color:rgba(255,255,255,.5)}
+.card-body{padding:24px}
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:.78rem;font-weight:600;color:var(--navy)}
+.form-group input,.form-group select,.form-group textarea{
+  border:1.5px solid var(--border);border-radius:10px;padding:.62rem .9rem;
+  font-family:'Sarabun',sans-serif;font-size:.88rem;color:var(--navy);
+  background:var(--white);outline:none;transition:.2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(14,31,64,.06)}
+.form-group textarea{resize:vertical;min-height:90px}
+/* TYPE PILLS */
+.type-pills{display:flex;flex-wrap:wrap;gap:8px}
+.type-pill{padding:.4rem 1rem;border-radius:50px;border:1.5px solid var(--border);
+  font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;color:var(--muted);background:var(--white)}
+.type-pill:hover{border-color:var(--navy);color:var(--navy)}
+.type-pill.selected-sick{border-color:#dc2626;background:#fef2f2;color:#dc2626}
+.type-pill.selected-leave{border-color:#2563eb;background:#eff6ff;color:#2563eb}
+.type-pill.selected-vacation{border-color:#16a34a;background:#f0fdf4;color:#16a34a}
+.type-pill.selected-late{border-color:#d97706;background:#fffbeb;color:#d97706}
+.type-pill.selected-absent{border-color:#7c3aed;background:#f5f3ff;color:#7c3aed}
+/* FILE UPLOAD */
+.file-upload{border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.2s}
+.file-upload:hover{border-color:var(--navy);background:var(--off)}
+.file-upload-icon{font-size:1.8rem;margin-bottom:6px}
+.file-upload p{font-size:.78rem;color:var(--muted)}
+/* BTN */
+.btn-submit{width:100%;padding:14px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-l));color:#fff;
+  font-family:'Sarabun',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;
+  box-shadow:0 4px 16px rgba(14,31,64,.2)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(14,31,64,.3)}
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:16px}
+/* SUMMARY CARDS */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:14px 16px;text-align:center;box-shadow:0 2px 8px rgba(14,31,64,.05)}
+.stat-box .sn{font-size:1.8rem;font-weight:900;line-height:1}
+.stat-box .sl{font-size:.72rem;color:var(--muted);margin-top:3px}
+.stat-box.sick .sn{color:var(--red)}
+.stat-box.leave .sn{color:var(--blue)}
+.stat-box.vacation .sn{color:var(--green)}
+.stat-box.late .sn{color:var(--yellow)}
+/* HISTORY */
+.history-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 2px 16px rgba(14,31,64,.07)}
+.history-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.history-head h3{font-size:.95rem;font-weight:700}
+.history-list{max-height:420px;overflow-y:auto}
+.history-item{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;transition:.2s}
+.history-item:last-child{border-bottom:none}
+.history-item:hover{background:var(--off)}
+.hi-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.hi-dot.sick{background:var(--red)} .hi-dot.leave{background:var(--blue)}
+.hi-dot.vacation{background:var(--green)} .hi-dot.late{background:var(--yellow)} .hi-dot.absent{background:#7c3aed}
+.hi-body{flex:1;min-width:0}
+.hi-name{font-size:.85rem;font-weight:600;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi-meta{font-size:.72rem;color:var(--muted);margin-top:1px}
+.hi-status{flex-shrink:0}
+.status-badge{font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:20px}
+.status-pending{background:#fef9c3;color:#a16207}
+.status-approved{background:#dcfce7;color:#15803d}
+.status-rejected{background:#fee2e2;color:#b91c1c}
+.empty-state{padding:40px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--navy);color:#fff;padding:12px 24px;border-radius:50px;
+  font-size:.88rem;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.25);
+  transition:.4s;z-index:9999;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+/* RESPONSIVE */
+@media(max-width:768px){
+  .page{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <img src="https://www.bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA" onerror="this.style.display='none'">
+      <div class="logo-text">สหกรณ์ออมทรัพย์ ขสมก.<small>ระบบแจ้งการเข้างาน</small></div>
+    </div>
+    <a href="index.html" class="back-btn">← กลับหน้าหลัก</a>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- FORM -->
+  <div class="card">
+    <div class="card-head">
+      <h2>📋 แจ้งขาด / ลา / มาสาย</h2>
+      <p>กรอกข้อมูลให้ครบถ้วน ระบบจะแจ้งหัวหน้าโดยอัตโนมัติ</p>
+    </div>
+    <div class="card-body">
+
+      <!-- Type selector -->
+      <div class="form-group" style="margin-bottom:18px">
+        <label>ประเภทการแจ้ง <span style="color:var(--red)">*</span></label>
+        <div class="type-pills" id="typePills">
+          <div class="type-pill" onclick="selectType('sick',this)">🤒 ลาป่วย</div>
+          <div class="type-pill" onclick="selectType('leave',this)">📋 ลากิจ</div>
+          <div class="type-pill" onclick="selectType('vacation',this)">🏖️ ลาพักร้อน</div>
+          <div class="type-pill" onclick="selectType('late',this)">⏰ มาสาย</div>
+          <div class="type-pill" onclick="selectType('absent',this)">❌ ขาดงาน</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>ชื่อ-นามสกุล <span style="color:var(--red)">*</span></label>
+          <input type="text" id="empName" placeholder="เช่น นาย พิทวัส จันทร์เรือง">
+        </div>
+        <div class="form-group">
+          <label>รหัสพนักงาน</label>
+          <input type="text" id="empId" placeholder="เช่น BMT-1234">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>แผนก/ฝ่าย</label>
+          <select id="dept">
+            <option value="">เลือกแผนก</option>
+            <option>ฝ่ายสินเชื่อ</option><option>ฝ่ายเงินฝาก</option>
+            <option>ฝ่ายบัญชีการเงิน</option><option>ฝ่ายทะเบียนหุ้น</option>
+            <option>ฝ่ายสวัสดิการ</option><option>ฝ่ายสาขา</option>
+            <option>ฝ่ายบริหาร</option><option>อื่นๆ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>เบอร์ติดต่อ</label>
+          <input type="tel" id="phone" placeholder="เช่น 081-234-5678">
+        </div>
+      </div>
+
+      <div class="form-row" id="dateRangeRow">
+        <div class="form-group">
+          <label>วันที่เริ่มต้น <span style="color:var(--red)">*</span></label>
+          <input type="date" id="dateFrom">
+        </div>
+        <div class="form-group" id="dateToGroup">
+          <label>วันที่สิ้นสุด</label>
+          <input type="date" id="dateTo">
+        </div>
+      </div>
+
+      <div class="form-row full" id="lateTimeRow" style="display:none">
+        <div class="form-group">
+          <label>เวลาที่เข้างาน (จริง)</label>
+          <input type="time" id="lateTime">
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label>เหตุผล / รายละเอียด <span style="color:var(--red)">*</span></label>
+          <textarea id="reason" placeholder="กรุณาระบุเหตุผลที่ชัดเจน..."></textarea>
+        </div>
+      </div>
+
+      <!-- File upload -->
+      <div style="margin-bottom:18px">
+        <label style="font-size:.78rem;font-weight:600;color:var(--navy);display:block;margin-bottom:5px">แนบเอกสาร (ใบรับรองแพทย์ ฯลฯ)</label>
+        <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+          <div class="file-upload-icon">📎</div>
+          <p id="fileLabel">คลิกเพื่อแนบไฟล์ หรือลากไฟล์มาวาง</p>
+          <p style="font-size:.68rem;margin-top:4px;color:#aaa">รองรับ PDF, JPG, PNG (ไม่เกิน 5MB)</p>
+          <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleFile(this)">
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">
+        ✓ ส่งคำขอแจ้ง
+      </button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Stats -->
+    <div class="stat-row">
+      <div class="stat-box sick"><div class="sn" id="cntSick">0</div><div class="sl">ลาป่วย (ปีนี้)</div></div>
+      <div class="stat-box leave"><div class="sn" id="cntLeave">0</div><div class="sl">ลากิจ (ปีนี้)</div></div>
+      <div class="stat-box vacation"><div class="sn" id="cntVacation">0</div><div class="sl">ลาพักร้อน</div></div>
+      <div class="stat-box late"><div class="sn" id="cntLate">0</div><div class="sl">มาสาย (ปีนี้)</div></div>
+    </div>
+
+    <!-- History -->
+    <div class="history-card">
+      <div class="history-head">
+        <h3>📁 ประวัติการแจ้ง</h3>
+        <span style="font-size:.72rem;color:var(--muted)" id="histCount">0 รายการ</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">ยังไม่มีประวัติการแจ้ง<br>กรอกแบบฟอร์มด้านซ้ายเพื่อเริ่มต้น</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TYPE_LABELS = {sick:'ลาป่วย',leave:'ลากิจ',vacation:'ลาพักร้อน',late:'มาสาย',absent:'ขาดงาน'};
+const TYPE_ICONS  = {sick:'🤒',leave:'📋',vacation:'🏖️',late:'⏰',absent:'❌'};
+let selectedType = '';
+
+// Set today's date
+document.getElementById('dateFrom').value = new Date().toISOString().slice(0,10);
+document.getElementById('dateTo').value   = new Date().toISOString().slice(0,10);
+
+function selectType(type, el){
+  selectedType = type;
+  document.querySelectorAll('.type-pill').forEach(p=>p.className='type-pill');
+  el.className = `type-pill selected-${type}`;
+  // Toggle late time row
+  document.getElementById('lateTimeRow').style.display = type==='late'?'grid':'none';
+}
+
+function handleFile(input){
+  const f = input.files[0];
+  if(f) document.getElementById('fileLabel').textContent = `✓ ${f.name}`;
+}
+
+function submitForm(){
+  if(!selectedType){ showToast('⚠️ กรุณาเลือกประเภทการแจ้ง'); return; }
+  const name = document.getElementById('empName').value.trim();
+  if(!name){ showToast('⚠️ กรุณากรอกชื่อ-นามสกุล'); return; }
+  const reason = document.getElementById('reason').value.trim();
+  if(!reason){ showToast('⚠️ กรุณาระบุเหตุผล'); return; }
+
+  const record = {
+    id: Date.now(),
+    type: selectedType,
+    name, dept: document.getElementById('dept').value,
+    phone: document.getElementById('phone').value,
+    dateFrom: document.getElementById('dateFrom').value,
+    dateTo: document.getElementById('dateTo').value,
+    lateTime: document.getElementById('lateTime').value,
+    reason,
+    status: 'pending',
+    submittedAt: new Date().toLocaleString('th-TH'),
+  };
+
+  const data = getRecords();
+  data.unshift(record);
+  saveRecords(data);
+  renderHistory();
+  resetForm();
+  showToast('✅ ส่งคำขอเรียบร้อย! รอการอนุมัติจากหัวหน้า');
+}
+
+function resetForm(){
+  selectedType='';
+  document.querySelectorAll('.type-pill').forEach(p=>p.className='type-pill');
+  ['empName','empId','reason','phone','lateTime'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('dept').value='';
+  document.getElementById('dateFrom').value=new Date().toISOString().slice(0,10);
+  document.getElementById('dateTo').value=new Date().toISOString().slice(0,10);
+  document.getElementById('fileLabel').textContent='คลิกเพื่อแนบไฟล์ หรือลากไฟล์มาวาง';
+  document.getElementById('lateTimeRow').style.display='none';
+}
+
+function getRecords(){ try{return JSON.parse(localStorage.getItem('att_records')||'[]')}catch{return[]} }
+function saveRecords(d){ localStorage.setItem('att_records',JSON.stringify(d)) }
+
+function renderHistory(){
+  const data = getRecords();
+  document.getElementById('histCount').textContent = data.length+' รายการ';
+  const cnt={sick:0,leave:0,vacation:0,late:0,absent:0};
+  data.forEach(r=>{ if(cnt[r.type]!==undefined) cnt[r.type]++; });
+  Object.entries(cnt).forEach(([k,v])=>{ const el=document.getElementById('cnt'+k.charAt(0).toUpperCase()+k.slice(1)); if(el) el.textContent=v; });
+  if(!data.length){
+    document.getElementById('historyList').innerHTML='<div class="empty-state">ยังไม่มีประวัติการแจ้ง</div>';
+    return;
+  }
+  const sMap={pending:'status-pending',approved:'status-approved',rejected:'status-rejected'};
+  const sLabel={pending:'รอพิจารณา',approved:'อนุมัติ',rejected:'ไม่อนุมัติ'};
+  document.getElementById('historyList').innerHTML = data.map(r=>`
+    <div class="history-item">
+      <div class="hi-dot ${r.type}"></div>
+      <div class="hi-body">
+        <div class="hi-name">${TYPE_ICONS[r.type]||''} ${r.name} — ${TYPE_LABELS[r.type]||r.type}</div>
+        <div class="hi-meta">${r.dateFrom}${r.dateTo&&r.dateTo!==r.dateFrom?' ถึง '+r.dateTo:''} · ${r.submittedAt}</div>
+      </div>
+      <div class="hi-status">
+        <span class="status-badge ${sMap[r.status]||'status-pending'}">${sLabel[r.status]||'รอ'}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── DEMO DATA (โหลดอัตโนมัติถ้ายังไม่มีข้อมูล) ──
+(function injectDemo(){
+  if(getRecords().length) return;
+  const d=(o=0)=>new Date(Date.now()+o*86400000).toISOString().slice(0,10);
+  saveRecords([
+    {id:1007,type:'vacation',name:'นาย พิทวัส จันทร์เรือง',dept:'ฝ่ายบริหาร',      phone:'081-234-5678',dateFrom:d(-5),dateTo:d(-3),reason:'ลาพักร้อนประจำปี',        status:'approved',submittedAt:'5 วันก่อน'},
+    {id:1008,type:'sick',    name:'นางรัตนา ดวงดี',         dept:'ฝ่ายสินเชื่อ',    phone:'089-111-2222',dateFrom:d(-2),dateTo:d(-2),reason:'ปวดท้องรุนแรง',          status:'approved',submittedAt:'2 วันก่อน'},
+    {id:1009,type:'leave',   name:'นายสิทธิชัย พงษ์ไทย',   dept:'ฝ่ายเงินฝาก',     phone:'086-333-4444',dateFrom:d(-1),dateTo:d(-1),reason:'งานแต่งงานญาติ',        status:'approved',submittedAt:'เมื่อวาน'},
+    {id:1001,type:'sick',    name:'นางสาวสุภาพร ทองดี',     dept:'ฝ่ายสินเชื่อ',    phone:'085-555-6666',dateFrom:d(0), dateTo:d(0), reason:'ปวดหัว มีไข้สูง',      status:'pending', submittedAt:'08:12 น.'},
+    {id:1002,type:'leave',   name:'นายอนุชา มั่นคง',         dept:'ฝ่ายเงินฝาก',     phone:'087-777-8888',dateFrom:d(1), dateTo:d(1), reason:'ธุระส่วนตัว',          status:'pending', submittedAt:'08:45 น.'},
+    {id:1010,type:'absent',  name:'นายประเสริฐ ศรีสุข',     dept:'ฝ่ายสาขา',         phone:'082-999-0000',dateFrom:d(-3),dateTo:d(-2),reason:'ไม่ระบุ',               status:'rejected',submittedAt:'3 วันก่อน'},
+  ]);
+})();
+renderHistory();
+</script>
+</body>
+</html>

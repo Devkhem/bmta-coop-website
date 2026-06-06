@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ติดต่อ — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .map-placeholder {
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      border-radius: var(--radius);
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-placeholder iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: var(--radius);
+    }
+    .office-hours {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .office-hours-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .875rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { color: var(--text-muted); }
+    .hours-row .time { font-weight: 600; }
+    .hours-row .closed { color: #ef4444; font-weight: 600; }
+    .hours-row.today { background: rgba(30,58,138,.04); }
+    .hours-row.today .day { color: var(--primary); font-weight: 700; }
+    .success-msg {
+      display: none;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      color: #15803d;
+      font-weight: 600;
+      font-size: .9rem;
+      margin-top: 1rem;
+      align-items: center;
+      gap: .5rem;
+    }
+    .success-msg.show { display: flex; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html">ข่าวสาร</a></li>
+        <li><a href="daily-news.html">ข่าวรายวัน</a></li>
+        <li><a href="activities.html">กิจกรรม</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="shares.html">หุ้น</a></li>
+        <li><a href="contact.html" class="active">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>📞 ติดต่อเรา</h2>
+  <p>เรายินดีให้บริการและตอบทุกข้อสงสัยของคุณ</p>
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <span>ติดต่อ</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: info -->
+      <div>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div class="contact-info-text">
+              <h4>ที่อยู่สำนักงาน</h4>
+              <p>123 ถนนพหลโยธิน แขวงลาดยาว<br>เขตจตุจักร กรุงเทพมหานคร 10900</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div class="contact-info-text">
+              <h4>โทรศัพท์</h4>
+              <p>02-197-6690 ต่อ 101 (สินเชื่อ)<br>02-197-6690 ต่อ 102 (เงินฝาก)<br>02-197-6690 ต่อ 103 (สมาชิก)</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div class="contact-info-text">
+              <h4>อีเมล</h4>
+              <p>LINE @BMTA05 (ทั่วไป)<br>loan@coop.co.th (สินเชื่อ)<br>member@coop.co.th (สมาชิก)</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💬</div>
+            <div class="contact-info-text">
+              <h4>LINE Official</h4>
+              <p>@coop-savings<br>ตอบกลับภายใน 1 ชั่วโมง (ในเวลาทำการ)</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <div class="map-placeholder">
+            <span style="font-size:3rem">🗺️</span>
+            <span>แผนที่สำนักงานใหญ่</span>
+            <span style="font-size:.8rem;font-weight:400">123 ถ.พหลโยธิน จตุจักร กทม.</span>
+          </div>
+          <div class="office-hours">
+            <div class="office-hours-header">🕐 เวลาทำการ</div>
+            <div class="hours-row"><span class="day">วันจันทร์</span><span class="time">08:30–16:30 น.</span></div>
+            <div class="hours-row"><span class="day">วันอังคาร</span><span class="time">08:30–16:30 น.</span></div>
+            <div class="hours-row"><span class="day">วันพุธ</span><span class="time">08:30–16:30 น.</span></div>
+            <div class="hours-row"><span class="day">วันพฤหัสบดี</span><span class="time">08:30–16:30 น.</span></div>
+            <div class="hours-row today"><span class="day">⭐ วันศุกร์ (วันนี้)</span><span class="time">08:30–16:30 น.</span></div>
+            <div class="hours-row"><span class="day">วันเสาร์</span><span class="closed">ปิดทำการ</span></div>
+            <div class="hours-row"><span class="day">วันอาทิตย์ / วันหยุดนักขัตฤกษ์</span><span class="closed">ปิดทำการ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="contact-form">
+        <h3>📬 ส่งข้อความถึงเรา</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ชื่อ-นามสกุล *</label>
+            <input type="text" placeholder="กรอกชื่อ-นามสกุล" id="fname" />
+          </div>
+          <div class="form-group">
+            <label>รหัสสมาชิก</label>
+            <input type="text" placeholder="เช่น M12345 (ถ้ามี)" id="fmid" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>อีเมล *</label>
+            <input type="email" placeholder="example@email.com" id="femail" />
+          </div>
+          <div class="form-group">
+            <label>เบอร์โทรศัพท์</label>
+            <input type="tel" placeholder="08x-xxx-xxxx" id="ftel" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>เรื่องที่ต้องการติดต่อ *</label>
+          <select id="fsubject">
+            <option value="">-- กรุณาเลือก --</option>
+            <option>สอบถามเรื่องเงินกู้</option>
+            <option>สอบถามเรื่องเงินฝาก</option>
+            <option>สอบถามเรื่องหุ้น</option>
+            <option>สอบถามสวัสดิการ</option>
+            <option>ร้องเรียน / ข้อเสนอแนะ</option>
+            <option>สมัครสมาชิกใหม่</option>
+            <option>อื่นๆ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>รายละเอียด *</label>
+          <textarea placeholder="กรอกรายละเอียดที่ต้องการสอบถาม..." id="fmessage" style="min-height:130px"></textarea>
+        </div>
+        <div class="form-group" style="display:flex;align-items:center;gap:.75rem">
+          <input type="checkbox" id="fpdpa" style="width:auto;accent-color:var(--primary)" />
+          <label for="fpdpa" style="margin:0;font-size:.85rem;color:var(--text-muted)">
+            ยินยอมให้สหกรณ์เก็บรวบรวมข้อมูลตาม <a href="#" style="color:var(--primary-light)">นโยบาย PDPA</a>
+          </label>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;font-size:1rem" onclick="submitForm()">
+          📤 ส่งข้อความ
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✅ ส่งข้อความสำเร็จแล้ว เจ้าหน้าที่จะติดต่อกลับภายใน 1 วันทำการ
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <div class="s-label">❓ FAQ</div>
+      <h2>คำถามที่พบบ่อย</h2>
+    </div>
+    <div class="grid-2">
+      <div style="background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem">
+        <h4 style="font-weight:700;margin-bottom:.5rem;color:var(--primary-dark)">จะสมัครสมาชิกต้องทำอย่างไร?</h4>
+        <p style="font-size:.875rem;color:var(--text-muted);line-height:1.7">ติดต่อฝ่ายสมาชิกสัมพันธ์ที่สำนักงาน หรือส่งอีเมลมาที่ member@coop.co.th พร้อมสำเนาบัตรประชาชน</p>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem">
+        <h4 style="font-weight:700;margin-bottom:.5rem;color:var(--primary-dark)">สามารถตรวจสอบยอดเงินได้ที่ไหน?</h4>
+        <p style="font-size:.875rem;color:var(--text-muted);line-height:1.7">สมาชิกสามารถตรวจสอบยอดเงินผ่านระบบ E-Service หรือติดต่อสอบถามโดยตรงที่สำนักงาน</p>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem">
+        <h4 style="font-weight:700;margin-bottom:.5rem;color:var(--primary-dark)">ต้องการกู้เงินฉุกเฉิน ต้องทำอย่างไร?</h4>
+        <p style="font-size:.875rem;color:var(--text-muted);line-height:1.7">ยื่นคำขอกู้ที่สำนักงาน หรือส่งคำขอผ่านระบบออนไลน์ อนุมัติภายใน 24 ชั่วโมง</p>
+      </div>
+      <div style="background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem">
+        <h4 style="font-weight:700;margin-bottom:.5rem;color:var(--primary-dark)">ลาออกจากงานแล้ว ยังเป็นสมาชิกได้ไหม?</h4>
+        <p style="font-size:.875rem;color:var(--text-muted);line-height:1.7">เมื่อพ้นสภาพพนักงาน สมาชิกต้องแจ้งออกจากสมาชิก สหกรณ์จะคืนเงินหุ้นภายใน 90 วัน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div><p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p></div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const subject = document.getElementById('fsubject').value;
+    const message = document.getElementById('fmessage').value.trim();
+    const pdpa = document.getElementById('fpdpa').checked;
+    if (!name || !email || !subject || !message) {
+      alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบ');
+      return;
+    }
+    if (!pdpa) {
+      alert('กรุณายินยอม PDPA ก่อนส่งข้อความ');
+      return;
+    }
+    document.getElementById('successMsg').classList.add('show');
+    window.scrollTo({ top: document.querySelector('.contact-form').offsetTop, behavior: 'smooth' });
+  }
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

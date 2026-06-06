@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>พอร์ทัลเจ้าหน้าที่ — สหกรณ์ออมทรัพย์ ขสมก.</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0e1f40;--navy-d:#08152c;--gold:#f0a500;--gold-l:#ffc234;--bg:#f4f7ff;--card:#fff;--border:#dde4f5;--tx:#0e1f40;--muted:#6b7a99;--r:14px}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* Header */
+header{background:var(--navy);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo img{height:38px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.logo-text{font-size:.88rem;font-weight:700;color:#fff}
+.logo-sub{font-size:.68rem;color:rgba(255,255,255,.38)}
+.back-btn{display:inline-flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.5);font-size:.82rem;font-weight:500;transition:color .2s}
+.back-btn:hover{color:var(--gold)}
+
+/* Hero bar */
+.staff-bar{background:linear-gradient(135deg,var(--navy-d),var(--navy));padding:2.5rem 2rem;text-align:center;border-bottom:1px solid rgba(240,165,0,.1);position:relative;overflow:hidden}
+.staff-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(240,165,0,.06),transparent 65%)}
+.staff-bar h1{font-size:1.5rem;font-weight:800;color:#fff;position:relative;letter-spacing:-.01em}
+.staff-bar p{color:rgba(255,255,255,.45);font-size:.88rem;margin-top:.35rem;position:relative}
+.staff-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.2);color:var(--gold-l);padding:.25rem .875rem;border-radius:50px;font-size:.72rem;font-weight:600;margin-bottom:.875rem;letter-spacing:.04em;position:relative}
+
+/* Main */
+.main{max-width:1100px;margin:2.5rem auto;padding:0 2rem}
+
+/* Section title */
+.sec-title{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+
+/* Tool cards */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2.5rem}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all .3s;cursor:pointer;position:relative;overflow:hidden}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));opacity:0;transition:opacity .3s}
+.tool-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(14,31,64,.12);border-color:rgba(240,165,0,.2)}.tool-card:hover::before{opacity:1}
+.tool-ico{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:.875rem;transition:all .3s}
+.tool-card:hover .tool-ico{transform:scale(1.1)}
+.tool-card h3{font-size:.975rem;font-weight:700;margin-bottom:.35rem;color:var(--navy)}
+.tool-card p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.tool-tag{display:inline-block;font-size:.68rem;font-weight:700;padding:.15rem .55rem;border-radius:50px;margin-top:.75rem}
+.tag-ai{background:rgba(79,142,247,.1);color:#2563eb}
+.tag-doc{background:rgba(16,185,129,.1);color:#059669}
+.tag-data{background:rgba(139,92,246,.1);color:#7c3aed}
+.tag-comm{background:rgba(240,165,0,.1);color:var(--gold)}
+
+/* Quick links */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
+.quick-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;text-align:center;transition:all .2s;cursor:pointer}
+.quick-item:hover{border-color:var(--gold);background:rgba(240,165,0,.03);transform:translateY(-3px)}
+.quick-item .qi-ico{font-size:1.75rem;margin-bottom:.4rem}
+.quick-item .qi-name{font-size:.82rem;font-weight:600;color:var(--navy)}
+.quick-item .qi-desc{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+
+/* AI Chat area */
+.ai-section{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:2.5rem}
+.ai-header{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem}
+.ai-header-ico{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-l));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ai-header-text h4{font-size:.9rem;font-weight:700;color:#fff}
+.ai-header-text span{font-size:.72rem;color:rgba(255,255,255,.4)}
+.ai-status{margin-left:auto;display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:rgba(255,255,255,.45)}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+.chat-area{padding:1.25rem;min-height:200px;display:flex;flex-direction:column;gap:.875rem}
+.msg{display:flex;gap:.75rem;align-items:flex-start}
+.msg.ai .bubble{background:#f4f7ff;border:1px solid var(--border);border-radius:0 12px 12px 12px;padding:.75rem 1rem;font-size:.875rem;line-height:1.65;max-width:80%;color:var(--tx)}
+.msg.user{flex-direction:row-reverse}
+.msg.user .bubble{background:linear-gradient(135deg,var(--navy),var(--navy-d));color:#fff;border-radius:12px 0 12px 12px;padding:.75rem 1rem;font-size:.875rem;line-height:1.65;max-width:80%}
+.msg-ico{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.msg.ai .msg-ico{background:linear-gradient(135deg,var(--gold),var(--gold-l))}
+.msg.user .msg-ico{background:var(--navy)}
+
+.chat-input-area{border-top:1px solid var(--border);padding:1rem 1.25rem;display:flex;gap:.75rem;align-items:flex-end}
+.chat-input{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:.7rem 1rem;font-family:'Sarabun',sans-serif;font-size:.9rem;color:var(--tx);resize:none;outline:none;transition:all .2s;min-height:44px;max-height:120px}
+.chat-input:focus{border-color:var(--gold);background:#fff}
+.send-btn{background:linear-gradient(135deg,var(--gold),var(--gold-l));border:none;border-radius:10px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0;font-size:1.1rem}
+.send-btn:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(240,165,0,.4)}
+.prompt-chips{display:flex;gap:.5rem;flex-wrap:wrap;padding:.75rem 1.25rem;border-top:1px solid var(--border);background:rgba(244,247,255,.5)}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:50px;font-size:.75rem;font-weight:500;color:var(--muted);padding:.25rem .75rem;cursor:pointer;transition:all .2s;font-family:'Sarabun',sans-serif}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr 1fr}.quick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tools-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA Logo"/>
+    <div><div class="logo-text">สหกรณ์ออมทรัพย์ ขสมก.</div><div class="logo-sub">ระบบสำหรับเจ้าหน้าที่</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <a href="claude-guide.html" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(240,165,0,.12);border:1px solid rgba(240,165,0,.25);color:var(--gold-l);font-family:'Sarabun',sans-serif;font-size:.8rem;font-weight:600;padding:.4rem .875rem;border-radius:8px;transition:.2s">📖 คู่มือ Claude Code</a>
+    <a href="index.html" class="back-btn">← กลับหน้าหลัก</a>
+  </div>
+</header>
+
+<div class="staff-bar">
+  <div class="staff-badge">🔐 Staff Portal</div>
+  <h1>พอร์ทัลเจ้าหน้าที่ — เครื่องมือ AI</h1>
+  <p>เครื่องมือ AI สำหรับจัดการงานองค์กรให้มีประสิทธิภาพสูงสุด</p>
+</div>
+
+<div class="main">
+
+  <!-- Quick access -->
+  <div class="sec-title">⚡ ทางลัดด่วน</div>
+  <div class="quick-grid">
+    <div class="quick-item" onclick="setPrompt('ช่วยร่างหนังสือราชการ')"><div class="qi-ico">📄</div><div class="qi-name">ร่างหนังสือ</div><div class="qi-desc">ราชการ / ทั่วไป</div></div>
+    <div class="quick-item" onclick="setPrompt('ช่วยสรุปรายงานประชุม')"><div class="qi-ico">📋</div><div class="qi-name">สรุปประชุม</div><div class="qi-desc">จากเนื้อหาที่วาง</div></div>
+    <div class="quick-item" onclick="setPrompt('ช่วยตอบอีเมลสมาชิก')"><div class="qi-ico">✉️</div><div class="qi-name">ตอบอีเมล</div><div class="qi-desc">สมาชิก / ลูกค้า</div></div>
+    <div class="quick-item" onclick="setPrompt('ช่วยวิเคราะห์ข้อมูลสมาชิก')"><div class="qi-ico">📊</div><div class="qi-name">วิเคราะห์ข้อมูล</div><div class="qi-desc">สถิติ / รายงาน</div></div>
+  </div>
+
+  <!-- MIS Dashboard shortcut -->
+  <div class="sec-title">📊 ระบบข้อมูล MIS</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2.5rem">
+    <a href="dashboard.html" style="text-decoration:none">
+      <div class="tool-card" style="border-top:3px solid #f0a500;background:linear-gradient(135deg,rgba(240,165,0,.05),rgba(240,165,0,.02))">
+        <div class="tool-ico" style="background:rgba(240,165,0,.12)">📊</div>
+        <h3 style="color:#0e1f40">MIS Dashboard</h3>
+        <p>ภาพรวมสมาชิก เงินกู้ เงินฝาก หุ้น CAMELS และงบประจำปี 2566</p>
+        <span class="tool-tag tag-comm">เข้าระบบ →</span>
+      </div>
+    </a>
+    <a href="dashboard.html#tab-finance" onclick="localStorage.setItem('dash_tab','finance')" style="text-decoration:none">
+      <div class="tool-card" style="border-top:3px solid #22c55e">
+        <div class="tool-ico" style="background:rgba(34,197,94,.1)">💵</div>
+        <h3 style="color:#0e1f40">งบรายรับรายจ่าย 2566</h3>
+        <p>ประมาณการ vs จริง ม.ค.–ส.ค. กราฟรายเดือน และตารางหมวดรายได้–รายจ่าย</p>
+        <span class="tool-tag tag-doc">ดูงบ →</span>
+      </div>
+    </a>
+    <a href="dashboard.html" onclick="sessionStorage.setItem('dash_open','camels')" style="text-decoration:none">
+      <div class="tool-card" style="border-top:3px solid #3b82f6">
+        <div class="tool-ico" style="background:rgba(59,130,246,.1)">🏛</div>
+        <h3 style="color:#0e1f40">CAMELS Analysis</h3>
+        <p>ประเมินสุขภาพองค์กร 6 มิติ — Capital / Asset / Management / Earnings / Liquidity / Sensitivity</p>
+        <span class="tool-tag tag-ai">วิเคราะห์ →</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- AI Tools -->
+  <div class="sec-title">🤖 เครื่องมือ AI สำหรับเจ้าหน้าที่</div>
+  <div class="tools-grid">
+
+    <div class="tool-card" onclick="setPrompt('ช่วยร่างหนังสือราชการเรื่อง: ')">
+      <div class="tool-ico" style="background:rgba(79,142,247,.08)">📝</div>
+      <h3>ร่างเอกสารอัตโนมัติ</h3>
+      <p>ร่างหนังสือราชการ ประกาศ ระเบียบ และเอกสารองค์กร</p>
+      <span class="tool-tag tag-ai">AI Writing</span>
+    </div>
+
+    <div class="tool-card" onclick="setPrompt('ช่วยสรุปเนื้อหาต่อไปนี้: ')">
+      <div class="tool-ico" style="background:rgba(16,185,129,.08)">📑</div>
+      <h3>สรุปเอกสาร</h3>
+      <p>สรุปรายงานประชุม เอกสารยาว และข้อมูลซับซ้อนให้กระชับ</p>
+      <span class="tool-tag tag-doc">Summarize</span>
+    </div>
+
+    <div class="tool-card" onclick="setPrompt('ช่วยตอบคำถามสมาชิกเกี่ยวกับ: ')">
+      <div class="tool-ico" style="background:rgba(240,165,0,.08)">💬</div>
+      <h3>ช่วยตอบสมาชิก</h3>
+      <p>ร่างคำตอบสำหรับคำถามสมาชิกเรื่องสิทธิ บริการ และขั้นตอน</p>
+      <span class="tool-tag tag-comm">Communication</span>
+    </div>
+
+    <div class="tool-card" onclick="setPrompt('ช่วยวิเคราะห์และสรุปข้อมูลตัวเลขต่อไปนี้: ')">
+      <div class="tool-ico" style="background:rgba(139,92,246,.08)">📊</div>
+      <h3>วิเคราะห์ข้อมูล</h3>
+      <p>วิเคราะห์ตัวเลขสถิติ เปรียบเทียบข้อมูล และสร้าง insight</p>
+      <span class="tool-tag tag-data">Data Analysis</span>
+    </div>
+
+    <div class="tool-card" onclick="setPrompt('ช่วยแปลเอกสารต่อไปนี้เป็นภาษาไทย/อังกฤษ: ')">
+      <div class="tool-ico" style="background:rgba(14,165,233,.08)">🌐</div>
+      <h3>แปลภาษา</h3>
+      <p>แปลเอกสารไทย-อังกฤษ พร้อมปรับสำนวนให้เหมาะสม</p>
+      <span class="tool-tag tag-ai">Translation</span>
+    </div>
+
+    <div class="tool-card" onclick="setPrompt('ช่วยตรวจสอบและแก้ไขข้อผิดพลาดในเอกสารนี้: ')">
+      <div class="tool-ico" style="background:rgba(239,68,68,.08)">✅</div>
+      <h3>ตรวจสอบเอกสาร</h3>
+      <p>ตรวจสอบความถูกต้อง สะกด และความสมบูรณ์ของเนื้อหา</p>
+      <span class="tool-tag tag-doc">Proofreading</span>
+    </div>
+
+  </div>
+
+  <!-- AI Chat -->
+  <div class="sec-title">💬 AI Assistant</div>
+  <div class="ai-section">
+    <div class="ai-header">
+      <div class="ai-header-ico">✦</div>
+      <div class="ai-header-text">
+        <h4>Claude AI Assistant</h4>
+        <span>สำหรับเจ้าหน้าที่สหกรณ์ออมทรัพย์ ขสมก.</span>
+      </div>
+      <div class="ai-status"><div class="ai-dot"></div>พร้อมใช้งาน</div>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <div class="msg ai">
+        <div class="msg-ico">✦</div>
+        <div class="bubble">สวัสดีครับ ผมคือ AI Assistant สำหรับเจ้าหน้าที่สหกรณ์ออมทรัพย์ ขสมก. ยินดีช่วยงานด้านเอกสาร การสื่อสาร และการวิเคราะห์ข้อมูลครับ<br/><br/>ต้องการให้ช่วยอะไรวันนี้ครับ?</div>
+      </div>
+    </div>
+
+    <div class="prompt-chips">
+      <button class="chip" onclick="setPrompt('ร่างหนังสือแจ้งสมาชิกเรื่องการจ่ายเงินปันผล')">📄 ร่างหนังสือปันผล</button>
+      <button class="chip" onclick="setPrompt('สรุประเบียบสหกรณ์เรื่องเงินกู้สามัญ')">📋 สรุประเบียบเงินกู้</button>
+      <button class="chip" onclick="setPrompt('ร่างประกาศรับสมัครสมาชิกใหม่')">📢 ร่างประกาศสมาชิก</button>
+      <button class="chip" onclick="setPrompt('ช่วยตอบสมาชิกที่ถามว่ากู้เงินได้เมื่อไหร่')">💬 ตอบคำถามสมาชิก</button>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chatInput" placeholder="พิมพ์คำถามหรือขอให้ช่วยงาน... (กด Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+      <button class="send-btn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <p style="text-align:center;font-size:.78rem;color:var(--muted);padding-bottom:2rem">🔒 ระบบนี้ใช้งานภายในองค์กรเท่านั้น · ข้อมูลทั้งหมดเป็นความลับ</p>
+</div>
+
+<script>
+function setPrompt(text){
+  const input=document.getElementById('chatInput');
+  input.value=text;
+  input.focus();
+  input.style.height='auto';
+  input.style.height=Math.min(input.scrollHeight,120)+'px';
+}
+
+function sendMsg(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text)return;
+
+  const area=document.getElementById('chatArea');
+
+  // User message
+  const userMsg=document.createElement('div');
+  userMsg.className='msg user';
+  userMsg.innerHTML=`<div class="msg-ico">👤</div><div class="bubble">${text.replace(/\n/g,'<br/>')}</div>`;
+  area.appendChild(userMsg);
+  input.value='';
+  input.style.height='auto';
+
+  // Typing indicator
+  const typing=document.createElement('div');
+  typing.className='msg ai';
+  typing.innerHTML='<div class="msg-ico">✦</div><div class="bubble" style="color:var(--muted)">กำลังพิมพ์<span id="dots">...</span></div>';
+  area.appendChild(typing);
+  area.scrollTop=area.scrollHeight;
+
+  // Animate dots
+  let d=0;const dotEl=typing.querySelector('#dots');
+  const dotAnim=setInterval(()=>{d=(d+1)%4;dotEl.textContent='.'.repeat(d)||''},400);
+
+  // Simulate AI response
+  setTimeout(()=>{
+    clearInterval(dotAnim);
+    area.removeChild(typing);
+    const aiMsg=document.createElement('div');
+    aiMsg.className='msg ai';
+    aiMsg.innerHTML=`<div class="msg-ico">✦</div><div class="bubble">รับทราบครับ ขณะนี้ระบบ AI กำลังเชื่อมต่อกับ API<br/><br/>เพื่อใช้งานจริง กรุณาเชื่อมต่อ Claude API หรือ Gemini API ผ่านเจ้าหน้าที่ IT ขององค์กรครับ<br/><br/><span style="color:var(--gold);font-weight:600">คำขอของคุณ: "${text}"</span><br/>พร้อมดำเนินการเมื่อ API เชื่อมต่อแล้วครับ</div>`;
+    area.appendChild(aiMsg);
+    area.scrollTop=area.scrollHeight;
+  },1800);
+}
+</script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

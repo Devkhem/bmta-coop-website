@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Icon Generator — สหกรณ์ ขสมก.</title>
+<style>
+  body{font-family:sans-serif;background:#08152c;color:#fff;padding:2rem;text-align:center}
+  canvas{display:none}
+  .btn{background:#f0a500;color:#08152c;border:none;padding:.75rem 2rem;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;margin:.5rem}
+  .btn:hover{background:#f5c842}
+  .grid{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem}
+  .icon-card{background:rgba(255,255,255,.08);border-radius:12px;padding:1rem;text-align:center}
+  img{border-radius:12px}
+  p{color:#94a3b8;margin:.3rem 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<h2>🎨 สร้างไอคอน App — สหกรณ์ออมทรัพย์ ขสมก.</h2>
+<p style="color:#94a3b8">กดปุ่มด้านล่างเพื่อสร้างไอคอนทุกขนาด แล้วบันทึกลงโฟลเดอร์ images/</p>
+<br>
+<button class="btn" onclick="generateAll()">✨ สร้างไอคอนทั้งหมด</button>
+<button class="btn" onclick="downloadAll()" id="dlBtn" style="display:none">⬇️ Download ทั้งหมด</button>
+
+<div class="grid" id="iconGrid"></div>
+<canvas id="cvs"></canvas>
+
+<script>
+const SIZES = [72,96,128,144,152,192,384,512];
+const generated = {};
+
+function drawIcon(size){
+  const cvs = document.getElementById('cvs');
+  cvs.width = size; cvs.height = size;
+  const ctx = cvs.getContext('2d');
+  const r = size * 0.18;
+
+  // Background
+  const bg = ctx.createLinearGradient(0,0,size,size);
+  bg.addColorStop(0,'#08152c');
+  bg.addColorStop(1,'#0e1f40');
+  ctx.fillStyle = bg;
+  roundRect(ctx,0,0,size,size,r);
+  ctx.fill();
+
+  // Gold ring
+  const cx = size/2, cy = size*0.42;
+  const ro = size*0.28, ri = size*0.18;
+  ctx.beginPath();
+  ctx.arc(cx,cy,ro,0,Math.PI*2);
+  ctx.arc(cx,cy,ri,0,Math.PI*2,true);
+  ctx.fillStyle='#f0a500';
+  ctx.fill();
+
+  // Horizontal bar
+  ctx.fillStyle='#f5c842';
+  ctx.fillRect(cx-ro,cy-size*.03,ro*2,size*.06);
+
+  // Text
+  ctx.fillStyle='#f0a500';
+  ctx.font=`bold ${size*.13}px Sarabun,sans-serif`;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('ขสมก.', cx, size*0.76);
+
+  ctx.fillStyle='rgba(255,255,255,.45)';
+  ctx.font=`${size*.07}px Sarabun,sans-serif`;
+  ctx.fillText('สหกรณ์ออมทรัพย์', cx, size*0.88);
+
+  return cvs.toDataURL('image/png');
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function generateAll(){
+  const grid = document.getElementById('iconGrid');
+  grid.innerHTML = '';
+  SIZES.forEach(s=>{
+    const data = drawIcon(s);
+    generated[`icon-${s}.png`] = data;
+    const card = document.createElement('div');
+    card.className = 'icon-card';
+    card.innerHTML = `<img src="${data}" width="${Math.min(s,96)}" height="${Math.min(s,96)}"><p>${s}×${s}</p><p>icon-${s}.png</p>`;
+    grid.appendChild(card);
+  });
+  document.getElementById('dlBtn').style.display='inline-block';
+}
+
+function downloadAll(){
+  Object.entries(generated).forEach(([name,data])=>{
+    const a = document.createElement('a');
+    a.href = data;
+    a.download = name;
+    a.click();
+  });
+  alert('บันทึกไฟล์ทั้งหมดลง Downloads แล้ว\nย้ายไปไว้ที่โฟลเดอร์ images/ ของโปรเจค');
+}
+</script>
+</body>
+</html>

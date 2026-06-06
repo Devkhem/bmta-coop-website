@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บริการ — สหกรณ์ออมทรัพย์</title>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="สหกรณ์ ขสมก."/>
+  <meta name="application-name" content="สหกรณ์ ขสมก."/>
+  <meta name="theme-color" content="#f0a500"/>
+  <meta name="msapplication-TileColor" content="#08152c"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="apple-touch-icon" href="/images/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/images/icon-152.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/icon-192.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png"/>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <style>
+    .service-detail-card { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-bottom:1.5rem; }
+    .service-detail-header { background:var(--primary); color:#fff; padding:1.5rem 2rem; display:flex; align-items:center; gap:1rem; }
+    .service-detail-header .icon { font-size:2.5rem; }
+    .service-detail-header h3 { font-size:1.25rem; font-weight:700; }
+    .service-detail-header p { font-size:.875rem; opacity:.85; margin-top:.25rem; }
+    .service-detail-body { padding:2rem; }
+    .condition-list { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem; }
+    .condition-item { display:flex; align-items:flex-start; gap:.75rem; background:rgba(30,58,138,.04); padding:.875rem; border-radius:8px; }
+    .condition-item .ci-icon { font-size:1.25rem; flex-shrink:0; }
+    .condition-item .ci-text { font-size:.875rem; line-height:1.5; }
+    .condition-item .ci-text strong { display:block; font-size:.8rem; color:var(--text-muted); }
+    .interest-highlight { background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%); color:#fff; border-radius:var(--radius); padding:1.5rem 2rem; text-align:center; margin-bottom:1.5rem; }
+    .interest-highlight .rate { font-size:3rem; font-weight:800; line-height:1; }
+    .interest-highlight .rate-label { font-size:1rem; opacity:.85; }
+    @media(max-width:600px){ .condition-list{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"><span>📞 02-197-6690</span><span>✉️ LINE @BMTA05</span></div>
+    <div class="topbar-right"><span>วันที่ 15 พฤษภาคม 2568</span></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏦</div>
+      <div class="logo-text"><h1>สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div>
+    </a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="news.html">ข่าวสาร</a></li>
+        <li><a href="daily-news.html">ข่าวรายวัน</a></li>
+        <li><a href="activities.html">กิจกรรม</a></li>
+        <li><a href="services.html" class="active">บริการ</a></li>
+        <li><a href="shares.html">หุ้น</a></li>
+        <li><a href="contact.html">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <a href="fino.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,175,55,.18);color:#d4af37;font-size:.82rem;font-weight:700;padding:.48rem 1rem;border-radius:8px;border:1px solid rgba(212,175,55,.35);white-space:nowrap;transition:all .2s">⚙️ Admin Fino</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>🏦 บริการของเรา</h2>
+  <p>บริการทางการเงินครบวงจร เพื่อคุณภาพชีวิตที่ดีของสมาชิก</p>
+  <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <span>บริการ</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- อัตราดอกเบี้ย highlight -->
+    <div class="interest-highlight">
+      <div style="font-size:.9rem;opacity:.85;margin-bottom:.5rem">อัตราดอกเบี้ยเงินกู้ (มีผล 26 มิถุนายน 2567)</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem">
+        <div><div class="rate">11%</div><div class="rate-label">เงินกู้ฉุกเฉิน</div></div>
+        <div><div class="rate">11%</div><div class="rate-label">เงินกู้สามัญ</div></div>
+        <div><div class="rate">11%</div><div class="rate-label">เงินกู้พิเศษ</div></div>
+        <div><div class="rate">9%</div><div class="rate-label">กู้ปรับโครงสร้างหนี้</div></div>
+      </div>
+    </div>
+
+    <!-- เงินกู้สามัญ -->
+    <div class="service-detail-card">
+      <div class="service-detail-header">
+        <div class="icon">💰</div>
+        <div>
+          <h3>เงินกู้สามัญ</h3>
+          <p>วงเงินสูงสุด 30 เท่าของเงินเดือน ไม่เกิน 1,100,000 บาท</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div style="overflow-x:auto;margin-bottom:1rem">
+          <table style="width:100%;border-collapse:collapse;font-size:.875rem">
+            <thead><tr style="background:rgba(30,58,138,.08)">
+              <th style="padding:.6rem .875rem;text-align:left;font-weight:700">อายุงาน</th>
+              <th style="padding:.6rem .875rem;text-align:left;font-weight:700">วงเงินสูงสุด</th>
+              <th style="padding:.6rem .875rem;text-align:left;font-weight:700">ผู้ค้ำ (ธุรการ)</th>
+              <th style="padding:.6rem .875rem;text-align:left;font-weight:700">ผู้ค้ำ (เดินรถ)</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #eee"><td style="padding:.6rem .875rem">1–5 ปี</td><td style="padding:.6rem .875rem;font-weight:700;color:var(--primary)">250,000 บาท</td><td style="padding:.6rem .875rem">2 คน (อายุ 5 ปี)</td><td style="padding:.6rem .875rem">2 คน (อายุ 5 ปี)</td></tr>
+              <tr style="border-bottom:1px solid #eee;background:rgba(30,58,138,.02)"><td style="padding:.6rem .875rem">5–10 ปี</td><td style="padding:.6rem .875rem;font-weight:700;color:var(--primary)">500,000 บาท</td><td style="padding:.6rem .875rem">2 คน</td><td style="padding:.6rem .875rem">3 คน</td></tr>
+              <tr style="border-bottom:1px solid #eee"><td style="padding:.6rem .875rem">10–20 ปี</td><td style="padding:.6rem .875rem;font-weight:700;color:var(--primary)">900,000 บาท</td><td style="padding:.6rem .875rem">3 คน</td><td style="padding:.6rem .875rem">4 คน</td></tr>
+              <tr><td style="padding:.6rem .875rem">20 ปีขึ้นไป</td><td style="padding:.6rem .875rem;font-weight:700;color:var(--primary)">1,100,000 บาท</td><td style="padding:.6rem .875rem">4 คน</td><td style="padding:.6rem .875rem">4 คน</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="condition-list">
+          <div class="condition-item"><span class="ci-icon">📊</span><div class="ci-text"><strong>อัตราดอกเบี้ย</strong>11% ต่อปี (ลดต้นลดดอก)</div></div>
+          <div class="condition-item"><span class="ci-icon">📋</span><div class="ci-text"><strong>สมาชิกใหม่</strong>เป็นสมาชิก 5 เดือน ยื่นกู้สามัญ/พิเศษได้</div></div>
+          <div class="condition-item"><span class="ci-icon">💎</span><div class="ci-text"><strong>หุ้นขั้นต่ำ</strong>ผู้กู้และผู้ค้ำ หุ้นไม่ต่ำกว่า 10%</div></div>
+          <div class="condition-item"><span class="ci-icon">📞</span><div class="ci-text"><strong>ติดต่อ</strong>02-197-6690 หรือ LINE @BMTA05</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- เงินกู้ฉุกเฉิน -->
+    <div class="service-detail-card">
+      <div class="service-detail-header" style="background:linear-gradient(135deg,#dc2626,#ef4444)">
+        <div class="icon">⚡</div>
+        <div>
+          <h3>เงินกู้ฉุกเฉิน</h3>
+          <p>วงเงิน 10,000 บาท — กรณีมีหุ้นเกิน 10,000 บาท ไม่ต้องใช้ผู้ค้ำ</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div class="condition-list">
+          <div class="condition-item"><span class="ci-icon">💵</span><div class="ci-text"><strong>วงเงินกู้</strong>10,000 บาท</div></div>
+          <div class="condition-item"><span class="ci-icon">📊</span><div class="ci-text"><strong>อัตราดอกเบี้ย</strong>11% ต่อปี</div></div>
+          <div class="condition-item"><span class="ci-icon">🤝</span><div class="ci-text"><strong>ผู้ค้ำประกัน</strong>ไม่ต้องมี (กรณีหุ้น ≥ 10,000 บาท)</div></div>
+          <div class="condition-item"><span class="ci-icon">📋</span><div class="ci-text"><strong>เอกสาร</strong>หนังสือสัญญา / สลิปเงินเดือน / บัตรประชาชน / สมุดเล่มเขียว</div></div>
+          <div class="condition-item"><span class="ci-icon">🆕</span><div class="ci-text"><strong>สมาชิกใหม่</strong>เป็นสมาชิก 3 เดือน ยื่นกู้ฉุกเฉินได้</div></div>
+          <div class="condition-item"><span class="ci-icon">📞</span><div class="ci-text"><strong>ติดต่อ</strong>02-197-6690 | LINE @BMTA05</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- เงินกู้พิเศษ -->
+    <div class="service-detail-card">
+      <div class="service-detail-header" style="background:linear-gradient(135deg,#059669,#10b981)">
+        <div class="icon">⭐</div>
+        <div>
+          <h3>เงินกู้พิเศษ</h3>
+          <p>วงเงิน 10,000–100,000 บาท ช่วยคุณได้ในทุกสถานการณ์</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div class="condition-list">
+          <div class="condition-item"><span class="ci-icon">💵</span><div class="ci-text"><strong>วงเงินกู้</strong>10,000–100,000 บาท</div></div>
+          <div class="condition-item"><span class="ci-icon">📊</span><div class="ci-text"><strong>อัตราดอกเบี้ย</strong>11% ต่อปี</div></div>
+          <div class="condition-item"><span class="ci-icon">🤝</span><div class="ci-text"><strong>ผู้ค้ำ ≤50,000 บาท</strong>พนักงานธุรการ 1 คน หรือพนักงานเดินรถ 2 คน (อายุ 1 ปีขึ้นไป)</div></div>
+          <div class="condition-item"><span class="ci-icon">🤝</span><div class="ci-text"><strong>ผู้ค้ำ 50,001–100,000 บาท</strong>พนักงานธุรการ 2 คน หรือพนักงานเดินรถ 2 คน (อายุ 3 ปีขึ้นไป)</div></div>
+          <div class="condition-item"><span class="ci-icon">💎</span><div class="ci-text"><strong>หุ้นขั้นต่ำ</strong>ผู้กู้–ผู้ค้ำ ไม่ต่ำกว่า 15,000 บาท</div></div>
+          <div class="condition-item"><span class="ci-icon">📋</span><div class="ci-text"><strong>คุณสมบัติ</strong>เป็นสมาชิก 5 เดือนขึ้นไป</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- เงินฝาก -->
+    <div class="service-detail-card">
+      <div class="service-detail-header" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+        <div class="icon">🏦</div>
+        <div>
+          <h3>บริการรับฝากเงิน</h3>
+          <p>เงินฝากออมทรัพย์พิเศษ และเงินฝากออมทรัพย์ผู้เกษียณอายุ</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div class="grid-3" style="margin-top:0">
+          <div style="background:rgba(30,58,138,.05);border-radius:10px;padding:1.25rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:.5rem">💳</div>
+            <h4 style="font-weight:700;margin-bottom:.5rem">ออมทรัพย์พิเศษ</h4>
+            <div style="font-size:1.75rem;font-weight:800;color:var(--primary)">2.50%</div>
+            <div style="font-size:.8rem;color:var(--text-muted)">ต่อปี</div>
+            <p style="font-size:.825rem;color:var(--text-muted);margin-top:.5rem">ถอนได้ตลอดเวลา ไม่จำกัดจำนวนครั้ง</p>
+          </div>
+          <div style="background:rgba(30,58,138,.05);border-radius:10px;padding:1.25rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:.5rem">👴</div>
+            <h4 style="font-weight:700;margin-bottom:.5rem">ออมทรัพย์ผู้เกษียณ</h4>
+            <div style="font-size:1.75rem;font-weight:800;color:var(--primary)">3.00%</div>
+            <div style="font-size:.8rem;color:var(--text-muted)">ต่อปี</div>
+            <p style="font-size:.825rem;color:var(--text-muted);margin-top:.5rem">สำหรับสมาชิกที่เกษียณอายุ</p>
+          </div>
+          <div style="background:rgba(30,58,138,.05);border-radius:10px;padding:1.25rem;text-align:center">
+            <div style="font-size:2rem;margin-bottom:.5rem">📱</div>
+            <h4 style="font-weight:700;margin-bottom:.5rem">ตรวจสอบยอด</h4>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--primary)">LINE OA</div>
+            <div style="font-size:.8rem;color:var(--text-muted)">@BMTA05</div>
+            <p style="font-size:.825rem;color:var(--text-muted);margin-top:.5rem">ตรวจสอบข้อมูลตนเองได้ทันที</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- สวัสดิการ -->
+    <div class="service-detail-card">
+      <div class="service-detail-header" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">
+        <div class="icon">🎁</div>
+        <div>
+          <h3>สวัสดิการสมาชิก</h3>
+          <p>สิทธิประโยชน์ครอบคลุมทุกช่วงชีวิต</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div class="condition-list">
+          <div class="condition-item"><span class="ci-icon">🎓</span><div class="ci-text"><strong>ทุนการศึกษาบุตรสมาชิก</strong>มอบทุนการศึกษาประจำปี</div></div>
+          <div class="condition-item"><span class="ci-icon">⚰️</span><div class="ci-text"><strong>เงินสงเคราะห์กรณีเสียชีวิต</strong>2–5 ปี = 10,000 บาท | 5 ปีขึ้นไป = 20,000 บาท (ยกเว้นสมาชิกสมทบ)</div></div>
+          <div class="condition-item"><span class="ci-icon">🕊️</span><div class="ci-text"><strong>สวัสดิการสงเคราะห์ศพบิดา-มารดา</strong>ช่วยเหลือ 3,000 บาท</div></div>
+          <div class="condition-item"><span class="ci-icon">🌪️</span><div class="ci-text"><strong>สวัสดิการประสบภัยพิบัติ</strong>ไฟไหม้ / น้ำท่วม / ภัยจากพายุ — พิจารณาตามความเหมาะสม</div></div>
+          <div class="condition-item"><span class="ci-icon">🏖️</span><div class="ci-text"><strong>ที่พักตากอากาศ ซานโตรินี่ เขาเต่า</strong>ประจวบคีรีขันธ์ — สิทธิพิเศษสำหรับสมาชิก</div></div>
+          <div class="condition-item"><span class="ci-icon">📋</span><div class="ci-text"><strong>หลักฐานขอรับสวัสดิการ</strong>ยื่นภายใน 30 วัน นับแต่วันที่ถึงแก่กรรม</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ที่พักตากอากาศ -->
+    <div class="service-detail-card">
+      <div class="service-detail-header" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)">
+        <div class="icon">🏖️</div>
+        <div>
+          <h3>ที่พักตากอากาศ ซานโตรินี่ เขาเต่า</h3>
+          <p>ประจวบคีรีขันธ์ — ผ่อนคลาย วิวทะเลสุดประทับใจ</p>
+        </div>
+      </div>
+      <div class="service-detail-body">
+        <div class="condition-list">
+          <div class="condition-item"><span class="ci-icon">🌊</span><div class="ci-text"><strong>ที่ตั้ง</strong>ซานโตรินี่ เขาเต่า ประจวบคีรีขันธ์</div></div>
+          <div class="condition-item"><span class="ci-icon">🛏️</span><div class="ci-text"><strong>ห้องพัก</strong>สะอาด วิวสวย พร้อมสิ่งอำนวยความสะดวกครบครัน</div></div>
+          <div class="condition-item"><span class="ci-icon">👨‍👩‍👧‍👦</span><div class="ci-text"><strong>เหมาะสำหรับ</strong>พักผ่อนกับครอบครัว หรือจัดกิจกรรมกลุ่ม</div></div>
+          <div class="condition-item"><span class="ci-icon">📞</span><div class="ci-text"><strong>จองที่พัก</strong>ติดต่อแอดมิน LINE @BMTA05 หรือ 02-197-6690</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">🏦</div><div class="logo-text"><h1 style="color:#fff;font-size:1rem">สหกรณ์ออมทรัพย์</h1><span>เพื่อสมาชิกและครอบครัว</span></div></div><p>ให้บริการทางการเงินแก่สมาชิกมากกว่า 30 ปี</p></div>
+    <div class="footer-col"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
+    <div class="footer-col"><h4>บริการ</h4><ul><li><a href="#">เงินกู้สามัญ</a></li><li><a href="#">เงินกู้ฉุกเฉิน</a></li><li><a href="#">เงินกู้พิเศษ</a></li><li><a href="#">เงินฝาก</a></li><li><a href="#">สวัสดิการ</a></li></ul></div>
+    <div class="footer-col"><h4>ติดต่อ</h4><ul><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ-ศ 8:30–16:30 น.</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2568 สหกรณ์ออมทรัพย์</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/fino-widget.js" defer></script>
+  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(r=>console.log("SW:",r.scope)).catch(e=>console.warn("SW fail:",e)));}<\/script>
+</body>
+</html>

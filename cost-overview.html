@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cost & Architecture — สหกรณ์ ขสมก.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1a1b26;--bg2:#1e2030;--card:#252638;--border:#3b3d5c;
+  --gold:#f0a500;--green:#22c55e;--blue:#7aa2f7;--purple:#bb9af7;
+  --red:#f7768e;--orange:#ff9e64;--cyan:#7dcfff;--teal:#73daca;
+  --text:#cdd6f4;--muted:#6c7086;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text)}
+
+/* TOP BAR */
+.topbar{
+  height:52px;background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 1.5rem;gap:1rem;
+  position:fixed;top:0;left:0;right:0;z-index:200;
+}
+.tb-logo{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:#fff}
+.tb-logo-ico{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#f5c842);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.tb-divider{width:1px;height:22px;background:var(--border)}
+.tb-title{font-size:.8rem;color:var(--muted)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:.75rem}
+.tb-btn{padding:.35rem .875rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:.78rem;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .15s}
+.tb-btn:hover{background:var(--card);border-color:var(--gold);color:var(--gold)}
+.tb-btn.primary{background:linear-gradient(135deg,var(--gold),#f5c842);color:#1a1b26;border-color:transparent;font-weight:700}
+
+/* LAYOUT */
+.layout{display:flex;height:100vh;padding-top:52px}
+
+/* LEFT SIDEBAR */
+.sidebar{
+  width:260px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);
+  overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem;
+}
+.sb-section{font-size:.62rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;padding:.5rem .5rem .25rem;margin-top:.5rem}
+.sb-item{
+  display:flex;align-items:center;gap:.625rem;padding:.55rem .75rem;border-radius:8px;
+  cursor:pointer;font-size:.82rem;color:var(--muted);transition:all .15s;border:1px solid transparent;
+}
+.sb-item:hover{background:var(--card);color:var(--text)}
+.sb-item.active{background:rgba(122,162,247,.1);color:var(--blue);border-color:rgba(122,162,247,.25)}
+.sb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-cost{margin-left:auto;font-size:.7rem;font-weight:700;font-family:'JetBrains Mono',monospace}
+.sb-total{
+  background:linear-gradient(135deg,rgba(240,165,0,.1),rgba(240,165,0,.05));
+  border:1px solid rgba(240,165,0,.25);border-radius:10px;padding:.875rem;margin-top:auto;
+}
+.st-label{font-size:.68rem;color:var(--muted);margin-bottom:.3rem}
+.st-val{font-size:1.3rem;font-weight:800;color:var(--gold);font-family:'JetBrains Mono',monospace}
+.st-sub{font-size:.68rem;color:var(--muted);margin-top:.2rem}
+
+/* CANVAS */
+.canvas-wrap{flex:1;position:relative;overflow:hidden;background:var(--bg)}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,61,92,.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,61,92,.4) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+svg#workflow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* NODES */
+.wf-node{
+  position:absolute;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:0;
+  cursor:grab;
+  user-select:none;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+  transition:box-shadow .2s, border-color .2s;
+  min-width:200px;
+}
+.wf-node:hover{box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.wf-node.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(122,162,247,.3)}
+.node-header{
+  display:flex;align-items:center;gap:.6rem;padding:.625rem .875rem .5rem;
+  border-bottom:1px solid var(--border);
+}
+.node-ico{
+  width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.node-title{font-size:.82rem;font-weight:700;color:#fff;white-space:nowrap}
+.node-sub{font-size:.65rem;color:var(--muted)}
+.node-body{padding:.625rem .875rem}
+.node-row{display:flex;justify-content:space-between;align-items:center;padding:.25rem 0;font-size:.73rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.node-row:last-child{border-bottom:none}
+.nr-label{color:var(--muted)}
+.nr-val{font-weight:700;font-family:'JetBrains Mono',monospace}
+.nr-val.free{color:var(--teal)}
+.nr-val.low{color:var(--green)}
+.nr-val.mid{color:var(--gold)}
+.nr-val.high{color:var(--orange)}
+.nr-val.onetime{color:var(--purple)}
+.node-badge{
+  display:inline-flex;align-items:center;gap:.25rem;
+  padding:.15rem .55rem;border-radius:20px;font-size:.65rem;font-weight:700;
+  margin-top:.4rem;
+}
+.badge-free{background:rgba(115,218,202,.1);color:var(--teal);border:1px solid rgba(115,218,202,.2)}
+.badge-paid{background:rgba(240,165,0,.1);color:var(--gold);border:1px solid rgba(240,165,0,.2)}
+.badge-onetime{background:rgba(187,154,247,.1);color:var(--purple);border:1px solid rgba(187,154,247,.2)}
+.badge-required{background:rgba(247,118,142,.1);color:var(--red);border:1px solid rgba(247,118,142,.2)}
+
+/* PORT dots */
+.port{
+  position:absolute;width:12px;height:12px;border-radius:50%;
+  background:var(--border);border:2px solid var(--bg2);cursor:crosshair;
+  transition:background .15s, transform .15s;
+}
+.port:hover{background:var(--blue);transform:scale(1.3)}
+.port-out{right:-7px}
+.port-in{left:-7px}
+
+/* EDGE PATHS */
+.edge{fill:none;stroke-width:2;opacity:.6}
+.edge.active{opacity:1;stroke-width:2.5}
+.edge-label{font-size:11px;fill:var(--muted);font-family:'Sarabun',sans-serif}
+.edge-label-bg{fill:var(--bg);rx:4;ry:4}
+
+/* SUMMARY PANEL */
+.summary-panel{
+  position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:1rem 1.5rem;display:flex;gap:2rem;align-items:center;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);backdrop-filter:blur(8px);
+  white-space:nowrap;
+}
+.sum-item{text-align:center}
+.sum-val{font-size:1.1rem;font-weight:800;font-family:'JetBrains Mono',monospace}
+.sum-label{font-size:.65rem;color:var(--muted);margin-top:.15rem}
+.sum-divider{width:1px;height:36px;background:var(--border)}
+
+/* ZOOM CONTROLS */
+.zoom-ctrl{
+  position:absolute;bottom:1.5rem;right:1.5rem;
+  display:flex;flex-direction:column;gap:.25rem;
+}
+.zc-btn{
+  width:32px;height:32px;border-radius:7px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-size:.9rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.zc-btn:hover{background:var(--border);color:#fff}
+
+/* LEGEND */
+.legend{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:.75rem 1rem;font-size:.72rem;
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.legend-title{font-size:.65rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem}
+.lg-row{display:flex;align-items:center;gap:.5rem;color:var(--muted)}
+.lg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-logo">
+    <div class="tb-logo-ico">🏦</div>
+    ขสมก. System
+  </div>
+  <div class="tb-divider"></div>
+  <div class="tb-title">Cost & Architecture Workflow</div>
+  <div class="tb-right">
+    <button class="tb-btn" onclick="resetView()">⟳ Reset View</button>
+    <button class="tb-btn" onclick="window.print()">🖨️ พิมพ์</button>
+    <button class="tb-btn primary" onclick="window.open('index.html')">🚀 เปิดเว็บ</button>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-section">ค่าใช้จ่ายรายเดือน</div>
+
+    <div class="sb-item active" onclick="highlight('hosting')">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>🌐 Hosting</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+    <div class="sb-item" onclick="highlight('domain')">
+      <div class="sb-dot" style="background:#7aa2f7"></div>
+      <span>🔗 Domain</span>
+      <span class="sb-cost" style="color:#7aa2f7">~42 ฿/ด</span>
+    </div>
+    <div class="sb-item" onclick="highlight('ai')">
+      <div class="sb-dot" style="background:#f0a500"></div>
+      <span>🤖 Claude API</span>
+      <span class="sb-cost" style="color:#f0a500">250-1K ฿</span>
+    </div>
+    <div class="sb-item" onclick="highlight('ssl')">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>🔒 SSL/HTTPS</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+    <div class="sb-item" onclick="highlight('db')">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>🗄️ Database</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+
+    <div class="sb-section">ค่าใช้จ่ายครั้งแรก</div>
+
+    <div class="sb-item" onclick="highlight('android')">
+      <div class="sb-dot" style="background:#bb9af7"></div>
+      <span>🤖 Google Play</span>
+      <span class="sb-cost" style="color:#bb9af7">900 ฿</span>
+    </div>
+    <div class="sb-item" onclick="highlight('ios')">
+      <div class="sb-dot" style="background:#f7768e"></div>
+      <span>🍎 Apple Dev</span>
+      <span class="sb-cost" style="color:#f7768e">3,500 ฿/ปี</span>
+    </div>
+
+    <div class="sb-section">เครื่องมือฟรี</div>
+
+    <div class="sb-item">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>⚡ Capacitor</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+    <div class="sb-item">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>📓 NotebookLM</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+    <div class="sb-item">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>📱 PWA</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+    <div class="sb-item">
+      <div class="sb-dot" style="background:#73daca"></div>
+      <span>🎨 Vercel/Netlify</span>
+      <span class="sb-cost" style="color:#73daca">ฟรี</span>
+    </div>
+
+    <div style="height:1rem"></div>
+
+    <!-- SUMMARY -->
+    <div class="sb-total">
+      <div class="st-label">💡 สรุปรายเดือน (เริ่มต้น)</div>
+      <div class="st-val">~300 ฿</div>
+      <div class="st-sub">Domain + Hosting เท่านั้น</div>
+      <div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.08)">
+        <div class="st-label">💡 เมื่อมีผู้ใช้ปกติ</div>
+        <div class="st-val" style="font-size:1.1rem">~500–1,500 ฿</div>
+        <div class="st-sub">รวม Fino AI (Claude API)</div>
+      </div>
+      <div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.08)">
+        <div class="st-label">💡 ปีแรก (รวม App Store)</div>
+        <div class="st-val" style="font-size:1.1rem;color:#f7768e">~9,000 ฿</div>
+        <div class="st-sub">Google + Apple Developer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <div class="canvas-wrap" id="canvasWrap">
+    <div class="grid-bg"></div>
+
+    <!-- SVG for edges -->
+    <svg id="workflow" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="rgba(122,162,247,.6)"/>
+        </marker>
+        <marker id="arrow-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="rgba(240,165,0,.8)"/>
+        </marker>
+        <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="rgba(115,218,202,.8)"/>
+        </marker>
+      </defs>
+      <!-- Edges drawn by JS -->
+      <g id="edges"></g>
+    </svg>
+
+    <!-- ═══ NODE: USER ═══ -->
+    <div class="wf-node" id="node-user" style="left:40px;top:200px;min-width:170px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(122,162,247,.15)">👤</div>
+        <div><div class="node-title">ผู้ใช้งาน</div><div class="node-sub">สมาชิก / เจ้าหน้าที่</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">เบราว์เซอร์</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">มือถือ</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-badge badge-free">✓ ไม่มีค่าใช้จ่าย</div>
+      </div>
+      <div class="port port-out" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: HOSTING ═══ -->
+    <div class="wf-node" id="node-hosting" style="left:280px;top:60px;min-width:220px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(115,218,202,.15)">🌐</div>
+        <div><div class="node-title">Netlify / Vercel</div><div class="node-sub">Static Hosting</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">Bandwidth</span><span class="nr-val free">100 GB/เดือน</span></div>
+        <div class="node-row"><span class="nr-label">Custom Domain</span><span class="nr-val free">✓ ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">SSL/HTTPS</span><span class="nr-val free">✓ ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">ค่าใช้จ่าย</span><span class="nr-val free">0 ฿/เดือน</span></div>
+        <div class="node-badge badge-free">✓ Free Tier</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+      <div class="port port-out" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: DOMAIN ═══ -->
+    <div class="wf-node" id="node-domain" style="left:280px;top:300px;min-width:220px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(122,162,247,.15)">🔗</div>
+        <div><div class="node-title">Domain Name</div><div class="node-sub">bmtacoop.co.th</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">.co.th</span><span class="nr-val mid">~500 ฿/ปี</span></div>
+        <div class="node-row"><span class="nr-label">.com</span><span class="nr-val low">~400 ฿/ปี</span></div>
+        <div class="node-row"><span class="nr-label">รายเดือน</span><span class="nr-val low">~35-42 ฿</span></div>
+        <div class="node-badge badge-paid">💳 ต้องจ่าย</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+      <div class="port port-out" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: WEB APP ═══ -->
+    <div class="wf-node" id="node-web" style="left:570px;top:140px;min-width:230px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(240,165,0,.15)">🏦</div>
+        <div><div class="node-title">Web Application</div><div class="node-sub">18 หน้า + PWA</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">index.html</span><span class="nr-val free">หน้าหลัก + Popup</span></div>
+        <div class="node-row"><span class="nr-label">claude-guide.html</span><span class="nr-val free">AI Search</span></div>
+        <div class="node-row"><span class="nr-label">fino.html</span><span class="nr-val free">AI Chatbot</span></div>
+        <div class="node-row"><span class="nr-label">credit-score.html</span><span class="nr-val free">Credit Dashboard</span></div>
+        <div class="node-row"><span class="nr-label">regulations.html</span><span class="nr-val free">ระเบียบ + AI Chat</span></div>
+        <div class="node-row"><span class="nr-label">+ 13 หน้า</span><span class="nr-val free">บริการ/ข่าว/กิจกรรม</span></div>
+        <div class="node-badge badge-free">✓ ไม่มีค่าใช้จ่าย</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+      <div class="port port-out" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: CLAUDE API ═══ -->
+    <div class="wf-node" id="node-ai" style="left:570px;top:450px;min-width:240px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(240,165,0,.2)">🤖</div>
+        <div><div class="node-title">Anthropic Claude API</div><div class="node-sub">Fino AI — claude-haiku-4-5</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">Input tokens</span><span class="nr-val low">$0.80 / 1M</span></div>
+        <div class="node-row"><span class="nr-label">Output tokens</span><span class="nr-val mid">$4.00 / 1M</span></div>
+        <div class="node-row"><span class="nr-label">ต่อการสนทนา</span><span class="nr-val low">~3 สตางค์/รอบ</span></div>
+        <div class="node-row"><span class="nr-label">50 สนทนา/วัน</span><span class="nr-val low">~7 $/เดือน</span></div>
+        <div class="node-row"><span class="nr-label">200 สนทนา/วัน</span><span class="nr-val mid">~27 $/เดือน</span></div>
+        <div style="display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap">
+          <div class="node-badge badge-paid">💳 Pay per use</div>
+          <div class="node-badge badge-free">สำรองฟรี $5</div>
+        </div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: DATABASE ═══ -->
+    <div class="wf-node" id="node-db" style="left:870px;top:60px;min-width:210px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(115,218,202,.15)">🗄️</div>
+        <div><div class="node-title">Database</div><div class="node-sub">JSON + Supabase Free</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">regulations-db.json</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">members-db.json</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">Supabase (upgrade)</span><span class="nr-val free">Free tier</span></div>
+        <div class="node-row"><span class="nr-label">ค่าใช้จ่าย</span><span class="nr-val free">0 ฿/เดือน</span></div>
+        <div class="node-badge badge-free">✓ Free Tier</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: PWA ═══ -->
+    <div class="wf-node" id="node-pwa" style="left:870px;top:250px;min-width:210px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(187,154,247,.15)">📱</div>
+        <div><div class="node-title">PWA</div><div class="node-sub">ติดตั้งจาก Browser</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">manifest.json</span><span class="nr-val free">✓ พร้อม</span></div>
+        <div class="node-row"><span class="nr-label">Service Worker</span><span class="nr-val free">✓ Offline</span></div>
+        <div class="node-row"><span class="nr-label">Android install</span><span class="nr-val free">ฟรี (Chrome)</span></div>
+        <div class="node-row"><span class="nr-label">iOS install</span><span class="nr-val free">ฟรี (Safari)</span></div>
+        <div class="node-badge badge-free">✓ ไม่ต้องขึ้น Store</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+      <div class="port port-out" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: ANDROID ═══ -->
+    <div class="wf-node" id="node-android" style="left:1140px;top:160px;min-width:210px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(115,218,202,.15)">🤖</div>
+        <div><div class="node-title">Google Play Store</div><div class="node-sub">Android App</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">Capacitor</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">Android Studio</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">Dev Account</span><span class="nr-val onetime">$25 ครั้งเดียว</span></div>
+        <div class="node-row"><span class="nr-label">คิดเป็นบาท</span><span class="nr-val onetime">~900 ฿</span></div>
+        <div class="node-badge badge-onetime">💜 ครั้งเดียวตลอดไป</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- ═══ NODE: IOS ═══ -->
+    <div class="wf-node" id="node-ios" style="left:1140px;top:380px;min-width:210px">
+      <div class="node-header">
+        <div class="node-ico" style="background:rgba(247,118,142,.15)">🍎</div>
+        <div><div class="node-title">Apple App Store</div><div class="node-sub">iOS App</div></div>
+      </div>
+      <div class="node-body">
+        <div class="node-row"><span class="nr-label">Xcode (Mac only)</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">Capacitor iOS</span><span class="nr-val free">ฟรี</span></div>
+        <div class="node-row"><span class="nr-label">Developer Program</span><span class="nr-val high">$99 / ปี</span></div>
+        <div class="node-row"><span class="nr-label">คิดเป็นบาท</span><span class="nr-val high">~3,500 ฿/ปี</span></div>
+        <div class="node-row"><span class="nr-label">ต้องใช้ Mac</span><span class="nr-val high">⚠️ บังคับ</span></div>
+        <div class="node-badge badge-required">⚠️ ต้องการ Mac</div>
+      </div>
+      <div class="port port-in" style="top:50%;transform:translateY(-50%)"></div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend">
+      <div class="legend-title">สัญลักษณ์</div>
+      <div class="lg-row"><div class="lg-dot" style="background:#73daca"></div>ฟรี / Free Tier</div>
+      <div class="lg-row"><div class="lg-dot" style="background:#f0a500"></div>Pay per use</div>
+      <div class="lg-row"><div class="lg-dot" style="background:#bb9af7"></div>จ่ายครั้งเดียว</div>
+      <div class="lg-row"><div class="lg-dot" style="background:#f7768e"></div>ค่าใช้จ่ายสูง</div>
+    </div>
+
+    <!-- SUMMARY BAR -->
+    <div class="summary-panel">
+      <div class="sum-item">
+        <div class="sum-val" style="color:#73daca">0 ฿</div>
+        <div class="sum-label">ฟรีต่อเดือน<br/>(ไม่มีผู้ใช้ AI)</div>
+      </div>
+      <div class="sum-divider"></div>
+      <div class="sum-item">
+        <div class="sum-val" style="color:#f0a500">~300 ฿</div>
+        <div class="sum-label">เดือนแรก<br/>(Domain เท่านั้น)</div>
+      </div>
+      <div class="sum-divider"></div>
+      <div class="sum-item">
+        <div class="sum-val" style="color:#f0a500">~500–1,500 ฿</div>
+        <div class="sum-label">ต่อเดือน<br/>(รวม Fino AI)</div>
+      </div>
+      <div class="sum-divider"></div>
+      <div class="sum-item">
+        <div class="sum-val" style="color:#bb9af7">~900 ฿</div>
+        <div class="sum-label">ครั้งเดียว<br/>(Google Play)</div>
+      </div>
+      <div class="sum-divider"></div>
+      <div class="sum-item">
+        <div class="sum-val" style="color:#f7768e">~3,500 ฿/ปี</div>
+        <div class="sum-label">Apple Developer<br/>(ถ้าต้องการ iOS)</div>
+      </div>
+      <div class="sum-divider"></div>
+      <div class="sum-item">
+        <div class="sum-val" style="color:#fff">~9,000 ฿</div>
+        <div class="sum-label">ปีแรกทั้งหมด<br/>(รวม App Store)</div>
+      </div>
+    </div>
+
+    <!-- ZOOM -->
+    <div class="zoom-ctrl">
+      <button class="zc-btn" onclick="zoom(1.15)" title="Zoom In">+</button>
+      <button class="zc-btn" onclick="zoom(0.87)" title="Zoom Out">−</button>
+      <button class="zc-btn" onclick="resetView()" title="Fit">⊡</button>
+    </div>
+
+  </div><!-- /canvas -->
+</div><!-- /layout -->
+
+<script>
+// ═══ EDGE DEFINITIONS ═══
+const edges = [
+  { from:'node-user',    to:'node-hosting', color:'rgba(115,218,202,.5)', label:'HTTP/HTTPS', marker:'arrow-green' },
+  { from:'node-user',    to:'node-domain',  color:'rgba(122,162,247,.4)', label:'DNS', marker:'arrow' },
+  { from:'node-hosting', to:'node-web',     color:'rgba(115,218,202,.5)', label:'Serve Files', marker:'arrow-green' },
+  { from:'node-domain',  to:'node-web',     color:'rgba(122,162,247,.5)', label:'Route', marker:'arrow' },
+  { from:'node-web',     to:'node-db',      color:'rgba(115,218,202,.4)', label:'fetch JSON', marker:'arrow-green' },
+  { from:'node-web',     to:'node-ai',      color:'rgba(240,165,0,.6)',   label:'API Call', marker:'arrow-gold' },
+  { from:'node-web',     to:'node-pwa',     color:'rgba(187,154,247,.5)', label:'Install', marker:'arrow' },
+  { from:'node-pwa',     to:'node-android', color:'rgba(115,218,202,.5)', label:'Capacitor', marker:'arrow-green' },
+  { from:'node-pwa',     to:'node-ios',     color:'rgba(247,118,142,.5)', label:'Capacitor', marker:'arrow' },
+];
+
+let scale = 0.85;
+let tx = 0, ty = 0;
+const wrap = document.getElementById('canvasWrap');
+const svg = document.getElementById('workflow');
+const edgesG = document.getElementById('edges');
+
+// Draw edges
+function drawEdges(){
+  edgesG.innerHTML = '';
+  edges.forEach(e => {
+    const fromEl = document.getElementById(e.from);
+    const toEl   = document.getElementById(e.to);
+    if(!fromEl || !toEl) return;
+
+    const fw = fromEl.getBoundingClientRect();
+    const tw = toEl.getBoundingClientRect();
+    const wrapR = wrap.getBoundingClientRect();
+
+    // Convert to canvas coords
+    const x1 = (fw.right  - wrapR.left) / scale;
+    const y1 = (fw.top + fw.height/2 - wrapR.top) / scale;
+    const x2 = (tw.left   - wrapR.left) / scale;
+    const y2 = (tw.top + tw.height/2 - wrapR.top) / scale;
+
+    const dx = Math.abs(x2-x1)*0.5;
+    const path = `M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
+
+    const pathEl = document.createElementNS('http://www.w3.org/2000/svg','path');
+    pathEl.setAttribute('d', path);
+    pathEl.setAttribute('fill','none');
+    pathEl.setAttribute('stroke', e.color);
+    pathEl.setAttribute('stroke-width','2');
+    pathEl.setAttribute('marker-end', `url(#${e.marker})`);
+    edgesG.appendChild(pathEl);
+
+    // Label
+    const mx = (x1+x2)/2;
+    const my = (y1+y2)/2 - 8;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    const txt  = document.createElementNS('http://www.w3.org/2000/svg','text');
+    const len  = e.label.length * 6.5 + 8;
+    rect.setAttribute('x', mx - len/2);
+    rect.setAttribute('y', my - 11);
+    rect.setAttribute('width', len);
+    rect.setAttribute('height', 16);
+    rect.setAttribute('rx', 4);
+    rect.setAttribute('fill','#1e2030');
+    rect.setAttribute('opacity','.85');
+    txt.setAttribute('x', mx);
+    txt.setAttribute('y', my);
+    txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('font-size','10');
+    txt.setAttribute('fill','#6c7086');
+    txt.setAttribute('font-family','Sarabun,sans-serif');
+    txt.textContent = e.label;
+    edgesG.appendChild(rect);
+    edgesG.appendChild(txt);
+  });
+}
+
+// Panning
+let panning = false, panStart = {x:0,y:0};
+wrap.addEventListener('mousedown', e => {
+  if(e.target.closest('.wf-node') || e.target.closest('.legend') || e.target.closest('.summary-panel') || e.target.closest('.zoom-ctrl')) return;
+  panning = true;
+  panStart = {x: e.clientX - tx, y: e.clientY - ty};
+  wrap.style.cursor = 'grabbing';
+});
+document.addEventListener('mousemove', e => {
+  if(!panning) return;
+  tx = e.clientX - panStart.x;
+  ty = e.clientY - panStart.y;
+  applyTransform();
+});
+document.addEventListener('mouseup', () => {
+  panning = false;
+  wrap.style.cursor = '';
+});
+
+// Scroll zoom
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  const delta = e.deltaY > 0 ? 0.9 : 1.1;
+  scale = Math.max(0.3, Math.min(2, scale * delta));
+  applyTransform();
+  setTimeout(drawEdges, 20);
+}, {passive:false});
+
+function applyTransform(){
+  const nodes = wrap.querySelectorAll('.wf-node');
+  nodes.forEach(n => {
+    const baseLeft = +n.getAttribute('data-x') || parseFloat(n.style.left);
+    const baseTop  = +n.getAttribute('data-y') || parseFloat(n.style.top);
+    if(!n.getAttribute('data-x')){
+      n.setAttribute('data-x', baseLeft);
+      n.setAttribute('data-y', baseTop);
+    }
+    n.style.left = (parseFloat(n.getAttribute('data-x')) * scale + tx) + 'px';
+    n.style.top  = (parseFloat(n.getAttribute('data-y')) * scale + ty) + 'px';
+    n.style.transform = `scale(${scale})`;
+    n.style.transformOrigin = 'top left';
+  });
+  setTimeout(drawEdges, 10);
+}
+
+// Dragging nodes
+let dragging = null, dragOffset = {x:0,y:0};
+document.querySelectorAll('.wf-node').forEach(node => {
+  node.addEventListener('mousedown', e => {
+    if(e.target.closest('.port')) return;
+    dragging = node;
+    const r = node.getBoundingClientRect();
+    dragOffset = {x: e.clientX - r.left, y: e.clientY - r.top};
+    node.style.zIndex = 100;
+    e.stopPropagation();
+  });
+});
+document.addEventListener('mousemove', e => {
+  if(!dragging) return;
+  const wrapR = wrap.getBoundingClientRect();
+  const newLeft = e.clientX - wrapR.left - dragOffset.x;
+  const newTop  = e.clientY - wrapR.top  - dragOffset.y;
+  dragging.style.left = newLeft + 'px';
+  dragging.style.top  = newTop  + 'px';
+  const baseX = (newLeft - tx) / scale;
+  const baseY = (newTop  - ty) / scale;
+  dragging.setAttribute('data-x', baseX);
+  dragging.setAttribute('data-y', baseY);
+  drawEdges();
+});
+document.addEventListener('mouseup', () => {
+  if(dragging){ dragging.style.zIndex=''; dragging=null; }
+});
+
+function highlight(id){
+  document.querySelectorAll('.wf-node').forEach(n => n.classList.remove('selected'));
+  const el = document.getElementById('node-'+id);
+  if(el){ el.classList.add('selected'); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+
+function zoom(factor){
+  scale = Math.max(0.3, Math.min(2, scale * factor));
+  applyTransform();
+}
+
+function resetView(){
+  scale = 0.78; tx = 20; ty = 10;
+  document.querySelectorAll('.wf-node').forEach(n => {
+    const ox = parseFloat(n.getAttribute('data-x') || parseFloat(n.style.left));
+    const oy = parseFloat(n.getAttribute('data-y') || parseFloat(n.style.top));
+    n.setAttribute('data-x', parseFloat(n.style.getPropertyValue('--ox') || ox));
+    n.setAttribute('data-y', parseFloat(n.style.getPropertyValue('--oy') || oy));
+  });
+  // Reset to original positions
+  const origPos = {
+    'node-user':    [40,200],
+    'node-hosting': [280,60],
+    'node-domain':  [280,300],
+    'node-web':     [570,140],
+    'node-ai':      [570,450],
+    'node-db':      [870,60],
+    'node-pwa':     [870,250],
+    'node-android': [1140,160],
+    'node-ios':     [1140,380],
+  };
+  Object.entries(origPos).forEach(([id,[x,y]])=>{
+    const el = document.getElementById(id);
+    if(el){
+      el.setAttribute('data-x',x);
+      el.setAttribute('data-y',y);
+    }
+  });
+  applyTransform();
+}
+
+// Init
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    resetView();
+    drawEdges();
+  }, 100);
+});
+window.addEventListener('resize', drawEdges);
+</script>
+</body>
+</html>

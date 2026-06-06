@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Workflow & Cost — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:#f0f2f8;color:#1a1f36;-webkit-font-smoothing:antialiased;padding:2rem}
+
+/* Page */
+.page{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:1.5rem}
+
+/* Header card */
+.header-card{background:linear-gradient(135deg,#0e1f40 0%,#1a3a6b 50%,#1e4080 100%);border-radius:24px;padding:2.5rem 3rem;color:#fff;position:relative;overflow:hidden}
+.header-card::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(240,165,0,.08)}
+.header-card::after{content:'';position:absolute;left:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hc-inner{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.hc-left h1{font-size:1.75rem;font-weight:900;letter-spacing:-.02em}
+.hc-left h1 span{background:linear-gradient(135deg,#f0a500,#ffc234);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hc-left p{font-size:.9rem;color:rgba(255,255,255,.55);margin-top:.35rem}
+.hc-badge{display:flex;gap:.75rem}
+.badge-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:.4rem 1rem;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.7)}
+
+/* Section label */
+.sec-label{font-size:.72rem;font-weight:700;color:#8892b0;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem;display:flex;align-items:center;gap:.5rem}
+.sec-label::after{content:'';flex:1;height:1px;background:#dde4f5}
+
+/* WORKFLOW SECTION */
+.workflow-row{display:flex;align-items:stretch;gap:0}
+.wf-card{background:#fff;border-radius:16px;padding:1.4rem;flex:1;position:relative;box-shadow:0 2px 12px rgba(14,31,64,.06)}
+.wf-arrow{display:flex;align-items:center;padding:0 .5rem;color:#c8d0e7;font-size:1.5rem;flex-shrink:0}
+.wf-step{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:linear-gradient(135deg,#0e1f40,#1e4080);color:#fff;border-radius:50%;font-size:.7rem;font-weight:800;margin-bottom:.75rem}
+.wf-ico{font-size:2rem;margin-bottom:.5rem;display:block}
+.wf-card h4{font-size:.9rem;font-weight:700;margin-bottom:.25rem;color:#0e1f40}
+.wf-card p{font-size:.78rem;color:#6b7a99;line-height:1.55}
+.wf-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
+.wf-tool{font-size:.68rem;font-weight:600;padding:.2rem .55rem;border-radius:4px}
+.t-blue{background:#dbeafe;color:#1d4ed8}
+.t-green{background:#dcfce7;color:#15803d}
+.t-amber{background:#fef9c3;color:#a16207}
+.t-purple{background:#ede9fe;color:#6d28d9}
+.t-pink{background:#fce7f3;color:#be185d}
+.t-gray{background:#f1f5f9;color:#475569}
+
+/* TOOLS GRID */
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.tool-card{background:#fff;border-radius:16px;padding:1.4rem;box-shadow:0 2px 12px rgba(14,31,64,.06);border-top:3px solid transparent;transition:transform .2s}
+.tool-card:hover{transform:translateY(-3px)}
+.tc-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.875rem}
+.tc-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.tc-price-tag{text-align:right}
+.tc-price-tag .price{font-size:1.1rem;font-weight:800;color:#0e1f40}
+.tc-price-tag .period{font-size:.7rem;color:#8892b0}
+.tc-price-tag .free{color:#15803d;font-size:.95rem}
+.tool-card h4{font-size:.9rem;font-weight:700;margin-bottom:.25rem}
+.tool-card .sub{font-size:.78rem;color:#8892b0;margin-bottom:.625rem}
+.tool-card p{font-size:.78rem;color:#6b7a99;line-height:1.6}
+.feature-list{margin-top:.75rem;display:flex;flex-direction:column;gap:.25rem}
+.feat{font-size:.75rem;color:#475569;display:flex;align-items:center;gap:.35rem}
+.feat::before{content:'✓';color:#15803d;font-weight:700;flex-shrink:0}
+.feat.x::before{content:'✗';color:#ef4444}
+
+/* BORDER COLORS */
+.b-blue{border-top-color:#3b82f6}
+.b-amber{border-top-color:#f0a500}
+.b-green{border-top-color:#10b981}
+.b-purple{border-top-color:#8b5cf6}
+.b-pink{border-top-color:#ec4899}
+.b-navy{border-top-color:#0e1f40}
+
+/* BG COLORS */
+.bg-blue{background:#dbeafe}
+.bg-amber{background:#fef9c3}
+.bg-green{background:#dcfce7}
+.bg-purple{background:#ede9fe}
+.bg-pink{background:#fce7f3}
+.bg-navy{background:#dde4f5}
+
+/* COST TABLE */
+.cost-table{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(14,31,64,.06)}
+.cost-table table{width:100%;border-collapse:collapse}
+.cost-table th{background:#0e1f40;color:#fff;padding:.875rem 1.25rem;text-align:left;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+.cost-table th:last-child{text-align:right}
+.cost-table td{padding:.875rem 1.25rem;border-bottom:1px solid #f0f2f8;font-size:.85rem}
+.cost-table td:last-child{text-align:right;font-weight:700}
+.cost-table tr:last-child td{border-bottom:none}
+.cost-table tr:hover td{background:#f8faff}
+.tag-free{background:#dcfce7;color:#15803d;font-size:.68rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+.tag-paid{background:#fef9c3;color:#a16207;font-size:.68rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+.tag-var{background:#ede9fe;color:#6d28d9;font-size:.68rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+
+/* DEV TOOLKIT */
+.dev-section{background:linear-gradient(135deg,#0e1f40 0%,#1a3060 100%);border-radius:20px;padding:1.8rem 2rem;margin-top:.5rem}
+.dev-section .sec-label{color:rgba(255,255,255,.5);margin-bottom:1.2rem}
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.dev-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem;transition:.2s}
+.dev-card:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.dev-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.dev-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.dev-ico.cl{background:rgba(99,102,241,.25);} .dev-ico.gh{background:rgba(15,15,15,.4);}
+.dev-ico.fig{background:rgba(162,89,255,.25);} .dev-ico.nt{background:rgba(0,200,150,.2);}
+.dev-ico.ai{background:rgba(240,165,0,.2);} .dev-ico.cur{background:rgba(59,130,246,.2);}
+.dev-price-tag{text-align:right}
+.dev-price{font-size:1rem;font-weight:800;color:#ffd740;line-height:1}
+.dev-price.free-dev{color:#69f0ae}
+.dev-period{font-size:.65rem;color:rgba(255,255,255,.4)}
+.dev-name{font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.15rem}
+.dev-sub{font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:.5rem}
+.dev-feats{display:flex;flex-direction:column;gap:.25rem}
+.dev-feat{font-size:.72rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.4rem}
+.dev-feat::before{content:'✓';color:#69f0ae;font-size:.65rem;flex-shrink:0}
+.dev-total-row{margin-top:1.4rem;padding:1.1rem 1.2rem;background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.25);border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.dev-total-label{font-size:.8rem;color:rgba(255,255,255,.6)}
+.dev-total-label strong{display:block;font-size:1rem;color:#fff;margin-bottom:.15rem}
+.dev-total-price{text-align:right}
+.dev-total-price .big{font-size:2rem;font-weight:900;background:linear-gradient(135deg,#f0a500,#ffd740);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.dev-total-price .note{font-size:.68rem;color:rgba(255,255,255,.4)}
+.dev-badge{display:inline-block;background:rgba(240,165,0,.2);border:1px solid rgba(240,165,0,.35);color:#ffd740;font-size:.65rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;margin-left:.5rem;vertical-align:middle}
+.dev-tag-must{background:rgba(239,68,68,.2);color:#fca5a5;font-size:.62rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+.dev-tag-opt{background:rgba(255,215,64,.15);color:#fde68a;font-size:.62rem;font-weight:700;padding:.1rem .5rem;border-radius:4px}
+
+/* SUMMARY CARDS */
+.summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+@media(max-width:900px){.summary-row{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.summary-row{grid-template-columns:1fr}}
+.sum-card.dev-tier{background:linear-gradient(135deg,#1a1a3e,#2d1b69);border:2px solid rgba(99,102,241,.5)}
+.sum-card{border-radius:16px;padding:1.5rem;position:relative;overflow:hidden}
+.sum-card.free-tier{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac}
+.sum-card.basic{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1px solid #fde047}
+.sum-card.full{background:linear-gradient(135deg,#0e1f40,#1e4080);border:1px solid rgba(240,165,0,.3)}
+.sum-card h3{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
+.sum-card.free-tier h3{color:#15803d}
+.sum-card.basic h3{color:#a16207}
+.sum-card.full h3{color:rgba(255,255,255,.55)}
+.sum-card.dev-tier h3{color:rgba(180,160,255,.8)}
+.sum-card.dev-tier .sum-amount{background:linear-gradient(135deg,#a78bfa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sum-card.dev-tier .sum-unit{color:rgba(167,139,250,.7)}
+.sum-card.dev-tier .sum-desc{color:rgba(255,255,255,.5)}
+.sum-card.dev-tier .sum-item{border-bottom:1px solid rgba(255,255,255,.06);padding:.3rem 0;display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.55)}
+.sum-card.dev-tier .sum-item span:last-child{font-weight:700;color:rgba(255,255,255,.8)}
+.sum-amount{font-size:2.4rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+.sum-card.free-tier .sum-amount{color:#15803d}
+.sum-card.basic .sum-amount{color:#a16207}
+.sum-card.full .sum-amount{background:linear-gradient(135deg,#f0a500,#ffc234);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sum-unit{font-size:.78rem;font-weight:400}
+.sum-desc{font-size:.78rem;margin-top:.5rem}
+.sum-card.free-tier .sum-desc{color:#15803d}
+.sum-card.basic .sum-desc{color:#92400e}
+.sum-card.full .sum-desc{color:rgba(255,255,255,.5)}
+.sum-items{margin-top:.875rem;display:flex;flex-direction:column;gap:.25rem}
+.sum-item{font-size:.75rem;display:flex;justify-content:space-between}
+.sum-card.free-tier .sum-item{color:#166534}
+.sum-card.basic .sum-item{color:#78350f}
+.sum-card.full .sum-item{color:rgba(255,255,255,.6)}
+.sum-card.full .sum-item span:last-child{color:#ffc234;font-weight:700}
+
+/* RECOMMENDATION */
+.rec-card{background:#fff;border-radius:16px;padding:1.5rem 2rem;box-shadow:0 2px 12px rgba(14,31,64,.06);border-left:4px solid #f0a500}
+.rec-card h3{font-size:1rem;font-weight:700;margin-bottom:.875rem;color:#0e1f40}
+.rec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.rec-step{text-align:center}
+.rec-step .rs-ico{font-size:2rem;margin-bottom:.4rem}
+.rec-step h4{font-size:.82rem;font-weight:700;margin-bottom:.2rem}
+.rec-step p{font-size:.72rem;color:#6b7a99}
+.rec-sep{display:flex;align-items:center;color:#c8d0e7;font-size:1.25rem;padding-top:.5rem}
+
+/* FOOTER NOTE */
+.footer-note{background:#fff;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 2px 12px rgba(14,31,64,.06);font-size:.78rem;color:#8892b0;display:flex;align-items:center;gap:.875rem}
+.footer-note strong{color:#0e1f40}
+
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr 1fr}.summary-row{grid-template-columns:1fr}.workflow-row{flex-direction:column}.wf-arrow{transform:rotate(90deg);justify-content:center}.rec-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tools-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header-card">
+  <div class="hc-inner">
+    <div class="hc-left">
+      <h1>🏗️ Workflow & <span>Cost Breakdown</span></h1>
+      <p>สหกรณ์ออมทรัพย์ ขสมก. · เว็บไซต์ + AI Staff Portal · พฤษภาคม 2568</p>
+    </div>
+    <div class="hc-badge">
+      <span class="badge-pill">📅 พ.ค. 2568</span>
+      <span class="badge-pill">🔄 Updated</span>
+    </div>
+  </div>
+</div>
+
+<!-- WORKFLOW -->
+<div>
+  <div class="sec-label">🔄 Workflow ทั้งหมด</div>
+  <div class="workflow-row">
+    <div class="wf-card">
+      <div class="wf-step">1</div>
+      <span class="wf-ico">🎨</span>
+      <h4>Design & Prototyping</h4>
+      <p>ออกแบบ UI/UX วาง layout และ color palette ด้วย AI prompts</p>
+      <div class="wf-tools">
+        <span class="wf-tool t-blue">Claude Code</span>
+        <span class="wf-tool t-amber">Gemini AI</span>
+        <span class="wf-tool t-purple">Figma (optional)</span>
+      </div>
+    </div>
+    <div class="wf-arrow">→</div>
+    <div class="wf-card">
+      <div class="wf-step">2</div>
+      <span class="wf-ico">⚡</span>
+      <h4>AI Content & Image Gen</h4>
+      <p>สร้างเนื้อหา ภาพ และ HTML sections อัตโนมัติ</p>
+      <div class="wf-tools">
+        <span class="wf-tool t-green">Gemini Web Design</span>
+        <span class="wf-tool t-pink">DALL-E 3</span>
+        <span class="wf-tool t-amber">AUTO Gen</span>
+      </div>
+    </div>
+    <div class="wf-arrow">→</div>
+    <div class="wf-card">
+      <div class="wf-step">3</div>
+      <span class="wf-ico">💻</span>
+      <h4>Frontend Development</h4>
+      <p>เขียนโค้ด HTML/CSS/JS พร้อม responsive design</p>
+      <div class="wf-tools">
+        <span class="wf-tool t-blue">HTML5 / CSS3</span>
+        <span class="wf-tool t-gray">Vanilla JS</span>
+        <span class="wf-tool t-green">Python Flask</span>
+      </div>
+    </div>
+    <div class="wf-arrow">→</div>
+    <div class="wf-card">
+      <div class="wf-step">4</div>
+      <span class="wf-ico">🤖</span>
+      <h4>Staff AI Portal</h4>
+      <p>ระบบ AI สำหรับเจ้าหน้าที่จัดการงานองค์กร</p>
+      <div class="wf-tools">
+        <span class="wf-tool t-blue">Claude API</span>
+        <span class="wf-tool t-amber">Gemini API</span>
+        <span class="wf-tool t-green">Flask Backend</span>
+      </div>
+    </div>
+    <div class="wf-arrow">→</div>
+    <div class="wf-card">
+      <div class="wf-step">5</div>
+      <span class="wf-ico">🚀</span>
+      <h4>Hosting & Deploy</h4>
+      <p>อัปโหลดขึ้น server พร้อม domain และ SSL</p>
+      <div class="wf-tools">
+        <span class="wf-tool t-gray">Vercel / Netlify</span>
+        <span class="wf-tool t-purple">.co.th Domain</span>
+        <span class="wf-tool t-green">Cloudflare CDN</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS DETAIL -->
+<div>
+  <div class="sec-label">🛠️ เครื่องมือที่ใช้ทั้งหมด</div>
+  <div class="tools-grid">
+
+    <div class="tool-card b-blue">
+      <div class="tc-head">
+        <div class="tc-ico bg-blue">🤖</div>
+        <div class="tc-price-tag">
+          <div class="price free">ฟรี</div>
+          <div class="period">Free Tier</div>
+        </div>
+      </div>
+      <h4>Claude Code (Anthropic)</h4>
+      <div class="sub">AI Coding Assistant · ใช้งานอยู่ตอนนี้</div>
+      <p>เขียนโค้ด HTML/CSS/JS, ออกแบบ UI, จัดการไฟล์ทั้งหมด</p>
+      <div class="feature-list">
+        <span class="feat">Claude Sonnet 4.6 ฟรีใน VS Code</span>
+        <span class="feat">ไม่มีค่าใช้จ่าย CLI basic</span>
+        <span class="feat">Pro Plan: $20/เดือน (~฿720)</span>
+      </div>
+    </div>
+
+    <div class="tool-card b-amber">
+      <div class="tc-head">
+        <div class="tc-ico bg-amber">✦</div>
+        <div class="tc-price-tag">
+          <div class="price free">ฟรี</div>
+          <div class="period">Free Tier</div>
+        </div>
+      </div>
+      <h4>Gemini API (Google)</h4>
+      <div class="sub">AI Design & Content · Gemini 2.0 Flash</div>
+      <p>Generate HTML sections, เนื้อหา, คำแนะนำ redesign</p>
+      <div class="feature-list">
+        <span class="feat">Free: 1,500 req/วัน (Flash)</span>
+        <span class="feat">ไม่ต้องใส่ credit card</span>
+        <span class="feat">Paid: ~$0.075/1M tokens</span>
+      </div>
+    </div>
+
+    <div class="tool-card b-pink">
+      <div class="tc-head">
+        <div class="tc-ico bg-pink">🎨</div>
+        <div class="tc-price-tag">
+          <div class="price">$0.04</div>
+          <div class="period">ต่อภาพ</div>
+        </div>
+      </div>
+      <h4>OpenAI DALL-E 3</h4>
+      <div class="sub">AI Image Generation · AUTO Gen Tool</div>
+      <p>สร้างภาพสวยงามพร้อมเนื้อหาสำหรับเว็บ</p>
+      <div class="feature-list">
+        <span class="feat">Standard: $0.04/ภาพ (~฿1.44)</span>
+        <span class="feat">HD: $0.08/ภาพ (~฿2.88)</span>
+        <span class="feat x">ไม่มี free tier สำหรับ API</span>
+      </div>
+    </div>
+
+    <div class="tool-card b-green">
+      <div class="tc-head">
+        <div class="tc-ico bg-green">🌐</div>
+        <div class="tc-price-tag">
+          <div class="price free">ฟรี</div>
+          <div class="period">Hobby</div>
+        </div>
+      </div>
+      <h4>Vercel (Hosting)</h4>
+      <div class="sub">Frontend Hosting · CDN ทั่วโลก</div>
+      <p>Deploy เว็บสหกรณ์พร้อม SSL และ CDN ฟรี</p>
+      <div class="feature-list">
+        <span class="feat">Free: Hobby plan รองรับ static site</span>
+        <span class="feat">Pro: $20/เดือน (~฿720)</span>
+        <span class="feat">Auto deploy จาก GitHub</span>
+      </div>
+    </div>
+
+    <div class="tool-card b-purple">
+      <div class="tc-head">
+        <div class="tc-ico bg-purple">🔒</div>
+        <div class="tc-price-tag">
+          <div class="price">฿500</div>
+          <div class="period">ต่อปี</div>
+        </div>
+      </div>
+      <h4>Domain .co.th</h4>
+      <div class="sub">ชื่อเว็บไซต์ · เช่น bmta-coop.co.th</div>
+      <p>ชื่อ domain สำหรับองค์กรไทย พร้อม SSL ฟรีจาก Cloudflare</p>
+      <div class="feature-list">
+        <span class="feat">.co.th: ฿500–800/ปี</span>
+        <span class="feat">.com: ~฿400–600/ปี</span>
+        <span class="feat">SSL ฟรีจาก Cloudflare</span>
+      </div>
+    </div>
+
+    <div class="tool-card b-navy">
+      <div class="tc-head">
+        <div class="tc-ico bg-navy">⚙️</div>
+        <div class="tc-price-tag">
+          <div class="price free">ฟรี</div>
+          <div class="period">Open Source</div>
+        </div>
+      </div>
+      <h4>Python + Flask</h4>
+      <div class="sub">Backend Server · Staff AI Portal</div>
+      <p>รัน Gemini/Claude API สำหรับ Staff Portal ภายในองค์กร</p>
+      <div class="feature-list">
+        <span class="feat">Python ฟรี open source</span>
+        <span class="feat">Flask ฟรี open source</span>
+        <span class="feat">Server ใช้เครื่อง PC ภายใน</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COST TABLE -->
+<div>
+  <div class="sec-label">💰 ตารางค่าใช้จ่ายรายละเอียด</div>
+  <div class="cost-table">
+    <table>
+      <thead>
+        <tr>
+          <th>เครื่องมือ / บริการ</th>
+          <th>ประเภท</th>
+          <th>การใช้งาน</th>
+          <th>ค่าใช้จ่าย/เดือน</th>
+          <th>ค่าใช้จ่าย/ปี</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Claude Code CLI</strong><br/><small style="color:#8892b0">AI Assistant พัฒนาเว็บ</small></td>
+          <td><span class="tag-free">ฟรี</span></td>
+          <td>เขียนโค้ด, ออกแบบ, จัดการไฟล์</td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Gemini API</strong><br/><small style="color:#8892b0">Google AI · Design Gen</small></td>
+          <td><span class="tag-free">ฟรี</span></td>
+          <td>1,500 req/วัน (Free Tier)</td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI API (DALL-E 3)</strong><br/><small style="color:#8892b0">Image Generation</small></td>
+          <td><span class="tag-var">ตามใช้งาน</span></td>
+          <td>~20 ภาพ/เดือน × $0.04</td>
+          <td><strong>~฿29</strong></td>
+          <td><strong>~฿348</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Vercel Hosting</strong><br/><small style="color:#8892b0">Web Hosting + CDN</small></td>
+          <td><span class="tag-free">ฟรี</span></td>
+          <td>Static site (Hobby plan)</td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Domain .co.th</strong><br/><small style="color:#8892b0">ชื่อเว็บไซต์</small></td>
+          <td><span class="tag-paid">ชำระล่วงหน้า</span></td>
+          <td>1 domain/ปี</td>
+          <td><strong>~฿55</strong></td>
+          <td><strong>~฿650</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Claude API (Staff Portal)</strong><br/><small style="color:#8892b0">AI เจ้าหน้าที่</small></td>
+          <td><span class="tag-var">ตามใช้งาน</span></td>
+          <td>~100K tokens/เดือน</td>
+          <td><strong>~฿54</strong></td>
+          <td><strong>~฿648</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Cloudflare (SSL + CDN)</strong><br/><small style="color:#8892b0">Security + Speed</small></td>
+          <td><span class="tag-free">ฟรี</span></td>
+          <td>Free plan เพียงพอ</td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+          <td style="color:#15803d"><strong>฿0</strong></td>
+        </tr>
+        <tr style="background:#f8faff">
+          <td colspan="3" style="font-weight:700;color:#0e1f40;font-size:.9rem">💡 รวมขั้นต่ำ (ใช้ทุก Free Tier + จำเป็นเท่านั้น)</td>
+          <td style="color:#0e1f40;font-size:1rem"><strong>~฿138</strong></td>
+          <td style="color:#0e1f40;font-size:1rem"><strong>~฿1,646</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DEV TOOLKIT SECTION -->
+<div class="dev-section">
+  <div class="sec-label">👨‍💻 Developer Toolkit — เครื่องมือสำหรับ Dev ทำงานสบาย <span class="dev-badge">สำหรับคุณโดยเฉพาะ</span></div>
+  <div class="dev-grid">
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico cl">🤖</div>
+          <div>
+            <div class="dev-name">Claude Code Pro</div>
+            <div class="dev-sub">AI Dev Assistant หลัก <span class="dev-tag-must">จำเป็น</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price">฿720</div>
+          <div class="dev-period">$20 / เดือน</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">Unlimited coding ไม่มีตัน</span>
+        <span class="dev-feat">Claude Opus 4.8 เต็มรูปแบบ</span>
+        <span class="dev-feat">Fast mode + ทุก skill</span>
+        <span class="dev-feat">คุ้มสุด — ทำแทนโปรแกรมเมอร์</span>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico gh">🐙</div>
+          <div>
+            <div class="dev-name">GitHub Pro</div>
+            <div class="dev-sub">Version control + backup <span class="dev-tag-must">จำเป็น</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price">฿145</div>
+          <div class="dev-period">$4 / เดือน</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">Private repos ไม่จำกัด</span>
+        <span class="dev-feat">Copilot + Actions included</span>
+        <span class="dev-feat">Backup โค้ดทุกโปรเจกต์</span>
+        <span class="dev-feat">ทำงานร่วมกับทีมได้</span>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico nt">🚀</div>
+          <div>
+            <div class="dev-name">Netlify Pro / Vercel Pro</div>
+            <div class="dev-sub">Deploy ง่าย ไม่สะดุด <span class="dev-tag-opt">optional</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price">฿685</div>
+          <div class="dev-period">$19 / เดือน</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">Custom domain + SSL ฟรี</span>
+        <span class="dev-feat">Preview deploy ทุก branch</span>
+        <span class="dev-feat">Analytics + logs</span>
+        <span class="dev-feat">Free tier ก็เพียงพอ</span>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico fig">🎨</div>
+          <div>
+            <div class="dev-name">Figma Starter</div>
+            <div class="dev-sub">Design + Mockup <span class="dev-tag-opt">optional</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price free-dev">ฟรี</div>
+          <div class="dev-period">Free plan</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">Draft ไม่จำกัด (1 คน)</span>
+        <span class="dev-feat">ออกแบบ UI ก่อนโค้ด</span>
+        <span class="dev-feat">ทำ mockup แสดงลูกค้า</span>
+        <span class="dev-feat">Pro: $15/mo ถ้าต้องทีม</span>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico cur">⚡</div>
+          <div>
+            <div class="dev-name">Cursor Pro</div>
+            <div class="dev-sub">IDE + AI ทางเลือก <span class="dev-tag-opt">optional</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price">฿720</div>
+          <div class="dev-period">$20 / เดือน</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">AI ใน IDE ไม่ต้องสลับหน้า</span>
+        <span class="dev-feat">Context ทั้ง codebase</span>
+        <span class="dev-feat">ใช้แทน Claude Code ได้</span>
+        <span class="dev-feat">ไม่จำเป็นถ้ามี Claude Code แล้ว</span>
+      </div>
+    </div>
+
+    <div class="dev-card">
+      <div class="dev-card-head">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="dev-ico ai">🔑</div>
+          <div>
+            <div class="dev-name">API Credits รวม</div>
+            <div class="dev-sub">Claude + OpenAI + Gemini <span class="dev-tag-must">ตามใช้งาน</span></div>
+          </div>
+        </div>
+        <div class="dev-price-tag">
+          <div class="dev-price">฿200</div>
+          <div class="dev-period">เฉลี่ย / เดือน</div>
+        </div>
+      </div>
+      <div class="dev-feats">
+        <span class="dev-feat">Claude API: ~฿100</span>
+        <span class="dev-feat">OpenAI DALL-E: ~฿50</span>
+        <span class="dev-feat">Gemini: ฟรี (1,500/วัน)</span>
+        <span class="dev-feat">เพิ่มได้ตามโปรเจกต์</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Dev total bar -->
+  <div class="dev-total-row">
+    <div class="dev-total-label">
+      <strong>💜 Dev Essential Stack (จำเป็นจริงๆ)</strong>
+      Claude Code Pro + GitHub Pro + API Credits + Domain
+    </div>
+    <div class="dev-total-price">
+      <div class="big">฿1,120</div>
+      <div class="note">/ เดือน (~$31) &nbsp;·&nbsp; ประหยัดกว่าจ้างโปรแกรมเมอร์ 20×</div>
+    </div>
+  </div>
+
+  <div class="dev-total-row" style="margin-top:.75rem;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)">
+    <div class="dev-total-label">
+      <strong style="color:rgba(255,255,255,.5)">⚡ Dev Full Comfort Stack</strong>
+      <span style="color:rgba(255,255,255,.35)">+ Netlify Pro + Figma Pro (ถ้ามีทีม)</span>
+    </div>
+    <div class="dev-total-price">
+      <div style="font-size:1.6rem;font-weight:900;color:rgba(255,255,255,.4);line-height:1">฿2,100</div>
+      <div class="note">/ เดือน — ทำงานได้สบายสุด ไม่มีสะดุด</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div>
+  <div class="sec-label">📊 สรุปค่าใช้จ่าย 4 แบบ</div>
+  <div class="summary-row">
+
+    <div class="sum-card dev-tier">
+      <h3>💜 Dev Essential</h3>
+      <div class="sum-amount">฿1,120<span class="sum-unit">/เดือน</span></div>
+      <div class="sum-desc">สำหรับ Dev ทำงานสบาย ไม่สะดุด</div>
+      <div class="sum-items">
+        <div class="sum-item"><span>Claude Code Pro</span><span>฿720</span></div>
+        <div class="sum-item"><span>GitHub Pro</span><span>฿145</span></div>
+        <div class="sum-item"><span>API Credits รวม</span><span>฿200</span></div>
+        <div class="sum-item"><span>Domain .co.th</span><span>฿55</span></div>
+        <div class="sum-item"><span>Netlify / Vercel</span><span>ฟรี</span></div>
+        <div class="sum-item" style="border-top:1px solid rgba(167,139,250,.3);margin-top:.35rem;padding-top:.35rem"><span><strong>รวมต่อปี</strong></span><span style="color:#a78bfa"><strong>~฿13,440</strong></span></div>
+      </div>
+    </div>
+
+    <div class="sum-card free-tier">
+      <h3>🌱 Free Tier Only</h3>
+      <div class="sum-amount">฿0<span class="sum-unit">/เดือน</span></div>
+      <div class="sum-desc">เริ่มต้นได้เลย ไม่มีค่าใช้จ่าย</div>
+      <div class="sum-items">
+        <div class="sum-item"><span>Claude Code CLI</span><span>ฟรี</span></div>
+        <div class="sum-item"><span>Gemini API</span><span>ฟรี 1,500/วัน</span></div>
+        <div class="sum-item"><span>Vercel Hosting</span><span>ฟรี</span></div>
+        <div class="sum-item"><span>Cloudflare SSL</span><span>ฟรี</span></div>
+        <div class="sum-item" style="border-top:1px solid #86efac;margin-top:.35rem;padding-top:.35rem"><span><strong>ยกเว้น Domain</strong></span><span><strong>฿650/ปี</strong></span></div>
+      </div>
+    </div>
+
+    <div class="sum-card basic">
+      <h3>⚡ Basic Production</h3>
+      <div class="sum-amount">฿138<span class="sum-unit">/เดือน</span></div>
+      <div class="sum-desc">รันจริงพร้อม AI ใช้งานได้เต็มรูปแบบ</div>
+      <div class="sum-items">
+        <div class="sum-item"><span>Domain .co.th</span><span>฿55/เดือน</span></div>
+        <div class="sum-item"><span>DALL-E 3 (20 ภาพ)</span><span>฿29/เดือน</span></div>
+        <div class="sum-item"><span>Claude API (Staff)</span><span>฿54/เดือน</span></div>
+        <div class="sum-item"><span>Gemini + Vercel</span><span>ฟรี</span></div>
+        <div class="sum-item" style="border-top:1px solid #fde047;margin-top:.35rem;padding-top:.35rem"><span><strong>รวมต่อปี</strong></span><span><strong>~฿1,646</strong></span></div>
+      </div>
+    </div>
+
+    <div class="sum-card full">
+      <h3>🚀 Full Scale Enterprise</h3>
+      <div class="sum-amount">฿1,800<span class="sum-unit">/เดือน</span></div>
+      <div class="sum-desc">เต็มรูปแบบ รองรับ traffic สูง</div>
+      <div class="sum-items">
+        <div class="sum-item"><span>Claude Code Pro</span><span>฿720/เดือน</span></div>
+        <div class="sum-item"><span>Vercel Pro</span><span>฿720/เดือน</span></div>
+        <div class="sum-item"><span>Claude API (heavy use)</span><span>฿270/เดือน</span></div>
+        <div class="sum-item"><span>DALL-E 3 (100 ภาพ)</span><span>฿145/เดือน</span></div>
+        <div class="sum-item" style="border-top:1px solid rgba(240,165,0,.3);margin-top:.35rem;padding-top:.35rem"><span><strong>รวมต่อปี</strong></span><span style="color:#ffc234"><strong>~฿21,600</strong></span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RECOMMENDATION -->
+<div class="rec-card">
+  <h3>💡 แนะนำ: เริ่มแบบนี้ก่อน</h3>
+  <div class="rec-grid">
+    <div class="rec-step">
+      <div class="rs-ico">🌱</div>
+      <h4>เดือนแรก</h4>
+      <p>ใช้ Free Tier ทั้งหมด ทดสอบระบบก่อน · ฿0</p>
+    </div>
+    <div class="rec-sep">→</div>
+    <div class="rec-step">
+      <div class="rs-ico">🌐</div>
+      <h4>เดือนที่ 2</h4>
+      <p>ซื้อ Domain .co.th + Deploy ขึ้น Vercel Free · ฿650/ปี</p>
+    </div>
+    <div class="rec-sep">→</div>
+    <div class="rec-step">
+      <div class="rs-ico">🤖</div>
+      <h4>เดือนที่ 3</h4>
+      <p>เปิด Staff AI Portal + เติม Claude API Credits · ~฿100/เดือน</p>
+    </div>
+    <div class="rec-sep">→</div>
+    <div class="rec-step">
+      <div class="rs-ico">🚀</div>
+      <h4>Scale Up</h4>
+      <p>Upgrade ตามการใช้งานจริง · ขยายเมื่อจำเป็น</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-note">
+  <span style="font-size:1.5rem">📌</span>
+  <span>ราคาทั้งหมดเป็นค่าประมาณ ณ พฤษภาคม 2568 · อัตราแลกเปลี่ยน $1 = ฿36 · <strong>สรุป: เริ่มต้นได้ด้วยเงิน ฿0</strong> และค่อยๆ เพิ่มตามการใช้งานจริง · งบที่คุ้มค่าที่สุดสำหรับ production จริงคือ <strong>~฿138–200/เดือน</strong></span>
+</div>
+
+</div>
+<script src="js/fino-widget.js" defer></script>
+</body>
+</html>
