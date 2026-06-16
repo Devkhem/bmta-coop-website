@@ -160,7 +160,7 @@ header{height:48px;background:#04050a;border-bottom:3px solid #0f1218;display:fl
   <div class="logo">🤖</div>
   <div><div class="hdr-t">AI AGENT OFFICE</div><div class="hdr-s">สหกรณ์ออมทรัพย์ ขสมก.</div></div>
   <div class="hdr-sep"></div>
-  <div class="hdr-pill">6 FLOORS ACTIVE</div>
+  <div class="hdr-pill">7 FLOORS ACTIVE</div>
   <div class="hdr-clock" id="clock">--:--:--</div>
   <a href="index.html" class="back-btn">◄ หน้าหลัก</a>
 </header>
@@ -279,6 +279,20 @@ function charSVG(grid, colors, px, extraGrid, extraColors) {
 function windowSVG(id) {
   const W=200, H=90;
   const scenes = {
+    devk: `<defs>
+      <linearGradient id="wgdevk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#080014"/><stop offset="100%" stop-color="#140030"/></linearGradient>
+      <radialGradient id="glow1" cx="30%" cy="50%" r="40%"><stop offset="0%" stop-color="#9333ea" stop-opacity=".3"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#wgdevk)"/>
+    <rect width="${W}" height="${H}" fill="url(#glow1)"/>
+    ${[10,52,94,136,178].map((x,i)=>`<rect x="${x}" y="8" width="36" height="22" rx="2" fill="#1a0035" stroke="#9333ea" stroke-width="0.5" stroke-opacity="${.4+i*.1}"/>
+      <rect x="${x+2}" y="10" width="32" height="18" fill="#0d001f"/>
+      ${[0,1,2].map(j=>`<rect x="${x+4+j*10}" y="${12+j%2*5}" width="8" height="2" fill="#9333ea" opacity="${.3+j*.2}"/>`).join('')}`).join('')}
+    <rect x="0" y="36" width="${W}" height="1" fill="#9333ea" opacity=".15"/>
+    ${[...Array(12)].map((_,i)=>`<text x="${i*17}" y="${50+i%3*8}" font-family="monospace" font-size="5" fill="#9333ea" opacity="${.15+i%3*.1}">義信忠</text>`).join('')}
+    <rect x="0" y="72" width="${W}" height="18" fill="#0a0020"/>
+    ${[10,50,90,130,170].map((x,i)=>`<rect x="${x}" y="${55+i%3*6}" width="${12+i%2*8}" height="${72-(55+i%3*6)}" fill="#9333ea" opacity="${.06+i*.02}"/>`).join('')}
+    ${[20,60,100,140,180].map(x=>`<rect x="${x}" y="4" width="3" height="2" fill="#f0a500" opacity=".7"/>`).join('')}`,
     nova: `<defs><linearGradient id="wgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050e28"/><stop offset="60%" stop-color="#0a1a50"/><stop offset="100%" stop-color="#1a2060"/></linearGradient></defs>
       <rect width="${W}" height="${H}" fill="url(#wgn)"/>
       <rect x="0" y="62" width="${W}" height="28" fill="#040810"/>
@@ -389,6 +403,21 @@ function leftWallHTML(a) {
 
 // ─── AGENT DATA ────────────────────────────────────────────────────────
 const AGENTS = [
+{id:'devk',  name:'DEV K', role:'Executive Producer / CEO', icon:'👑', color:'#9333ea',
+ charColors:{1:'#1a1020',2:'#b89880',3:'#0a0a1e',4:'rgba(60,30,20,.7)',5:'#2a1040',6:'#e8e8f8',7:'#9333ea',8:'#0a0612',9:'#080010'},
+ wall:'#0a0214', cons:'#080112', lw:80, rw:50, status:'active', progress:95, task:'「すべての仕事は、最高の作品にするために。」', tasksToday:7, alerts:0,
+ subs:[
+   {n:'YUI',   role:'Strategy Analyst', task:'BRIEFING...',  colors:{1:'#100814',2:'#d4a888',3:'#0a0a1e',4:'rgba(80,40,30,.7)',5:'#1e0836',6:'#d4a888',7:'#c084fc',8:'#080010',9:'#060008'},pos:'16%'},
+   {n:'HAYATO',role:'Creative Assist',  task:'DESIGNING...',colors:{1:'#0c0610',2:'#c49870',3:'#0a0a1e',4:'rgba(80,40,30,.7)',5:'#180630',6:'#c49870',7:'#a855f7',8:'#060008',9:'#040006'},pos:'36%'},
+   {n:'EXEC',  role:'Executive Sec.',   task:'REPORTING...',colors:{1:'#080410',2:'#b48860',3:'#0a0a1e',4:'rgba(70,35,25,.7)',5:'#120428',6:'#b48860',7:'#7c3aed',8:'#040006',9:'#020004'},pos:'72%'}
+ ],
+ tasks:[{t:'Strategy Review — Q3 2566',s:'running',d:'95% · CEO Approval'},{t:'Creative Direction: เว็บสหกรณ์',s:'done',d:'เสร็จ — Deploy แล้ว'},{t:'CAMELS Report Presentation',s:'queued',d:'รอประชุมกรรมการ'}],
+ logs:[
+   {tp:'ok', ts:'08:00',m:'DEV K: Mission briefing เสร็จ — <span class="v">7 tasks</span> assigned'},
+   {tp:'ok', ts:'09:30',m:'YUI: Strategy draft <span class="hl">อนุมัติแล้ว</span> — ส่ง HAYATO'},
+   {tp:'ok', ts:'11:00',m:'EXEC: Board report <span class="v">ready</span> — <span class="ok">TOP SECRET</span>'}
+ ]
+},
 {id:'nova',  name:'NOVA',  role:'Content Manager', icon:'📝', color:'#3b82f6',
  charColors:{1:'#3d2010',2:'#f5c5a3',3:'#0a0a1e',4:'rgba(100,50,40,.7)',5:'#1e3a8a',6:'#f5c5a3',7:'#3b82f6',8:'#0f172a',9:'#1e1e3e'},
  wall:'#050c1c', cons:'#060d1e', lw:80, rw:50, status:'active', progress:72, task:'อัปเดตข่าวประจำเดือนมิถุนายน', tasksToday:8, alerts:0,
@@ -568,8 +597,21 @@ function renderPanel(a) {
   const b=document.getElementById('dpB');
   const sc=s=>s==='running'?`color:#f97316;border-color:#f9731640`:s==='done'?`color:#34d399;border-color:#34d39940`:`color:#3a4050;border-color:#1a2030`;
   if(curTab==='stats') {
+    const devkStats = a.id==='devk' ? `
+      <div class="cur" style="border-color:#9333ea44;margin-bottom:8px">
+        <div class="cl" style="color:#9333ea88;margin-bottom:6px">KHEMTHIS HOUSE · YAKUZA DIVISION · 5F</div>
+        <div style="font-size:10px;color:#9333ea;margin-bottom:2px">CLEARANCE: <span style="color:#f0a500;font-weight:700">TOP SECRET</span></div>
+        <div style="font-size:9px;color:#3a4050">AGE: 28 · HEIGHT: 180CM · BIRTHDAY: 12 AUG</div>
+        <div style="font-size:9px;color:#3a4050">WEAPON: MONTBLANC MEISTERSTÜCK 149</div>
+      </div>
+      ${[['LEADERSHIP','95%'],['STRATEGIC THINKING','95%'],['DECISION MAKING','95%'],['CREATIVE VISION','90%'],['PROBLEM SOLVING','90%'],['RISK MANAGEMENT','90%'],['NEGOTIATION','85%'],['SYSTEM DESIGN','85%']].map(([lbl,val])=>`
+        <div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:8px;color:#3a4050;letter-spacing:.06em;margin-bottom:3px"><span>${lbl}</span><span style="color:#9333ea">${val}</span></div><div style="height:3px;background:#0f1218;border-radius:2px"><div style="height:100%;width:${val};background:linear-gradient(90deg,#9333ea,#c084fc);border-radius:2px"></div></div></div>`).join('')}
+      <div class="cur" style="border-color:#9333ea33;margin-top:8px">
+        <div class="cl" style="color:#9333ea88">FAVORITE TOOLS</div>
+        <div style="font-size:11px;color:#e2e8f0;letter-spacing:.05em">Notion · Figma · Miro · Slack · Drive · Premiere Pro · Excel</div>
+      </div>` : '';
     b.innerHTML=`<div class="ms"><div class="mc"><div class="mv" style="color:${a.color}">${a.tasksToday}</div><div class="ml">Tasks Today</div></div><div class="mc"><div class="mv" style="color:#ef4444">${a.alerts}</div><div class="ml">Alerts</div></div><div class="mc"><div class="mv" style="color:#34d399">99.9%</div><div class="ml">Uptime</div></div><div class="mc"><div class="mv" style="color:${a.color}">${a.subs.length+1}</div><div class="ml">Team Size</div></div></div>
-    <div class="cur"><div class="cl">CURRENT TASK</div><div class="ct">${a.task}</div><div class="cbar"><div class="cfill" style="width:${a.progress}%;background:${a.color}"></div></div><div class="cpct" style="color:${a.color}">${a.progress}%</div></div>`;
+    <div class="cur"><div class="cl">CURRENT TASK</div><div class="ct">${a.task}</div><div class="cbar"><div class="cfill" style="width:${a.progress}%;background:${a.color}"></div></div><div class="cpct" style="color:${a.color}">${a.progress}%</div></div>${devkStats}`;
   } else if(curTab==='team') {
     b.innerHTML=`<div class="cur" style="margin-bottom:8px"><div class="cl" style="margin-bottom:6px">FLOOR TEAM (${a.subs.length+1} agents)</div>
       <div class="trow"><div class="tdot" style="background:${a.color};box-shadow:0 0 6px ${a.color}"></div><div class="tname" style="color:${a.color}">${a.name}</div><div class="ttask">Lead · ${a.role}</div><div class="tbadge" style="color:${a.color};border-color:${a.color}44">${a.status.toUpperCase()}</div></div>

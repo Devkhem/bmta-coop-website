@@ -226,6 +226,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       <div class="nav-item" onclick="switchMod('summary',this)"><span class="ni">📋</span> สรุปประจำปี 2566</div>
       <div class="nav-item" onclick="switchMod('advanced',this)"><span class="ni">🔬</span> วิเคราะห์เชิงลึก</div>
       <div class="nav-item" onclick="switchMod('camels',this)"><span class="ni">🏛</span> CAMELS Analysis</div>
+      <div class="nav-item" onclick="switchMod('kpi',this)"><span class="ni">📅</span> KPI รายเดือน</div>
     </div>
     <div class="nav-group">
       <div class="nav-label">ทั่วไป</div>
@@ -278,6 +279,7 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
     <div class="mod-tab" id="tab-summary" onclick="switchMod('summary',null,this)">📋 สรุป 2566</div>
     <div class="mod-tab" id="tab-advanced" onclick="switchMod('advanced',null,this)">🔬 วิเคราะห์เชิงลึก</div>
     <div class="mod-tab" id="tab-camels" onclick="switchMod('camels',null,this)">🏛 CAMELS</div>
+    <div class="mod-tab" id="tab-kpi" onclick="switchMod('kpi',null,this)">📅 KPI รายเดือน</div>
     <div class="mod-tab" id="tab-personal" onclick="openPersonal()">🔐 ข้อมูลส่วนตัว</div>
   </div>
 
@@ -1166,6 +1168,109 @@ tbody tr:hover td{background:rgba(255,255,255,.02)}
       </div>
     </div>
 
+    <!-- ═══════ MODULE: KPI รายเดือน ═══════ -->
+    <div class="module" id="mod-kpi">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#fff">📅 KPI รายเดือน ปี 2566</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">มกราคม – สิงหาคม 2566 | หน่วย: ล้านบาท</div>
+        </div>
+        <button class="btn btn-gold pdf-dl-btn" onclick="downloadPDF('mod-kpi','KPI_รายเดือน_2566')" style="font-size:11px;padding:5px 14px">⬇ Download PDF</button>
+      </div>
+
+      <!-- KPI Hero row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
+        <div style="background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;color:#4ade80;font-weight:700;margin-bottom:4px">รายได้รวม (ส.ค.)</div>
+          <div style="font-size:22px;font-weight:800;color:#fff">153.1<span style="font-size:13px;color:var(--muted)"> ลบ.</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">เป้า 237.5 ลบ. → <span style="color:#4ade80">64.5%</span></div>
+        </div>
+        <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;color:#f87171;font-weight:700;margin-bottom:4px">รายจ่ายรวม (ส.ค.)</div>
+          <div style="font-size:22px;font-weight:800;color:#fff">90.6<span style="font-size:13px;color:var(--muted)"> ลบ.</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">เป้า 147.5 ลบ. → <span style="color:#f87171">61.4%</span></div>
+        </div>
+        <div style="background:rgba(240,165,0,.08);border:1px solid rgba(240,165,0,.2);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:4px">กำไรสุทธิ (ส.ค.)</div>
+          <div style="font-size:22px;font-weight:800;color:#fff">62.5<span style="font-size:13px;color:var(--muted)"> ลบ.</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">เป้า 90.0 ลบ. → <span style="color:var(--gold)">69.5%</span></div>
+        </div>
+        <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;color:#60a5fa;font-weight:700;margin-bottom:4px">กำไรเฉลี่ย/เดือน</div>
+          <div style="font-size:22px;font-weight:800;color:#fff">7.8<span style="font-size:13px;color:var(--muted)"> ลบ.</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">สูงสุด มิ.ย. <span style="color:#60a5fa">11.4 ลบ.</span></div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:14px">กราฟเปรียบเทียบรายได้ – รายจ่าย – กำไร รายเดือน</div>
+        <canvas id="kpiBarChart" height="90"></canvas>
+      </div>
+
+      <!-- Cumulative progress chart -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px">
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:14px">การสะสมรายได้เทียบเป้าหมายประจำปี (%)</div>
+        <canvas id="kpiCumChart" height="70"></canvas>
+      </div>
+
+      <!-- KPI Table -->
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:#fff">ตาราง KPI รายเดือน (หน่วย: ล้านบาท)</div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+            <thead>
+              <tr style="background:rgba(255,255,255,.04)">
+                <th style="padding:10px 14px;text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">เดือน</th>
+                <th style="padding:10px 14px;text-align:right;color:#4ade80;font-weight:600;border-bottom:1px solid var(--border)">รายได้</th>
+                <th style="padding:10px 14px;text-align:right;color:#f87171;font-weight:600;border-bottom:1px solid var(--border)">รายจ่าย</th>
+                <th style="padding:10px 14px;text-align:right;color:var(--gold);font-weight:600;border-bottom:1px solid var(--border)">กำไรสุทธิ</th>
+                <th style="padding:10px 14px;text-align:right;color:#c084fc;font-weight:600;border-bottom:1px solid var(--border)">Net Margin</th>
+                <th style="padding:10px 14px;text-align:right;color:#60a5fa;font-weight:600;border-bottom:1px solid var(--border)">รายได้สะสม</th>
+                <th style="padding:10px 14px;text-align:right;color:#fb923c;font-weight:600;border-bottom:1px solid var(--border)">%เป้ารายได้</th>
+                <th style="padding:10px 14px;text-align:center;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">เทรนด์</th>
+              </tr>
+            </thead>
+            <tbody id="kpi-table-body"></tbody>
+            <tfoot>
+              <tr style="background:rgba(240,165,0,.06);border-top:2px solid rgba(240,165,0,.3)">
+                <td style="padding:10px 14px;font-weight:800;color:var(--gold)">รวม 8 เดือน</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:#4ade80">153.1</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:#f87171">90.6</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:var(--gold)">62.5</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:#c084fc">40.8%</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:#60a5fa">153.1</td>
+                <td style="padding:10px 14px;text-align:right;font-weight:800;color:#fb923c">64.5%</td>
+                <td style="padding:10px 14px;text-align:center">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Month Highlight Cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div style="background:rgba(240,165,0,.06);border:1px solid rgba(240,165,0,.2);border-radius:12px;padding:14px">
+          <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">🏆 เดือนกำไรสูงสุด</div>
+          <div style="font-size:20px;font-weight:800;color:#fff">มิถุนายน 2566</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">กำไร <span style="color:var(--gold)">11.4 ลบ.</span> (รายได้พิเศษ)</div>
+          <div style="font-size:11px;color:var(--muted)">รายได้ 24.0 ลบ. | รายจ่าย 12.6 ลบ.</div>
+        </div>
+        <div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:14px">
+          <div style="font-size:10px;font-weight:700;color:#f87171;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">📉 เดือนกำไรต่ำสุด</div>
+          <div style="font-size:20px;font-weight:800;color:#fff">มกราคม / กุมภาพันธ์</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">กำไร <span style="color:#f87171">6.5 ลบ.</span> ต่อเดือน</div>
+          <div style="font-size:11px;color:var(--muted)">ต่ำกว่าเป้าเฉลี่ย (11.25 ลบ./เดือน)</div>
+        </div>
+        <div style="background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:14px">
+          <div style="font-size:10px;font-weight:700;color:#60a5fa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">📊 ความก้าวหน้า ณ ส.ค.</div>
+          <div style="font-size:20px;font-weight:800;color:#fff">64.5% ของเป้า</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">เหลืออีก <span style="color:#60a5fa">84.4 ลบ.</span> ใน 4 เดือน</div>
+          <div style="font-size:11px;color:var(--muted)">ต้องทำ ~21.1 ลบ./เดือน (ก.ย.–ธ.ค.)</div>
+        </div>
+      </div>
+    </div>
+
     <!-- ═══════ MODULE: PERSONAL ═══════ -->
     <div class="module" id="mod-personal">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
@@ -1343,7 +1448,7 @@ function switchMod(id, navEl, tabEl) {
   if (tabEl) tabEl.classList.add('active');
   const t = document.getElementById('tab-'+id);
   if (t) t.classList.add('active');
-  const titles = {overview:'Dashboard ภาพรวม',members:'ทะเบียนสมาชิก',loans:'ระบบเงินกู้',savings:'เงินฝาก',shares:'ทุนเรือนหุ้น',reports:'ออกรายงาน',finance:'งบรายรับรายจ่าย ประจำปี 2566',camels:'CAMELS Analysis',summary:'สรุปผลดำเนินงาน สหกรณ์ฯ ปี 2566',advanced:'วิเคราะห์เชิงลึก — 5 มิติ'};
+  const titles = {overview:'Dashboard ภาพรวม',members:'ทะเบียนสมาชิก',loans:'ระบบเงินกู้',savings:'เงินฝาก',shares:'ทุนเรือนหุ้น',reports:'ออกรายงาน',finance:'งบรายรับรายจ่าย ประจำปี 2566',camels:'CAMELS Analysis',summary:'สรุปผลดำเนินงาน สหกรณ์ฯ ปี 2566',advanced:'วิเคราะห์เชิงลึก — 5 มิติ',kpi:'KPI รายเดือน ม.ค.–ส.ค. 2566'};
   document.getElementById('pageTitle').textContent = titles[id] || id;
   if (id === 'loans') initLoanCharts();
   if (id === 'savings') initSavingsCharts();
@@ -1352,6 +1457,7 @@ function switchMod(id, navEl, tabEl) {
   if (id === 'camels') initCamelsCharts();
   if (id === 'advanced') initAdvancedCharts();
   if (id === 'summary') initSummaryCharts();
+  if (id === 'kpi') initKpiCharts();
 }
 
 // Table search
@@ -1507,6 +1613,61 @@ function initFinanceCharts(){
   ]},options:{responsive:true,plugins:{legend:{labels:{font:{size:11}}}},scales:{x:{grid:{color:'rgba(255,255,255,.03)'}},y:{grid:{color:'rgba(255,255,255,.03)'},ticks:{callback:v=>v+'M'}}}}});
 }
 function refreshCharts(){}
+
+function initKpiCharts(){
+  const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.'];
+  const rev =  [17.3,17.0,17.5,17.9,18.2,24.0,21.1,20.1];
+  const exp =  [10.8,10.5,11.0,11.2,11.5,12.6,12.3,10.7];
+  const prf =  [6.5, 6.5, 6.5, 6.7, 6.7,11.4, 8.8, 9.4];
+  const budget = 237.5;
+
+  // Fill table
+  const tbody = document.getElementById('kpi-table-body');
+  if (tbody && !tbody.dataset.filled) {
+    let cumRev = 0;
+    months.forEach((m,i) => {
+      cumRev += rev[i];
+      const margin = ((prf[i]/rev[i])*100).toFixed(1);
+      const pctBudget = ((cumRev/budget)*100).toFixed(1);
+      const trend = i === 0 ? '—' : (prf[i] > prf[i-1] ? '<span style="color:#4ade80">▲</span>' : prf[i] < prf[i-1] ? '<span style="color:#f87171">▼</span>' : '<span style="color:var(--muted)">→</span>');
+      const isBest = i === 5; const isLow = i < 2;
+      tbody.insertAdjacentHTML('beforeend',`<tr style="border-bottom:1px solid var(--border);${isBest?'background:rgba(240,165,0,.05)':''}">
+        <td style="padding:9px 14px;font-weight:600;color:${isBest?'var(--gold)':isLow?'#f87171':'var(--text)'}">${m}${isBest?' 🏆':''}</td>
+        <td style="padding:9px 14px;text-align:right;color:#4ade80">${rev[i].toFixed(1)}</td>
+        <td style="padding:9px 14px;text-align:right;color:#f87171">${exp[i].toFixed(1)}</td>
+        <td style="padding:9px 14px;text-align:right;color:${isBest?'var(--gold)':'#fff'};font-weight:${isBest?700:400}">${prf[i].toFixed(1)}</td>
+        <td style="padding:9px 14px;text-align:right;color:#c084fc">${margin}%</td>
+        <td style="padding:9px 14px;text-align:right;color:#60a5fa">${cumRev.toFixed(1)}</td>
+        <td style="padding:9px 14px;text-align:right;color:#fb923c">${pctBudget}%</td>
+        <td style="padding:9px 14px;text-align:center">${trend}</td>
+      </tr>`);
+    });
+    tbody.dataset.filled = '1';
+  }
+
+  // Bar chart
+  const bc = document.getElementById('kpiBarChart');
+  if (bc && !bc.dataset.init) {
+    new Chart(bc, {type:'bar', data:{labels:months,datasets:[
+      {label:'รายได้',data:rev,backgroundColor:'rgba(34,197,94,.7)',borderRadius:5},
+      {label:'รายจ่าย',data:exp,backgroundColor:'rgba(239,68,68,.6)',borderRadius:5},
+      {label:'กำไรสุทธิ',data:prf,backgroundColor:months.map((_,i)=>i===5?'rgba(240,165,0,.95)':'rgba(240,165,0,.55)'),borderRadius:5}
+    ]}, options:{responsive:true,plugins:{legend:{labels:{color:'#8892a4',font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw} ลบ.`}}},scales:{x:{ticks:{color:'#8892a4'},grid:{color:'rgba(255,255,255,.04)'}},y:{ticks:{color:'#8892a4',callback:v=>v+' ลบ.'},grid:{color:'rgba(255,255,255,.04)'}}}}});
+    bc.dataset.init = '1';
+  }
+
+  // Cumulative % chart
+  const cc = document.getElementById('kpiCumChart');
+  if (cc && !cc.dataset.init) {
+    let cum = 0; const cumPct = rev.map(v=>{cum+=v;return +((cum/budget)*100).toFixed(1);});
+    const linearPct = months.map((_,i)=>+(((i+1)/12*100).toFixed(1)));
+    new Chart(cc, {type:'line', data:{labels:months,datasets:[
+      {label:'สะสมจริง %',data:cumPct,borderColor:'#f0a500',backgroundColor:'rgba(240,165,0,.1)',fill:true,tension:.3,pointBackgroundColor:'#f0a500',pointRadius:5},
+      {label:'เป้าเชิงเส้น %',data:linearPct,borderColor:'rgba(255,255,255,.2)',borderDash:[6,4],fill:false,tension:0,pointRadius:0}
+    ]}, options:{responsive:true,plugins:{legend:{labels:{color:'#8892a4',font:{size:11}}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}},scales:{x:{ticks:{color:'#8892a4'},grid:{color:'rgba(255,255,255,.04)'}},y:{ticks:{color:'#8892a4',callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.04)'},suggestedMax:80}}}});
+    cc.dataset.init = '1';
+  }
+}
 
 function downloadPDF(moduleId, filename) {
   const el = document.getElementById(moduleId);

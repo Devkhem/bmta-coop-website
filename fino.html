@@ -182,6 +182,195 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);hei
 .cursor-blink{display:inline-block;color:var(--gold);animation:blink .7s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 
+/* ══ น้องฟิน CHARACTER ══ */
+:root{
+  --fin-green:#00A86B;--fin-green2:#67D597;--fin-green3:#C9F1E0;
+  --fin-gold:#FFD166;
+}
+.fin-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+
+/* floating container */
+.fin-char{
+  position:relative;
+  animation:fin-float 3s ease-in-out infinite;
+  cursor:pointer;user-select:none;
+  filter:drop-shadow(0 12px 28px rgba(0,168,107,.35));
+  transition:transform .2s;
+}
+.fin-char:hover{transform:scale(1.06)}
+.fin-char:active{transform:scale(.94)}
+
+@keyframes fin-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes fin-wave{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  25%{transform:rotate(-28deg) translateY(-4px)}
+  75%{transform:rotate(18deg) translateY(-2px)}
+}
+@keyframes fin-talk{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(.3)}
+}
+@keyframes fin-blink-eye{
+  0%,90%,100%{transform:scaleY(1)}
+  95%{transform:scaleY(.08)}
+}
+@keyframes fin-leaf-l{
+  0%,100%{transform:rotate(-18deg)}
+  50%{transform:rotate(-28deg) translateX(-2px)}
+}
+@keyframes fin-leaf-r{
+  0%,100%{transform:rotate(18deg)}
+  50%{transform:rotate(28deg) translateX(2px)}
+}
+@keyframes fin-glow-pulse{
+  0%,100%{opacity:.6;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.15)}
+}
+
+/* body shape */
+.fin-body{
+  width:100px;height:110px;
+  background:radial-gradient(ellipse at 35% 30%,var(--fin-green2),var(--fin-green));
+  border-radius:50% 50% 45% 45%;
+  position:relative;
+  box-shadow:inset -8px -10px 0 rgba(0,0,0,.15),inset 4px 4px 0 rgba(255,255,255,.12);
+}
+.fin-body.small{width:32px;height:36px}
+
+/* leaves */
+.fin-leaf{
+  position:absolute;top:-22px;
+  width:22px;height:34px;
+  background:linear-gradient(160deg,#4ecb71,var(--fin-green));
+  border-radius:50% 50% 40% 10%;
+  box-shadow:inset 1px 3px 0 rgba(255,255,255,.2);
+}
+.fin-leaf-l{left:30px;transform:rotate(-18deg);transform-origin:bottom center;animation:fin-leaf-l 2.5s ease-in-out infinite}
+.fin-leaf-r{left:50px;transform:rotate(18deg);transform-origin:bottom center;animation:fin-leaf-r 2.5s ease-in-out infinite .4s}
+
+/* glow dot on forehead */
+.fin-glow{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,#a8f0d4,#00e5a0);
+  box-shadow:0 0 10px 4px rgba(0,229,160,.5);
+  animation:fin-glow-pulse 1.8s ease-in-out infinite;
+}
+
+/* face area */
+.fin-face{
+  position:absolute;top:18px;left:50%;transform:translateX(-50%);
+  width:72px;height:58px;
+  background:radial-gradient(ellipse at 40% 30%,#fff,#f0f8f4);
+  border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;
+}
+
+/* eyes */
+.fin-eyes{display:flex;gap:14px;margin-top:4px}
+.fin-eye{
+  width:16px;height:18px;
+  background:#fff;border-radius:50%;
+  border:1.5px solid #ddd;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  animation:fin-blink-eye 4s ease-in-out infinite;
+}
+.fin-eye:nth-child(2){animation-delay:4.1s}
+.fin-pupil{
+  width:9px;height:10px;
+  background:radial-gradient(circle at 35% 35%,#2d6e4a,#1a4030);
+  border-radius:50%;
+  position:relative;
+}
+.fin-pupil::after{
+  content:'';position:absolute;top:1px;left:2px;
+  width:3px;height:3px;background:#fff;border-radius:50%;
+}
+
+/* mouth */
+.fin-mouth{
+  width:18px;height:9px;
+  border-bottom:2.5px solid #e07070;
+  border-radius:0 0 50% 50%;
+  margin-top:2px;
+  transform-origin:center top;
+}
+.fin-mouth.talking{animation:fin-talk .25s ease-in-out infinite}
+
+/* belly */
+.fin-belly{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  width:52px;height:36px;
+  background:radial-gradient(ellipse,#fff,#e8f5ee);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;letter-spacing:.05em;
+  color:var(--fin-green);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.08);
+  font-family:'Sarabun',sans-serif;
+}
+
+/* arms */
+.fin-arm{
+  position:absolute;
+  width:22px;height:32px;
+  background:radial-gradient(ellipse at 40% 30%,var(--fin-green2),var(--fin-green));
+  border-radius:50% 50% 40% 40%;
+  bottom:30px;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.12);
+}
+.fin-arm-l{
+  left:-14px;transform:rotate(25deg);transform-origin:top right;
+  animation:fin-wave 2s ease-in-out infinite 1s;
+}
+.fin-arm-r{right:-14px;transform:rotate(-25deg);transform-origin:top left}
+
+/* welcome state — big mascot above first message */
+.fin-welcome{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:16px 0 8px;
+}
+.fin-speech{
+  background:rgba(0,168,107,.12);border:1px solid rgba(0,168,107,.3);
+  color:var(--fin-green2);border-radius:14px;padding:7px 14px;
+  font-size:13px;font-weight:600;position:relative;
+  animation:fin-float 3s ease-in-out infinite .8s;
+}
+.fin-speech::after{
+  content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:rgba(0,168,107,.3);
+}
+
+/* header small avatar */
+.fino-avatar-fin{
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;position:relative;overflow:visible;
+}
+.fino-avatar-fin .fin-char{
+  width:44px;animation:fin-float 3s ease-in-out infinite;
+}
+.fino-avatar-fin .fin-body{width:36px;height:40px}
+.fino-avatar-fin .fin-leaf{width:9px;height:14px;top:-8px}
+.fino-avatar-fin .fin-leaf-l{left:10px}
+.fino-avatar-fin .fin-leaf-r{left:18px}
+.fino-avatar-fin .fin-face{width:26px;height:21px;top:7px}
+.fino-avatar-fin .fin-eyes{gap:5px;margin-top:1px}
+.fino-avatar-fin .fin-eye{width:6px;height:7px}
+.fino-avatar-fin .fin-pupil{width:4px;height:4px}
+.fino-avatar-fin .fin-mouth{width:7px;height:4px}
+.fino-avatar-fin .fin-belly{width:18px;height:13px;bottom:6px;font-size:4px}
+.fino-avatar-fin .fin-arm{width:8px;height:11px;bottom:10px}
+.fino-avatar-fin .fin-arm-l{left:-5px}
+.fino-avatar-fin .fin-arm-r{right:-5px}
+.fino-avatar-fin .fin-glow{width:5px;height:5px;top:4px}
+.fino-avatar-fin .fin-leaf{animation:none}
+
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#1e3060;border-radius:3px}
@@ -191,9 +380,28 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);hei
 
 <!-- Header -->
 <div class="header">
-  <div class="fino-avatar">🤖</div>
+  <!-- น้องฟิน mini header -->
+  <div class="fino-avatar-fin" id="headerFin">
+    <div class="fin-char" onclick="finBounce()">
+      <div class="fin-body">
+        <div class="fin-leaf fin-leaf-l"></div>
+        <div class="fin-leaf fin-leaf-r"></div>
+        <div class="fin-glow"></div>
+        <div class="fin-face">
+          <div class="fin-eyes">
+            <div class="fin-eye"><div class="fin-pupil"></div></div>
+            <div class="fin-eye"><div class="fin-pupil"></div></div>
+          </div>
+          <div class="fin-mouth" id="mouthMini"></div>
+        </div>
+        <div class="fin-belly">FIN</div>
+        <div class="fin-arm fin-arm-l"></div>
+        <div class="fin-arm fin-arm-r"></div>
+      </div>
+    </div>
+  </div>
   <div class="fino-info">
-    <h1>Fino AI</h1>
+    <h1>น้องฟิน AI</h1>
     <p><span class="status-dot"></span><span id="providerBadge">Groq · LLaMA 3.3</span></p>
   </div>
   <a href="index.html" class="back-btn">← กลับ</a>
@@ -245,18 +453,34 @@ body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);hei
 
 <!-- Chat -->
 <div class="chat" id="chat">
-  <div class="msg ai">
-    <div class="avatar ai-av">🤖</div>
-    <div class="bubble">
-      สวัสดีครับ! ผม <strong>Fino</strong> ผู้ช่วย AI ของสหกรณ์ออมทรัพย์ ขสมก. 😊<br><br>
-      ผมช่วยตอบคำถามเกี่ยวกับ:<br>
-      <ul>
-        <li>เงินกู้และอัตราดอกเบี้ย</li>
-        <li>เงินฝากและหุ้น</li>
-        <li>สวัสดิการสมาชิก</li>
-        <li>การสมัครสมาชิก</li>
-      </ul><br>
-      มีอะไรให้ช่วยไหมครับ?
+  <!-- น้องฟิน welcome -->
+  <div class="fin-welcome" id="finWelcome">
+    <div class="fin-speech">สวัสดีครับ! 👋 ถามผมได้เลย</div>
+    <div class="fin-char" style="margin-top:4px" onclick="finBounce()" title="กดเพื่อโบกมือ!">
+      <div class="fin-body" style="width:100px;height:110px">
+        <div class="fin-leaf fin-leaf-l"></div>
+        <div class="fin-leaf fin-leaf-r"></div>
+        <div class="fin-glow"></div>
+        <div class="fin-face">
+          <div class="fin-eyes">
+            <div class="fin-eye"><div class="fin-pupil"></div></div>
+            <div class="fin-eye"><div class="fin-pupil"></div></div>
+          </div>
+          <div class="fin-mouth" id="mouthBig"></div>
+        </div>
+        <div class="fin-belly">FIN</div>
+        <div class="fin-arm fin-arm-l" id="armWave"></div>
+        <div class="fin-arm fin-arm-r"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:6px">
+      <div style="font-size:15px;font-weight:700;color:#fff">น้องฟิน</div>
+      <div style="font-size:12px;color:var(--fin-green2)">AI Financial Assistant</div>
+    </div>
+    <div class="bubble" style="background:var(--surface);border:1px solid rgba(0,168,107,.2);max-width:280px;font-size:13.5px;margin-top:4px">
+      ผมช่วยตอบเรื่อง <strong style="color:#67D597">เงินกู้</strong>, <strong style="color:#67D597">เงินฝาก</strong>,
+      <strong style="color:#67D597">หุ้น</strong> และ <strong style="color:#67D597">สวัสดิการ</strong> ของสหกรณ์ ขสมก. ครับ 😊<br>
+      <span style="font-size:12px;color:var(--muted)">กดที่ผมเพื่อโบกมือ!</span>
     </div>
   </div>
 </div>
@@ -435,6 +659,44 @@ input.addEventListener('input', () => { input.style.height='auto'; input.style.h
 
 function ask(q) { input.value=q; sendMsg(); }
 
+// ── น้องฟิน interactions ──
+let waving = false;
+function finBounce() {
+  if(waving) return;
+  waving = true;
+  const arm = document.getElementById('armWave');
+  if(arm) { arm.style.animation='fin-wave .5s ease-in-out 3'; }
+  const chars = document.querySelectorAll('.fin-char');
+  chars.forEach(c => {
+    c.style.animation = 'none';
+    c.style.transform = 'scale(1.12)';
+    setTimeout(() => { c.style.transform = ''; c.style.animation = ''; }, 300);
+  });
+  setTimeout(() => {
+    waving = false;
+    if(arm) arm.style.animation = 'fin-wave 2s ease-in-out infinite 1s';
+  }, 1600);
+}
+
+function finTalk(on) {
+  ['mouthBig','mouthMini'].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(on) el.classList.add('talking'); else el.classList.remove('talking');
+  });
+}
+
+function hideWelcome() {
+  const w = document.getElementById('finWelcome');
+  if(w && w.style.display !== 'none') {
+    w.style.transition = 'opacity .3s,max-height .4s';
+    w.style.opacity = '0';
+    w.style.maxHeight = '0';
+    w.style.overflow = 'hidden';
+    setTimeout(() => w.style.display = 'none', 400);
+  }
+}
+
 // ═══════════════════════════════════════════
 // STREAMING SEND
 // ═══════════════════════════════════════════
@@ -447,6 +709,7 @@ async function sendMsg() {
 
   input.value = ''; input.style.height = 'auto';
   btnSend.disabled = true;
+  hideWelcome();
 
   addUserMsg(text);
   history.push({ role:'user', content:text });
@@ -494,7 +757,7 @@ async function sendMsg() {
         try {
           const delta = JSON.parse(raw)?.choices?.[0]?.delta?.content || '';
           if(delta) {
-            if(!started) { bubble.innerHTML = ''; started = true; }
+            if(!started) { bubble.innerHTML = ''; started = true; finTalk(true); }
             fullText += delta;
             bubble.innerHTML = renderMd(fullText) + '<span class="cursor-blink">▍</span>';
             chat.scrollTop = chat.scrollHeight;
@@ -503,11 +766,13 @@ async function sendMsg() {
       }
     }
 
+    finTalk(false);
     bubble.innerHTML = renderMd(fullText);
     history.push({ role:'assistant', content:fullText });
     if(history.length > MAX_HIST) history = history.slice(-MAX_HIST);
 
   } catch(e) {
+    finTalk(false);
     const msg = e.message.includes('401') ? '🔑 API Key ไม่ถูกต้อง — กด ⚙️ แล้วตรวจสอบ Key ใหม่'
               : e.message.includes('fetch') ? '📡 เชื่อมต่อไม่ได้ — ตรวจสอบ internet หรือ endpoint'
               : '⚠️ ' + e.message;

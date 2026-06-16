@@ -101,6 +101,69 @@ header{background:var(--navy);padding:0 2rem;height:64px;display:flex;align-item
 @media(max-width:600px){.tools-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
+<style>
+#pin-overlay{position:fixed;inset:0;background:rgba(8,21,44,.97);z-index:9999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+#pin-overlay.hidden{display:none}
+.pin-box{background:#0e1f40;border:1px solid rgba(240,165,0,.2);border-radius:20px;padding:2.5rem 2rem;width:320px;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.6)}
+.pin-logo{font-size:2.5rem;margin-bottom:.75rem}
+.pin-title{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.25rem}
+.pin-sub{font-size:.78rem;color:rgba(255,255,255,.35);margin-bottom:1.75rem}
+.pin-dots{display:flex;gap:12px;justify-content:center;margin-bottom:1.5rem}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.15);transition:.2s}
+.pin-dot.filled{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(240,165,0,.6)}
+.pin-dot.error{background:#ef4444;border-color:#ef4444}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.pin-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;height:56px;font-family:'Sarabun',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center}
+.pin-btn:hover{background:rgba(240,165,0,.15);border-color:rgba(240,165,0,.3);color:var(--gold)}
+.pin-btn:active{transform:scale(.93)}
+.pin-btn.del{font-size:1rem;color:rgba(255,255,255,.4)}
+.pin-btn.del:hover{color:#ef4444;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}
+.pin-err{font-size:.82rem;color:#f87171;min-height:1.2rem;margin-top:.25rem}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.shake{animation:shake .4s ease}
+:root{--gold:#f0a500}
+</style>
+
+<div id="pin-overlay">
+  <div class="pin-box" id="pin-box">
+    <div class="pin-logo">🔐</div>
+    <div class="pin-title">Staff Portal</div>
+    <div class="pin-sub">สหกรณ์ออมทรัพย์ ขสมก. จำกัด<br>กรุณาใส่รหัส PIN 4 หลัก</div>
+    <div class="pin-dots">
+      <div class="pin-dot" id="pd0"></div>
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-btn" onclick="pinPress('1')">1</button>
+      <button class="pin-btn" onclick="pinPress('2')">2</button>
+      <button class="pin-btn" onclick="pinPress('3')">3</button>
+      <button class="pin-btn" onclick="pinPress('4')">4</button>
+      <button class="pin-btn" onclick="pinPress('5')">5</button>
+      <button class="pin-btn" onclick="pinPress('6')">6</button>
+      <button class="pin-btn" onclick="pinPress('7')">7</button>
+      <button class="pin-btn" onclick="pinPress('8')">8</button>
+      <button class="pin-btn" onclick="pinPress('9')">9</button>
+      <button class="pin-btn" style="visibility:hidden"></button>
+      <button class="pin-btn" onclick="pinPress('0')">0</button>
+      <button class="pin-btn del" onclick="pinDel()">⌫</button>
+    </div>
+    <div class="pin-err" id="pin-err"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if(sessionStorage.getItem('staff_auth')==='ok'){document.getElementById('pin-overlay').classList.add('hidden');return;}
+  const PIN='2566'; let entered='';
+  function update(){[0,1,2,3].forEach(i=>{const d=document.getElementById('pd'+i);d.classList.toggle('filled',i<entered.length);d.classList.remove('error');})}
+  window.pinPress=function(n){if(entered.length>=4)return;entered+=n;update();if(entered.length===4){if(entered===PIN){sessionStorage.setItem('staff_auth','ok');document.getElementById('pin-overlay').classList.add('hidden');}else{const box=document.getElementById('pin-box');box.classList.add('shake');[0,1,2,3].forEach(i=>document.getElementById('pd'+i).classList.add('error'));document.getElementById('pin-err').textContent='รหัสไม่ถูกต้อง กรุณาลองใหม่';setTimeout(()=>{entered='';update();box.classList.remove('shake');document.getElementById('pin-err').textContent='';},900);}}}
+  window.pinDel=function(){if(!entered.length)return;entered=entered.slice(0,-1);update();}
+  document.addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key))pinPress(e.key);else if(e.key==='Backspace')pinDel();});
+})();
+</script>
+
 <body>
 
 <header>

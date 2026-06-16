@@ -217,8 +217,8 @@ footer a:hover{color:var(--gold)}
 </head>
 <body>
 
-<!-- CLOSE BUTTON — always visible, goes to search.html -->
-<a href="search.html" class="close-btn" title="ปิดและกลับค้นหา" onclick="sessionStorage.setItem('from_promo','1')">✕</a>
+<!-- CLOSE BUTTON -->
+<a href="search.html" class="close-btn" title="ปิด" onclick="sessionStorage.setItem('from_promo','1')">✕</a>
 
 <!-- HEADER -->
 <header class="hdr">
@@ -500,7 +500,7 @@ footer a:hover{color:var(--gold)}
 <!-- FOOTER -->
 <footer>
   <p>© 2568 สหกรณ์ออมทรัพย์พนักงานขนส่งมวลชนกรุงเทพ จำกัด &nbsp;|&nbsp;
-    <a href="search.html">ค้นหา</a> &nbsp;|&nbsp;
+    <a href="search.html">หน้าหลัก</a> &nbsp;|&nbsp;
     <a href="contact.html">ติดต่อเรา</a> &nbsp;|&nbsp;
     <a href="fino.html" target="_blank" rel="noopener">Admin Fino</a>
   </p>
@@ -513,11 +513,6 @@ footer a:hover{color:var(--gold)}
 </div>
 
 <script>
-// ── BACK BUTTON → redirect to search.html ──
-history.pushState(null, '', location.href);
-window.addEventListener('popstate', function() {
-  window.location.replace('search.html');
-});
 
 // ── COUNTDOWN ──
 const TARGET = new Date('2026-06-30T23:59:59');

@@ -215,7 +215,7 @@ header{background:var(--navy);position:sticky;top:0;z-index:300;box-shadow:0 2px
 
 /* ── FOOTER ── */
 footer{background:var(--navy-d);color:rgba(255,255,255,.4);padding:4rem 2rem 1.5rem}
-.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.07)}
 .footer-brand p{font-size:.82rem;margin-top:.875rem;line-height:1.85;color:rgba(255,255,255,.28);max-width:240px}
 .f-line{width:26px;height:1.5px;background:linear-gradient(90deg,var(--gold),var(--gold-l));margin:.7rem 0}
 .fc h4{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.1em}
@@ -743,6 +743,150 @@ body.pm-open{overflow:hidden;}
   .vo-bn-logo{font-size:.72rem}
   .vo-bn-cta{font-size:.78rem;padding:8px 16px}
 }
+
+/* ══════════════════════════════════════
+   REDESIGN 2026 — HEADER V2 / NAV2 / NEW SECTIONS
+══════════════════════════════════════ */
+
+/* ── HEADER V2 (top identity bar) ── */
+.hd2{background:var(--navy)}
+.hd2-wrap{max-width:1200px;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.hd2-logo{display:flex;align-items:center;gap:.875rem;flex-shrink:0}
+.hd2-logo img{height:50px;width:auto;object-fit:contain;flex-shrink:0;border-radius:50%;background:#fff}
+.hd2-logo-text{display:flex;flex-direction:column;line-height:1.35}
+.hd2-logo-text .l1{font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.hd2-logo-text .l2{font-size:.76rem;color:rgba(255,255,255,.55);white-space:nowrap}
+.hd2-num{font-size:2.2rem;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-.02em;margin-left:.35rem}
+.hd2-actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:flex-end}
+.hd2-search{display:flex;align-items:center;gap:.5rem;background:#fff;border-radius:50px;padding:.45rem .45rem .45rem 1.1rem;min-width:220px}
+.hd2-search input{border:none;outline:none;flex:1;font-family:'Sarabun',sans-serif;font-size:.85rem;color:var(--tx);background:none;min-width:0}
+.hd2-search button{width:32px;height:32px;border-radius:50%;border:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;flex-shrink:0;transition:.2s}
+.hd2-search button:hover{background:var(--gold);color:var(--navy-d)}
+.hd2-line{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:.82rem;font-weight:700;padding:.5rem 1.05rem;border-radius:50px;white-space:nowrap;transition:.2s}
+.hd2-line:hover{background:rgba(255,255,255,.16)}
+.hd2-login{display:inline-flex;align-items:center;gap:.45rem;background:#fff;color:var(--navy);font-size:.82rem;font-weight:700;padding:.5rem 1.1rem;border-radius:50px;white-space:nowrap;transition:.2s}
+.hd2-login:hover{background:var(--gold);color:var(--navy-d)}
+
+/* ── NAV V2 (menu bar) ── */
+.nav2{background:var(--navy-l);position:sticky;top:0;z-index:290;box-shadow:0 2px 12px rgba(8,15,28,.15)}
+.nav2-wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+.nav2-wrap::-webkit-scrollbar{display:none}
+.nav2-item{position:relative;flex-shrink:0}
+.nav2-item>a{display:flex;align-items:center;gap:.35rem;color:rgba(255,255,255,.78);padding:.85rem 1.05rem;font-size:.86rem;font-weight:600;white-space:nowrap;transition:.2s}
+.nav2-item>a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav2-item>a.active{background:var(--off);color:var(--navy);border-radius:10px 10px 0 0;font-weight:700}
+.nav2-car{font-size:.6rem;opacity:.7;transform:translateY(1px)}
+.nav2-drop{position:absolute;top:100%;left:0;background:#fff;min-width:230px;border-radius:0 12px 12px 12px;box-shadow:var(--sh-l);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;padding:.5rem;z-index:295}
+.nav2-item:hover .nav2-drop{opacity:1;visibility:visible;transform:translateY(0)}
+.nav2-drop a{display:block;color:var(--tx-2);padding:.6rem .9rem;border-radius:8px;font-weight:500;font-size:.85rem;transition:.15s}
+.nav2-drop a:hover{background:var(--off2);color:var(--navy)}
+
+/* ── QUICK ACCESS ICON BAR ── */
+.qa-wrap{max-width:1200px;margin:-3.25rem auto 0;padding:0 2rem;position:relative;z-index:50}
+.qa-card{background:#fff;border-radius:var(--r);box-shadow:var(--sh-l);padding:1.6rem 1rem;display:grid;grid-template-columns:repeat(8,1fr);gap:.5rem}
+.qa-item{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:.5rem .25rem;border-radius:12px;transition:.2s;cursor:pointer}
+.qa-item:hover{background:var(--off2);transform:translateY(-3px)}
+.qa-ico{width:54px;height:54px;border-radius:50%;background:var(--off2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;transition:.2s}
+.qa-item:hover .qa-ico{background:linear-gradient(135deg,var(--gold),var(--gold-l))}
+.qa-item span{font-size:.78rem;font-weight:600;color:var(--tx);line-height:1.35}
+
+/* ── NEWS TABS SECTION ── */
+.nt-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:0}
+.nt-tab{background:none;border:none;font-family:'Sarabun',sans-serif;font-size:.875rem;font-weight:700;color:var(--tx-3);padding:.75rem 1.25rem;border-radius:10px 10px 0 0;cursor:pointer;transition:.2s;position:relative;top:1px}
+.nt-tab:hover{color:var(--navy)}
+.nt-tab.active{background:var(--navy);color:#fff}
+.nt-pane{display:none}
+.nt-pane.active{display:grid}
+.nt-cat{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:.18rem .65rem;border-radius:5px;margin-bottom:.55rem}
+.nt-cat.c-blue{background:rgba(59,130,246,.12);color:#2563eb}
+.nt-cat.c-green{background:rgba(34,197,94,.12);color:#16a34a}
+.nt-cat.c-orange{background:rgba(240,165,0,.12);color:var(--gold-d)}
+.nt-cat.c-purple{background:rgba(147,51,234,.12);color:#9333ea}
+
+/* ── SERVICES / WELFARE 2-COL ── */
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.sw-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.75rem}
+.sw-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.sw-head h3{font-size:1.15rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:.6rem}
+.sw-list{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.sw-item{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;padding:1.1rem .5rem;border-radius:12px;background:var(--off2);transition:.2s;cursor:pointer}
+.sw-item:hover{background:rgba(201,168,76,.1);transform:translateY(-3px)}
+.sw-item .qa-ico{background:#fff}
+.sw-item span{font-size:.8rem;font-weight:600;color:var(--tx);line-height:1.4}
+
+/* ── RESORT BANNER ── */
+.resort-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;padding:0}
+.resort-img-main{height:100%;min-height:320px;background:linear-gradient(160deg,#cfe8ff 0%,#eaf6ff 45%,#ffffff 100%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.resort-img-main::before{content:'';position:absolute;left:10%;right:10%;bottom:18%;height:55%;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 -2px 0 #2563eb,inset 0 0 0 6px #bfe0ff}
+.resort-img-main::after{content:'☀️';position:absolute;top:14%;right:16%;font-size:2.5rem;filter:drop-shadow(0 4px 12px rgba(255,193,7,.4))}
+.resort-img-main .ic{position:relative;z-index:2;font-size:4rem}
+.resort-text{padding:2.25rem 2.5rem 2.25rem 0}
+.resort-eyebrow{font-size:.78rem;font-weight:700;color:var(--tx-2);letter-spacing:.04em;margin-bottom:.4rem}
+.resort-title{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.25;margin-bottom:.3rem}
+.resort-title .g{color:var(--gold-d)}
+.resort-list{margin:1.1rem 0 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.resort-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.88rem;color:var(--tx-2);line-height:1.6}
+.resort-list li::before{content:'✓';color:var(--gold-d);font-weight:800;flex-shrink:0}
+.resort-thumbs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;padding:0 2.5rem 2.25rem}
+.resort-thumb{height:120px;border-radius:12px;background:linear-gradient(160deg,#dbeafe,#eff6ff);display:flex;align-items:center;justify-content:center;font-size:2rem;border:1px solid var(--border)}
+
+/* ── EXECUTIVE CARDS ── */
+.exec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.exec-card{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/3.6;background:linear-gradient(160deg,var(--navy-l),var(--navy));display:flex;align-items:center;justify-content:center;transition:.3s}
+.exec-card:hover{transform:translateY(-5px);box-shadow:var(--sh-l)}
+.exec-card .ic{font-size:3rem;opacity:.35;color:#fff}
+.exec-cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(8,21,44,.92) 60%,transparent);color:#fff;padding:1.5rem .75rem .75rem;text-align:center}
+.exec-cap .name{font-size:.85rem;font-weight:800;line-height:1.4}
+.exec-cap .role{font-size:.7rem;color:var(--gold-l);margin-top:.15rem;line-height:1.4}
+
+/* ── FOOTER V2 ── */
+.ft2-quick{background:var(--navy-d);border-bottom:1px solid rgba(255,255,255,.07)}
+.ft2-quick-wrap{max-width:1200px;margin:0 auto;padding:1.5rem 2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.ft2-quick-item{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;color:rgba(255,255,255,.55);font-size:.74rem;font-weight:600;flex:1;min-width:100px;transition:.2s}
+.ft2-quick-item:hover{color:var(--gold-l);transform:translateY(-2px)}
+.ft2-quick-item .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.ft2-qr{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1rem;text-align:center}
+.ft2-qr .qr-box{width:96px;height:96px;background:#fff;border-radius:8px;margin:0 auto .6rem;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.ft2-qr p{font-size:.78rem;color:rgba(255,255,255,.6);font-weight:700}
+
+/* ── REDESIGN RESPONSIVE ── */
+@media(max-width:1024px){
+  .qa-card{grid-template-columns:repeat(4,1fr);gap:1rem}
+  .sw-grid{grid-template-columns:1fr}
+  .resort-grid{grid-template-columns:1fr}
+  .resort-img-main{min-height:220px}
+  .resort-text{padding:1.5rem}
+  .resort-thumbs{padding:0 1.5rem 1.5rem}
+  .exec-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .hd2-wrap{flex-direction:column;align-items:stretch;gap:.875rem;padding:.875rem 1.25rem}
+  .hd2-actions{justify-content:center}
+  .hd2-search{min-width:0;flex:1}
+  .hd2-num{display:none}
+  .nav2-wrap{display:none;flex-direction:column;align-items:stretch;padding:.5rem 1.25rem 1rem;overflow:visible}
+  .nav2.open .nav2-wrap{display:flex}
+  .nav2-item{width:100%}
+  .nav2-item>a{padding:.7rem .5rem;width:100%;border-radius:8px}
+  .nav2-drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:rgba(255,255,255,.05);border-radius:8px;margin:0 0 .35rem .75rem;padding:.25rem}
+  .nav2-drop a{color:rgba(255,255,255,.6)}
+  .nav2-drop a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .qa-wrap{margin-top:1.5rem;padding:0 1.25rem}
+  .qa-card{grid-template-columns:repeat(4,1fr);gap:.75rem;padding:1.1rem .75rem}
+  .qa-ico{width:46px;height:46px;font-size:1.25rem}
+  .qa-item span{font-size:.7rem}
+  .sw-list{grid-template-columns:1fr 1fr}
+  .exec-grid{grid-template-columns:repeat(2,1fr)}
+  .nt-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .nt-tabs::-webkit-scrollbar{display:none}
+  .ft2-quick-wrap{justify-content:flex-start}
+  .ft2-quick-item{min-width:84px;flex:0 0 calc(33.33% - .7rem)}
+}
+@media(max-width:480px){
+  .qa-card{grid-template-columns:repeat(2,1fr)}
+  .exec-grid{grid-template-columns:1fr 1fr}
+  .ft2-quick-item{flex:0 0 calc(50% - .5rem)}
+}
 </style>
 </head>
 <body>
@@ -765,24 +909,72 @@ body.pm-open{overflow:hidden;}
 </div>
 
 <header class="header" id="hdr">
-  <div class="wrap">
-    <a href="index.html" class="logo">
-      <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="BMTA Logo" style="height:44px;width:auto;object-fit:contain;filter:brightness(0) invert(1)"/>
-      <div><div class="logo-name">สหกรณ์ออมทรัพย์ ขสมก.</div><div class="logo-sub">BMTA SAVINGS AND CREDIT CO-OPERATIVE</div></div>
-    </a>
-    <div class="hbg" id="hbg" onclick="this.closest('.wrap').parentElement.classList.toggle('open')"><span></span><span></span><span></span></div>
-    <nav class="nav-links">
-      <a href="index.html" class="active">หน้าแรก</a>
-      <a href="news.html">ข่าวสาร</a>
-      <a href="daily-news.html">ข่าวรายวัน</a>
-      <a href="activities.html">กิจกรรม</a>
-      <a href="services.html">บริการ</a>
-      <a href="shares.html">หุ้น</a>
-      <a href="contact.html">ติดต่อ</a>
-    </nav>
-    <a href="search.html" class="nav-search-btn" title="ค้นหา" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:1rem;text-decoration:none;transition:.2s;flex-shrink:0" onmouseover="this.style.background='rgba(240,165,0,.25)';this.style.borderColor='rgba(240,165,0,.5)'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(255,255,255,.2)'">🔍</a>
-    <a href="contact.html" class="nav-cta">สมัครสมาชิก →</a>
+  <!-- ── HEADER V2: identity row ── -->
+  <div class="hd2">
+    <div class="hd2-wrap">
+      <a href="index.html" class="hd2-logo">
+        <img src="https://bmta05.com/wp-content/themes/BMTA/img/logo.png" alt="สหกรณ์ออมทรัพย์ ขสมก. โลโก้"/>
+        <div class="hd2-logo-text">
+          <span class="l1">สหกรณ์ออมทรัพย์</span>
+          <span class="l2">องค์การขนส่งมวลชนกรุงเทพ จำกัด</span>
+        </div>
+        <span class="hd2-num">05</span>
+      </a>
+      <div class="hbg" id="hbg" onclick="document.getElementById('nav2').classList.toggle('open')"><span></span><span></span><span></span></div>
+      <div class="hd2-actions">
+        <div class="hd2-search">
+          <input id="hd2SearchInput" placeholder="ค้นหาข้อมูล..." onkeydown="if(event.key==='Enter')window.location.href='search.html'"/>
+          <button onclick="window.location.href='search.html'" title="ค้นหา">🔍</button>
+        </div>
+        <a href="contact.html" class="hd2-line">💬 LINE OA</a>
+        <a href="#" class="hd2-login" onclick="openAuth('login');return false">👤 เข้าสู่ระบบสมาชิก</a>
+      </div>
+    </div>
   </div>
+
+  <!-- ── NAV V2: menu bar ── -->
+  <nav class="nav2" id="nav2">
+    <div class="nav2-wrap">
+      <div class="nav2-item"><a href="index.html" class="active">หน้าแรก</a></div>
+      <div class="nav2-item">
+        <a href="#executives">เกี่ยวกับสหกรณ์ <span class="nav2-car">▾</span></a>
+        <div class="nav2-drop">
+          <a href="#executives">ทำเนียบผู้บริหาร</a>
+          <a href="regulations.html">ระเบียบข้อบังคับ</a>
+          <a href="contact.html">ติดต่อสหกรณ์</a>
+        </div>
+      </div>
+      <div class="nav2-item"><a href="#executives">ทำเนียบผู้บริหาร</a></div>
+      <div class="nav2-item">
+        <a href="services.html">บริการสมาชิก <span class="nav2-car">▾</span></a>
+        <div class="nav2-drop">
+          <a href="services.html">เงินกู้สามัญ</a>
+          <a href="services.html">เงินกู้ฉุกเฉิน</a>
+          <a href="services.html">เงินกู้พิเศษ</a>
+          <a href="shares.html">เงินฝาก / หุ้น</a>
+          <a href="services.html">อัตราดอกเบี้ย</a>
+        </div>
+      </div>
+      <div class="nav2-item">
+        <a href="#welfare">สวัสดิการสมาชิก <span class="nav2-car">▾</span></a>
+        <div class="nav2-drop">
+          <a href="#welfare">สวัสดิการสมาชิกเสียชีวิต</a>
+          <a href="#welfare">ทุนการศึกษาบุตรสมาชิก</a>
+          <a href="#welfare">โครงการสานสัมพันธ์สมาชิก</a>
+        </div>
+      </div>
+      <div class="nav2-item">
+        <a href="news.html">ข่าวประชาสัมพันธ์ <span class="nav2-car">▾</span></a>
+        <div class="nav2-drop">
+          <a href="news.html">ข่าวสาร</a>
+          <a href="daily-news.html">ข่าวรายวัน</a>
+          <a href="activities.html">กิจกรรม</a>
+        </div>
+      </div>
+      <div class="nav2-item"><a href="#" onclick="openAuth('login');return false">ระบบสมาชิก</a></div>
+      <div class="nav2-item"><a href="contact.html">ติดต่อเรา</a></div>
+    </div>
+  </nav>
 </header>
 
 <div class="ticker">
@@ -861,17 +1053,8 @@ body.pm-open{overflow:hidden;}
         <div style="display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:rgba(255,255,255,.38)"><span style="color:var(--gold);font-size:1.1rem">✓</span>สวัสดิการครบวงจร</div>
       </div>
     </div>
-    <!-- ══ FINO EMBEDDED WINDOW ══ -->
-    <div style="
-      background:rgba(6,14,30,.85);
-      border:1px solid rgba(240,165,0,.2);
-      border-radius:20px;
-      overflow:hidden;
-      box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(240,165,0,.08);
-      backdrop-filter:blur(20px);
-      display:flex;flex-direction:column;
-      height:520px;
-    " id="heroFinoWin">
+    <!-- ══ FINO EMBEDDED WINDOW (removed) ══ -->
+    <div style="display:none" id="heroFinoWin">
 
       <!-- Title bar (macOS style) -->
       <div style="
@@ -945,6 +1128,21 @@ body.pm-open{overflow:hidden;}
 
     </div>
     <!-- ══ END FINO WINDOW ══ -->
+  </div>
+</div>
+<!-- /HERO -->
+
+<!-- ══ QUICK ACCESS ICON BAR ══ -->
+<div class="qa-wrap">
+  <div class="qa-card">
+    <a href="#" class="qa-item" onclick="openAuth('login');return false"><div class="qa-ico">👤</div><span>เข้าสู่ระบบ<br/>สมาชิก</span></a>
+    <a href="services.html" class="qa-item"><div class="qa-ico">💰</div><span>เงินกู้สามัญ</span></a>
+    <a href="services.html" class="qa-item"><div class="qa-ico">⚡</div><span>เงินกู้ฉุกเฉิน</span></a>
+    <a href="services.html" class="qa-item"><div class="qa-ico">🏠</div><span>เงินกู้พิเศษ</span></a>
+    <a href="services.html" class="qa-item"><div class="qa-ico">📊</div><span>อัตราดอกเบี้ย</span></a>
+    <a href="#welfare" class="qa-item"><div class="qa-ico">🎁</div><span>สวัสดิการ<br/>สมาชิก</span></a>
+    <a href="regulations.html" class="qa-item"><div class="qa-ico">📄</div><span>ดาวน์โหลด<br/>แบบฟอร์ม</span></a>
+    <a href="contact.html" class="qa-item"><div class="qa-ico">🎧</div><span>ติดต่อ<br/>เจ้าหน้าที่</span></a>
   </div>
 </div>
 
@@ -1192,51 +1390,275 @@ body.pm-open{overflow:hidden;}
 <!-- NEWS -->
 <section class="section">
   <div class="s-wrap">
-    <div class="s-head"><div class="s-tag">📰 ข่าวสาร</div><h2 class="rv">ข่าวสารล่าสุด</h2><p class="rv d1">ประกาศและความเคลื่อนไหวสำคัญ</p></div>
-    <div class="g3">
-      <a href="https://bmta05.com/%e0%b8%8a%e0%b9%88%e0%b8%ad%e0%b8%87%e0%b8%97%e0%b8%b2%e0%b8%87%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%95%e0%b8%b4%e0%b8%94%e0%b8%95%e0%b9%88%e0%b8%ad/" target="_blank" class="nc rv d1">
-        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#1e3a6e)">📣</div>
+    <div class="s-head" style="display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin-bottom:1.75rem">
+      <div><div class="s-tag">📰 ข่าวสาร</div><h2 class="rv">ข่าวประชาสัมพันธ์</h2></div>
+      <a href="news.html" class="link-more">ดูทั้งหมด →</a>
+    </div>
+
+    <div class="nt-tabs">
+      <button class="nt-tab active" onclick="showNewsTab('ntAnnounce',this)">ข่าวประกาศสหกรณ์</button>
+      <button class="nt-tab" onclick="showNewsTab('ntActivity',this)">ข่าวกิจกรรม</button>
+      <button class="nt-tab" onclick="showNewsTab('ntWelfare',this)">ข่าวสวัสดิการ</button>
+      <button class="nt-tab" onclick="showNewsTab('ntProject',this)">ข่าวโครงการสมาชิก</button>
+      <button class="nt-tab" onclick="showNewsTab('ntJournal',this)">วารสารข่าวประจำเดือน</button>
+    </div>
+
+    <!-- ข่าวประกาศสหกรณ์ -->
+    <div class="nt-pane g4 active" id="ntAnnounce">
+      <a href="news.html" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#1e3a6e)">📋</div>
         <div class="nc-body">
-          <div class="nc-cat">ข่าวสารสหกรณ์</div>
+          <span class="nt-cat c-blue">ประกาศ</span>
+          <h3>เรื่อง การปิดทำการ เนื่องในวันสงกรานต์ 2568</h3>
+          <div class="nc-meta"><span>📅 30 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="daily-news.html" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#1e3a6e,#2563eb)">📣</div>
+        <div class="nc-body">
+          <span class="nt-cat c-blue">ประกาศ</span>
           <h3>ช่องทางการติดต่อสหกรณ์ออมทรัพย์ ขสมก.</h3>
-          <p>ข้อมูลช่องทางการติดต่อและการให้บริการสมาชิกทุกประเภท</p>
-          <div class="nc-meta"><span>📅 7 พ.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          <div class="nc-meta"><span>📅 7 พ.ค. 2568</span></div>
         </div>
       </a>
-      <a href="https://bmta05.com/%e0%b8%9c%e0%b8%b9%e0%b9%89%e0%b9%84%e0%b8%94%e0%b9%89%e0%b8%a3%e0%b8%b1%e0%b8%9a%e0%b8%97%e0%b8%b8%e0%b8%99%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%a8%e0%b8%b6%e0%b8%81%e0%b8%a9%e0%b8%b2%e0%b8%9a%e0%b8%b8/" target="_blank" class="nc rv d2">
-        <div class="nc-img" style="background:linear-gradient(135deg,#064e3b,#065f46)">🎓</div>
+      <a href="news.html" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#1e3a6e)">🗳️</div>
         <div class="nc-body">
-          <div class="nc-cat">สวัสดิการ</div>
-          <h3>รายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก</h3>
-          <p>ประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิกประจำปี</p>
-          <div class="nc-meta"><span>📅 4 มี.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          <span class="nt-cat c-blue">ประกาศ</span>
+          <h3>กำหนดการประชุมใหญ่สามัญประจำปี 2568</h3>
+          <div class="nc-meta"><span>📅 1 มิ.ย. 2568</span></div>
         </div>
       </a>
-      <a href="https://bmta05.com/%e0%b8%9b%e0%b8%a3%e0%b8%b0%e0%b8%8a%e0%b8%b2%e0%b8%aa%e0%b8%b1%e0%b8%a1%e0%b8%9e%e0%b8%b1%e0%b8%99%e0%b8%98%e0%b9%8c-%e0%b9%80%e0%b8%a1-%e0%b8%a2-2569/" target="_blank" class="nc rv d3">
-        <div class="nc-img" style="background:linear-gradient(135deg,#78350f,#92400e)">📰</div>
+      <a href="regulations.html" class="nc rv d4">
+        <div class="nc-img" style="background:linear-gradient(135deg,#1e3a6e,#2563eb)">📜</div>
         <div class="nc-body">
-          <div class="nc-cat">ประชาสัมพันธ์</div>
-          <h3>ประชาสัมพันธ์ เมษายน 2569</h3>
-          <p>ข่าวประชาสัมพันธ์และกิจกรรมของสหกรณ์ประจำเดือนเมษายน 2569</p>
-          <div class="nc-meta"><span>📅 20 ม.ค. 2569</span><span>🔗 bmta05.com</span></div>
+          <span class="nt-cat c-blue">ประกาศ</span>
+          <h3>ประกาศปรับอัตราดอกเบี้ยเงินกู้และเงินฝากใหม่</h3>
+          <div class="nc-meta"><span>📅 20 พ.ค. 2568</span></div>
         </div>
       </a>
     </div>
-    <div class="tc mt2"><a href="https://bmta05.com/news-and-event/" target="_blank" class="link-more">ดูข่าวสารทั้งหมดที่ bmta05.com →</a></div>
+
+    <!-- ข่าวกิจกรรม -->
+    <div class="nt-pane g4" id="ntActivity">
+      <a href="activities.html" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#064e3b,#16a34a)">🤝</div>
+        <div class="nc-body">
+          <span class="nt-cat c-green">กิจกรรม</span>
+          <h3>สหกรณ์จัดโครงการสานสัมพันธ์สมาชิก ประจำปี 2568</h3>
+          <div class="nc-meta"><span>📅 28 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="activities.html" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#065f46,#22c55e)">🏫</div>
+        <div class="nc-body">
+          <span class="nt-cat c-green">กิจกรรม</span>
+          <h3>อบรมการออมเพื่อวัยเกษียณ รุ่นที่ 3</h3>
+          <div class="nc-meta"><span>📅 5 ก.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="activities.html" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#064e3b,#16a34a)">🌳</div>
+        <div class="nc-body">
+          <span class="nt-cat c-green">กิจกรรม</span>
+          <h3>กิจกรรม CSR บำเพ็ญประโยชน์ 2568</h3>
+          <div class="nc-meta"><span>📅 15 ก.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="activities.html" class="nc rv d4">
+        <div class="nc-img" style="background:linear-gradient(135deg,#065f46,#22c55e)">🚌</div>
+        <div class="nc-body">
+          <span class="nt-cat c-green">กิจกรรม</span>
+          <h3>ทัศนศึกษาเชียงใหม่ 3 วัน 2 คืน</h3>
+          <div class="nc-meta"><span>📅 10 ส.ค. 2568</span></div>
+        </div>
+      </a>
+    </div>
+
+    <!-- ข่าวสวัสดิการ -->
+    <div class="nt-pane g4" id="ntWelfare">
+      <a href="#welfare" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#78350f,#f0a500)">🎓</div>
+        <div class="nc-body">
+          <span class="nt-cat c-orange">สวัสดิการ</span>
+          <h3>โครงการมอบทุนการศึกษาบุตรสมาชิก ประจำปี 2568</h3>
+          <div class="nc-meta"><span>📅 25 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="#welfare" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#92400e,#f0a500)">📃</div>
+        <div class="nc-body">
+          <span class="nt-cat c-orange">สวัสดิการ</span>
+          <h3>ประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก</h3>
+          <div class="nc-meta"><span>📅 4 มี.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="#welfare" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#78350f,#f0a500)">🏥</div>
+        <div class="nc-body">
+          <span class="nt-cat c-orange">สวัสดิการ</span>
+          <h3>สวัสดิการช่วยเหลือสมาชิกประสบภัยพิบัติ</h3>
+          <div class="nc-meta"><span>📅 12 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="#welfare" class="nc rv d4">
+        <div class="nc-img" style="background:linear-gradient(135deg,#92400e,#f0a500)">💐</div>
+        <div class="nc-body">
+          <span class="nt-cat c-orange">สวัสดิการ</span>
+          <h3>สวัสดิการสงเคราะห์สมาชิกเสียชีวิต</h3>
+          <div class="nc-meta"><span>📅 1 เม.ย. 2568</span></div>
+        </div>
+      </a>
+    </div>
+
+    <!-- ข่าวโครงการสมาชิก -->
+    <div class="nt-pane g4" id="ntProject">
+      <a href="activities.html" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#2e1065,#9333ea)">🤝</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">โครงการ</span>
+          <h3>โครงการสานสัมพันธ์สมาชิก ประจำปี 2568</h3>
+          <div class="nc-meta"><span>📅 28 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="services.html" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#581c87,#a855f7)">💰</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">โครงการ</span>
+          <h3>โครงการสินเชื่อดอกเบี้ยพิเศษสำหรับสมาชิกใหม่</h3>
+          <div class="nc-meta"><span>📅 15 พ.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="shares.html" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#2e1065,#9333ea)">🏦</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">โครงการ</span>
+          <h3>โครงการออมทรัพย์พิเศษ ดอกเบี้ยสูง 3.50%</h3>
+          <div class="nc-meta"><span>📅 1 พ.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="#executives" class="nc rv d4">
+        <div class="nc-img" style="background:linear-gradient(135deg,#581c87,#a855f7)">🏖️</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">โครงการ</span>
+          <h3>จองที่พักรับรองสมาชิก ซานโตรินี่ เขาเต่า</h3>
+          <div class="nc-meta"><span>📅 ทุกวัน</span></div>
+        </div>
+      </a>
+    </div>
+
+    <!-- วารสารข่าวประจำเดือน -->
+    <div class="nt-pane g4" id="ntJournal">
+      <a href="news.html" class="nc rv d1">
+        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#9333ea)">📘</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">วารสาร</span>
+          <h3>วารสารข่าวสหกรณ์ ประจำเดือนเมษายน 2568</h3>
+          <div class="nc-meta"><span>📅 20 เม.ย. 2568</span></div>
+        </div>
+      </a>
+      <a href="news.html" class="nc rv d2">
+        <div class="nc-img" style="background:linear-gradient(135deg,#1e3a6e,#9333ea)">📗</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">วารสาร</span>
+          <h3>วารสารข่าวสหกรณ์ ประจำเดือนมีนาคม 2568</h3>
+          <div class="nc-meta"><span>📅 20 มี.ค. 2568</span></div>
+        </div>
+      </a>
+      <a href="news.html" class="nc rv d3">
+        <div class="nc-img" style="background:linear-gradient(135deg,#0e1f40,#9333ea)">📙</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">วารสาร</span>
+          <h3>วารสารข่าวสหกรณ์ ประจำเดือนกุมภาพันธ์ 2568</h3>
+          <div class="nc-meta"><span>📅 20 ก.พ. 2568</span></div>
+        </div>
+      </a>
+      <a href="news.html" class="nc rv d4">
+        <div class="nc-img" style="background:linear-gradient(135deg,#1e3a6e,#9333ea)">📕</div>
+        <div class="nc-body">
+          <span class="nt-cat c-purple">วารสาร</span>
+          <h3>วารสารข่าวสหกรณ์ ประจำเดือนมกราคม 2568</h3>
+          <div class="nc-meta"><span>📅 20 ม.ค. 2568</span></div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+<script>
+function showNewsTab(id,btn){
+  document.querySelectorAll('.nt-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<!-- SERVICES / WELFARE -->
+<section class="section alt">
+  <div class="s-wrap">
+    <div class="s-head"><div class="s-tag">🏦 บริการและสวัสดิการ</div><h2 class="rv">บริการสมาชิก & สวัสดิการสมาชิก</h2><p class="rv d1">สิทธิประโยชน์และบริการทางการเงินครบวงจรสำหรับสมาชิกสหกรณ์</p></div>
+
+    <div class="sw-grid">
+      <!-- บริการสมาชิก -->
+      <div class="sw-card rv d1">
+        <div class="sw-head">
+          <h3>💰 บริการสมาชิก</h3>
+          <a href="services.html" class="link-more">ดูทั้งหมด →</a>
+        </div>
+        <div class="sw-list">
+          <a href="services.html" class="sw-item"><div class="qa-ico">💵</div><span>เงินกู้สามัญ</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">⚡</div><span>เงินกู้ฉุกเฉิน</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🏠</div><span>เงินกู้พิเศษ</span></a>
+          <a href="shares.html" class="sw-item"><div class="qa-ico">🏦</div><span>เงินฝากออมทรัพย์</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">📊</div><span>อัตราดอกเบี้ย</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🧮</div><span>คำนวณเงินกู้</span></a>
+        </div>
+      </div>
+
+      <!-- สวัสดิการสมาชิก -->
+      <div class="sw-card rv d2" id="welfare">
+        <div class="sw-head">
+          <h3>🎁 สวัสดิการสมาชิก</h3>
+          <a href="services.html" class="link-more">ดูทั้งหมด →</a>
+        </div>
+        <div class="sw-list">
+          <a href="services.html" class="sw-item"><div class="qa-ico">🎓</div><span>ทุนการศึกษาบุตร</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🏥</div><span>สวัสดิการรักษาพยาบาล</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🕯️</div><span>ฌาปนกิจสงเคราะห์</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🌧️</div><span>ช่วยเหลือภัยพิบัติ</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">🌅</div><span>สวัสดิการสมาชิกอาวุโส</span></a>
+          <a href="services.html" class="sw-item"><div class="qa-ico">💐</div><span>ของขวัญสมรส/คลอดบุตร</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section alt">
+<!-- RESORT BANNER -->
+<section class="section">
   <div class="s-wrap">
-    <div class="s-head"><div class="s-tag">🏦 บริการ</div><h2 class="rv">บริการของเรา</h2><p class="rv d1">บริการทางการเงินครบวงจรที่ออกแบบมาเพื่อสมาชิก</p></div>
-    <div class="g4">
-      <a href="services.html" class="sc rv d1"><div class="sc-ico">💰</div><h3>เงินกู้สามัญ</h3><p>กู้สูงสุด 80 เท่า ดอกเบี้ยต่ำ ผ่อนยาวสูงสุด 25 ปี</p><div class="sc-link">รายละเอียด →</div></a>
-      <a href="services.html" class="sc rv d2"><div class="sc-ico">⚡</div><h3>เงินกู้ฉุกเฉิน</h3><p>อนุมัติ 24 ชม. วงเงิน 3 เท่าเงินเดือน ไม่ต้องค้ำ</p><div class="sc-link">รายละเอียด →</div></a>
-      <a href="services.html" class="sc rv d3"><div class="sc-ico">🏠</div><h3>เงินกู้พิเศษ</h3><p>บ้าน รถยนต์ ลงทุน มีหลักประกัน</p><div class="sc-link">รายละเอียด →</div></a>
-      <a href="services.html" class="sc rv d4"><div class="sc-ico">🎁</div><h3>สวัสดิการ</h3><p>ทุนการศึกษา รักษาพยาบาล อัคคีภัย ครบ</p><div class="sc-link">รายละเอียด →</div></a>
+    <div class="resort-grid rv">
+      <div class="resort-img-main">
+        <div class="ic">🏛️</div>
+      </div>
+      <div class="resort-text">
+        <div class="resort-eyebrow">สิทธิพิเศษสำหรับสมาชิกสหกรณ์</div>
+        <h2 class="resort-title">สถานที่พักรับรองสมาชิก<br><span class="g">ซานโตรินี่ เขาเต่า</span></h2>
+        <ul class="resort-list">
+          <li>ห้องพักสไตล์ซานโตรินี่ วิวทะเลเขาเต่า บรรยากาศส่วนตัว</li>
+          <li>ราคาพิเศษเฉพาะสมาชิกสหกรณ์และครอบครัว</li>
+          <li>สิ่งอำนวยความสะดวกครบครัน สระว่ายน้ำ ที่จอดรถ</li>
+          <li>จองคิวล่วงหน้าผ่านเจ้าหน้าที่สหกรณ์</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">ติดต่อสำรองที่พัก →</a>
+      </div>
+      <div class="resort-thumbs">
+        <div class="resort-thumb">🏖️</div>
+        <div class="resort-thumb">🌊</div>
+        <div class="resort-thumb">🏊</div>
+      </div>
     </div>
-    <div class="tc mt2"><a href="services.html" class="link-more">ดูบริการทั้งหมด →</a></div>
   </div>
 </section>
 
@@ -1406,6 +1828,46 @@ body.pm-open{overflow:hidden;}
   </div>
 </div>
 
+<!-- ทำเนียบผู้บริหาร -->
+<section class="section" id="executives">
+  <div class="s-wrap">
+    <div class="s-head"><div class="s-tag">👥 คณะผู้บริหาร</div><h2 class="rv">ทำเนียบผู้บริหารสหกรณ์</h2><p class="rv d1">คณะผู้บริหารที่ดูแลและขับเคลื่อนสหกรณ์ด้วยความซื่อสัตย์ โปร่งใส และเป็นธรรม</p></div>
+    <div class="exec-grid">
+      <div class="exec-card rv d1">
+        <div class="ic">👤</div>
+        <div class="exec-cap"><div class="name">นายสมชาย วิเชียรศรี</div><div class="role">รองผู้จัดการ รักษาการแทนผู้จัดการ</div></div>
+      </div>
+      <div class="exec-card rv d2">
+        <div class="ic">👤</div>
+        <div class="exec-cap"><div class="name">พ.ต.ดร.ฉัตรแก้ว โพธิ์ทองนาค</div><div class="role">รองผู้จัดการ</div></div>
+      </div>
+      <div class="exec-card rv d3">
+        <div class="ic">👤</div>
+        <div class="exec-cap"><div class="name">นายไชยา อยู่อ่อน</div><div class="role">ผู้จัดการสาขารังสิต</div></div>
+      </div>
+      <div class="exec-card rv d4">
+        <div class="ic">👤</div>
+        <div class="exec-cap"><div class="name">นายประกาศ วงษ์เจริญ</div><div class="role">ผู้จัดการสาขาสวนสยาม</div></div>
+      </div>
+    </div>
+    <div class="tc mt2"><a href="contact.html" class="link-more">ดูทำเนียบผู้บริหารทั้งหมด →</a></div>
+  </div>
+</section>
+
+<!-- FOOTER QUICK LINKS -->
+<div class="ft2-quick">
+  <div class="ft2-quick-wrap">
+    <a href="index.html" class="ft2-quick-item"><div class="ic">🏠</div><span>หน้าแรก</span></a>
+    <a href="javascript:void(0)" onclick="openAuth('login')" class="ft2-quick-item"><div class="ic">🔑</div><span>เข้าสู่ระบบสมาชิก</span></a>
+    <a href="news.html" class="ft2-quick-item"><div class="ic">📰</div><span>ข่าวสาร</span></a>
+    <a href="services.html" class="ft2-quick-item"><div class="ic">🏦</div><span>บริการสมาชิก</span></a>
+    <a href="#welfare" class="ft2-quick-item"><div class="ic">🎁</div><span>สวัสดิการ</span></a>
+    <a href="#executives" class="ft2-quick-item"><div class="ic">👥</div><span>ทำเนียบผู้บริหาร</span></a>
+    <a href="regulations.html" class="ft2-quick-item"><div class="ic">📜</div><span>ระเบียบ/แบบฟอร์ม</span></a>
+    <a href="contact.html" class="ft2-quick-item"><div class="ic">📍</div><span>ติดต่อเรา</span></a>
+  </div>
+</div>
+
 <footer>
   <div class="footer-grid">
     <div>
@@ -1417,8 +1879,12 @@ body.pm-open{overflow:hidden;}
       <p class="footer-brand">สหกรณ์ออมทรัพย์องค์การขนส่งมวลชนกรุงเทพ จำกัด ให้บริการทางการเงินด้วยความซื่อสัตย์ โปร่งใส และเป็นธรรม</p>
     </div>
     <div class="fc"><h4>เมนูหลัก</h4><ul><li><a href="index.html">หน้าแรก</a></li><li><a href="news.html">ข่าวสาร</a></li><li><a href="daily-news.html">ข่าวรายวัน</a></li><li><a href="activities.html">กิจกรรม</a></li><li><a href="services.html">บริการ</a></li><li><a href="shares.html">หุ้น</a></li><li><a href="contact.html">ติดต่อ</a></li></ul></div>
-    <div class="fc"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li><li><a href="services.html">สวัสดิการ</a></li></ul></div>
+    <div class="fc"><h4>บริการ</h4><ul><li><a href="services.html">เงินกู้สามัญ</a></li><li><a href="services.html">เงินกู้ฉุกเฉิน</a></li><li><a href="services.html">เงินกู้พิเศษ</a></li><li><a href="services.html">เงินฝาก</a></li><li><a href="#welfare">สวัสดิการ</a></li></ul></div>
     <div class="fc"><h4>ติดต่อ</h4><ul><li><a href="#">📍 123 ถ.พหลโยธิน กทม.</a></li><li><a href="#">📞 02-197-6690</a></li><li><a href="#">✉️ LINE @BMTA05</a></li><li><a href="#">🕐 จ–ศ 08:30–16:30 น.</a></li></ul></div>
+    <div class="ft2-qr">
+      <div class="qr-box">📱</div>
+      <p>เพิ่มเพื่อน LINE OA<br>@BMTA05</p>
+    </div>
   </div>
   <div class="footer-btm"><span>© 2568 สหกรณ์ออมทรัพย์ สงวนลิขสิทธิ์</span><span>นโยบายความเป็นส่วนตัว · เงื่อนไขการใช้งาน</span></div>
 </footer>
