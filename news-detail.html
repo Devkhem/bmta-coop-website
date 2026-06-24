@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ข่าวประชาสัมพันธ์ — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0c2c54"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0c2c54;
+    --navy-2:  #123a6b;
+    --navy-3:  #1d4a86;
+    --gold:    #f4b740;
+    --gold-2:  #ffd166;
+    --gold-dk: #c9890a;
+    --bg:      #eef2f6;
+    --card:    #ffffff;
+    --text:    #1b2b40;
+    --muted:   #6b7a8d;
+    --border:  #e3e8ef;
+    --blue:    #2f6fed;
+    --green:   #2bb673;
+    --orange:  #f5901e;
+    --purple:  #8a63d2;
+    --r:       12px;
+    --r-sm:    8px;
+    --shadow:  0 10px 34px rgba(15,40,80,0.10);
+    --text-muted: #6b7a8d;
+    --primary: #123a6b;
+    --primary-light: #2f6fed;
+    --primary-dark: #0c2c54;
+    --success: #2bb673;
+    --accent: #f4b740;
+    --radius: 12px;
+    --shadow-lg: 0 20px 50px rgba(15,40,80,0.15);
+    --bg-card: #ffffff;
+  }
+
+  html, body { font-family: 'Prompt', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* UTILITY BAR */
+  .utility-bar { background: #081d3a; color: rgba(255,255,255,0.62); font-size: 11px; }
+  .utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 5px 24px; }
+  .utility-date { display: flex; align-items: center; gap: 5px; }
+  .utility-date .icon { width: 12px; height: 12px; opacity: .7; }
+  .utility-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+  .lang-switch a { transition: color .2s; }
+  .lang-switch a.active { color: var(--gold); font-weight: 600; }
+  .lang-switch span { color: rgba(255,255,255,0.25); }
+  .social-mini { display: flex; align-items: center; gap: 6px; }
+  .social-mini a { width: 21px; height: 21px; border-radius: 50%; background: rgba(255,255,255,0.07); display: grid; place-items: center; color: rgba(255,255,255,0.7); transition: all .2s; }
+  .social-mini a:hover { background: var(--gold); color: var(--navy); }
+  .social-mini .icon { width: 11px; height: 11px; }
+
+  /* TOP HEADER */
+  .top-header { position: relative; color: #fff; background: linear-gradient(100deg, var(--navy) 0%, var(--navy-2) 100%); }
+  .top-header-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .brand-badge { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: #fff; display: grid; place-items: center; color: var(--navy); box-shadow: 0 0 0 1px var(--gold), 0 0 0 3px rgba(244,183,64,0.18), 0 6px 14px rgba(0,0,0,0.28); overflow: hidden; }
+  .brand-badge img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+  .brand-text { line-height: 1.35; }
+  .brand-text .line1 { font-size: 13.5px; font-weight: 600; letter-spacing: .2px; }
+  .brand-text .line2 { font-size: 10.5px; font-weight: 300; color: rgba(255,255,255,0.65); }
+  .brand-num { flex-shrink: 0; margin-left: 6px; font-size: 30px; font-weight: 800; line-height: 1; color: var(--gold-2); }
+  .top-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .search-bar { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 100px; padding: 4px 4px 4px 14px; width: 190px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+  .search-bar input { border: none; outline: none; background: transparent; flex: 1; font-family: inherit; font-size: 12px; color: var(--text); }
+  .search-bar button { width: 26px; height: 26px; border-radius: 50%; border: none; flex-shrink: 0; background: var(--navy); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+  .search-bar button:hover { background: var(--navy-3); }
+  .search-bar button .icon { width: 13px; height: 13px; }
+  .line-btn { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); padding: 6px 13px; border-radius: 100px; font-size: 11.5px; font-weight: 500; color: #fff; transition: all .2s; }
+  .line-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+  .line-dot { width: 18px; height: 18px; border-radius: 50%; background: #06C755; display: grid; place-items: center; flex-shrink: 0; }
+  .line-dot .icon { width: 10px; height: 10px; stroke: #fff; }
+  .login-btn { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: #fff; color: var(--navy); padding: 8px 15px; border-radius: 100px; font-size: 11.5px; font-weight: 600; transition: all .2s; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+  .login-btn:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(244,183,64,0.4); }
+  .login-btn .icon { width: 13px; height: 13px; }
+
+  /* NAV */
+  .navbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60; }
+  .navbar-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .navbar-inner::-webkit-scrollbar { display: none; }
+  .nav-link { display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 14px 12px 11px; font-size: 12.5px; font-weight: 500; color: var(--text); border-bottom: 3px solid transparent; transition: all .2s; line-height: 1.6; }
+  .nav-link:hover, .nav-link.active { color: var(--navy-2); border-bottom-color: var(--gold); }
+  .nav-link .icon { width: 11px; height: 11px; opacity: .55; }
+  .nav-link.last { margin-left: auto; }
+
+  /* TICKER */
+  .ticker { background: rgba(244,183,64,0.08); border-bottom: 1px solid rgba(244,183,64,0.15); padding: .4rem 0; }
+  .ticker-inner { display: flex; align-items: center; gap: 1rem; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .t-pill { background: var(--gold); color: var(--navy); font-size: .65rem; font-weight: 800; padding: .15rem .65rem; border-radius: 3px; flex-shrink: 0; letter-spacing: .06em; }
+  .ticker-track { flex: 1; overflow: hidden; min-width: 0; }
+  .ticker-text { white-space: nowrap; display: inline-block; animation: tick 36s linear infinite; font-size: .78rem; color: var(--muted); }
+  @keyframes tick { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+
+  /* FOOTER */
+  .footer { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: rgba(255,255,255,0.85); padding-top: 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand { display: flex; flex-direction: column; gap: 12px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo .brand-badge { width: 38px; height: 38px; }
+  .footer-brand .name { font-size: 12px; font-weight: 600; color: #fff; line-height: 1.6; }
+  .footer-addr { font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.6); }
+  .footer h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+  .footer ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer ul li a { font-size: 11px; color: rgba(255,255,255,0.62); transition: color .2s; }
+  .footer ul li a:hover { color: var(--gold); }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 10px; }
+  .footer-contact-item .icon { width: 13px; height: 13px; flex-shrink: 0; margin-top: 1px; color: var(--gold); }
+  .footer-contact-item a { color: rgba(255,255,255,0.65); transition: color .2s; }
+  .footer-contact-item a:hover { color: var(--gold); }
+  .footer-line-box { background: #fff; border-radius: 14px; padding: 12px; text-align: center; color: var(--navy); }
+  .footer-line-box .qr { width: 100%; aspect-ratio: 1; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+  .footer-line-box .qr img { width: 100%; height: 100%; object-fit: cover; }
+  .footer-line-box .label { font-size: 11px; font-weight: 600; }
+  .footer-line-box .label a { color: var(--navy-2); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 11px; color: rgba(255,255,255,0.5); flex-wrap: wrap; gap: 8px; }
+
+  /* FLOATING BUTTONS */
+  .fab-wrap { position: fixed; right: 1.25rem; bottom: 1.5rem; z-index: 8000; display: flex; flex-direction: column; align-items: flex-end; gap: .65rem; }
+  .fab-btn { width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform .2s, box-shadow .2s; text-decoration: none; }
+  .fab-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+  .fab-line { background: #06C755; }
+  .fab-line svg { width: 28px; height: 28px; }
+  .fab-top { background: var(--navy); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .fab-top.show { opacity: 1; pointer-events: auto; }
+  .fab-top svg { width: 20px; height: 20px; color: #fff; }
+
+  .icon-sprite { display: none; }
+
+  @media (max-width: 640px) {
+    .utility-bar { display: none; }
+    .search-bar { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1100px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* PAGE HERO */
+  .page-hero { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 32px 24px 28px; }
+  .page-hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-hero p { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .page-hero .breadcrumb { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+  .page-hero .breadcrumb a { color: rgba(255,255,255,0.6); transition: color .2s; }
+  .page-hero .breadcrumb a:hover { color: #fff; }
+  .section { padding: 40px 0; }
+
+  /* ARTICLE LAYOUT */
+  .article-layout { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; align-items: start; }
+  .article-card { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .article-hero-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg, var(--navy), var(--navy-3)); display: flex; align-items: center; justify-content: center; }
+  .article-hero-img img { width: 100%; height: 100%; object-fit: contain; background: #f8fafc; }
+  .article-hero-img .emoji-hero { font-size: 5rem; }
+  .article-content { padding: 2rem; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; font-size: .8rem; color: var(--muted); }
+  .article-meta-item { display: flex; align-items: center; gap: .35rem; }
+  .article-cat { display: inline-block; font-size: .75rem; font-weight: 700; padding: .25rem .75rem; border-radius: 50px; background: rgba(47,111,237,0.1); color: var(--blue); margin-bottom: 1rem; }
+  .article-title { font-size: 1.5rem; font-weight: 700; line-height: 1.6; margin-bottom: 1rem; color: var(--text); }
+  .article-body { font-size: .95rem; line-height: 2; color: #374151; }
+  .article-body p { margin-bottom: 1rem; }
+  .article-body ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .article-body ul li { margin-bottom: .5rem; list-style: disc; color: #374151; }
+  .article-body h3 { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 .75rem; color: var(--navy); }
+  .article-img-full { width: 100%; border-radius: var(--r-sm); margin: 1.5rem 0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .article-actions { display: flex; gap: .75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .btn-back { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.25rem; border-radius: 50px; font-size: .875rem; font-weight: 600; font-family: inherit; border: 1.5px solid var(--border); background: #fff; color: var(--text); cursor: pointer; transition: all .2s; }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-share { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.25rem; border-radius: 50px; font-size: .875rem; font-weight: 600; font-family: inherit; border: none; background: var(--navy); color: #fff; cursor: pointer; transition: all .2s; }
+  .btn-share:hover { background: var(--navy-3); }
+  .btn-line { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.25rem; border-radius: 50px; font-size: .875rem; font-weight: 600; font-family: inherit; border: none; background: #06C755; color: #fff; cursor: pointer; transition: all .2s; }
+  .btn-line:hover { background: #05a647; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .sidebar-card { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
+  .sidebar-card h4 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 2px solid var(--border); }
+  .sidebar-news-item { display: flex; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--border); transition: background .15s; cursor: pointer; }
+  .sidebar-news-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .sidebar-news-item:hover { background: rgba(47,111,237,0.03); }
+  .sidebar-news-item .sni-num { font-weight: 800; color: var(--border); font-size: 1.25rem; min-width: 28px; }
+  .sidebar-news-item h5 { font-size: .825rem; font-weight: 600; line-height: 1.5; margin-bottom: .25rem; }
+  .sidebar-news-item span { font-size: .75rem; color: var(--text-muted); }
+  .sidebar-contact { display: flex; flex-direction: column; gap: .75rem; }
+  .sidebar-contact-row { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+  .sidebar-contact-row a { color: var(--primary-light); font-weight: 600; }
+
+  /* NOT FOUND */
+  .not-found { text-align: center; padding: 4rem 2rem; }
+  .not-found h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .not-found p { color: var(--muted); margin-bottom: 2rem; }
+
+  @media(max-width:900px) { .article-layout { grid-template-columns: 1fr; } }
+  @media(max-width:600px) { .article-content { padding: 1.25rem; } .article-title { font-size: 1.2rem; } }
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg class="icon-sprite">
+  <symbol id="i-emblem" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 8H2Z"/><rect x="4" y="9" width="2.4" height="9"/><rect x="10.8" y="9" width="2.4" height="9"/><rect x="17.6" y="9" width="2.4" height="9"/><rect x="2" y="19" width="20" height="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="20" y1="20" x2="15.8" y2="15.8"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="6"/><path d="M8 17v3l4-3"/></symbol>
+  <symbol id="i-user-lock" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 19c0-3.4 3-5.3 7-5.3s7 1.9 7 5.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 8.5 12 15l7-6.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2C9.5 20 4 14.5 4 7a2 2 0 0 1 1-3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/><path d="M14 8h-1.5C11.7 8 11 8.6 11 9.7V11h3l-.4 3H11v6H8v-6H6v-3h2V9.5C8 7.1 9.4 5.6 11.7 5.6H14Z" fill="#fff"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</svg>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <div class="utility-date"><svg class="icon"><use href="#i-calendar"/></svg> <span id="utilDate"></span></div>
+    <div class="utility-right">
+      <div class="lang-switch"><a class="active" href="#">TH</a><span>/</span><a href="#">EN</a></div>
+      <div class="social-mini">
+        <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
+        <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" aria-label="LINE"><svg class="icon"><use href="#i-line"/></svg></a>
+        <a href="contact.html" aria-label="อีเมล"><svg class="icon"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-badge">
+        <img src="images/logo-coop.png" alt="ตราสหกรณ์" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <svg class="icon" style="display:none"><use href="#i-emblem"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="line1">สหกรณ์ออมทรัพย์</div>
+        <div class="line2">องค์การขนส่งมวลชนกรุงเทพ จำกัด</div>
+      </div>
+      <div class="brand-num">05</div>
+    </a>
+    <div class="top-actions">
+      <div class="search-bar">
+        <input type="text" placeholder="ค้นหาข้อมูล..." id="searchInput" onkeydown="if(event.key==='Enter')doSearch()"/>
+        <button type="button" aria-label="ค้นหา" onclick="doSearch()"><svg class="icon"><use href="#i-search"/></svg></button>
+      </div>
+      <a class="line-btn" href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">
+        <span class="line-dot"><svg class="icon"><use href="#i-line"/></svg></span>
+        LINE OA
+      </a>
+      <a class="login-btn" href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-user-lock"/></svg>
+        เข้าสู่ระบบสมาชิก
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-link" href="index.html">หน้าแรก</a>
+    <a class="nav-link" href="contact.html">เกี่ยวกับสหกรณ์ <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="contact.html#executives">ทำเนียบผู้บริหาร <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="services.html">บริการสมาชิก <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="services.html#welfare">สวัสดิการสมาชิก <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link active" href="news.html">ข่าวประชาสัมพันธ์ <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">ระบบสมาชิก</a>
+    <a class="nav-link last" href="contact.html">ติดต่อเรา</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="t-pill">ล่าสุด</span>
+    <div class="ticker-track"><div class="ticker-text">
+      🆕 ข่าวประชาสัมพันธ์ มิถุนายน 2569 →&nbsp;&nbsp;|&nbsp;&nbsp;
+      🏖️ สรุปกิจกรรมทัศนศึกษา ซานโตรินี่ หัวหิน เขาเต่า&nbsp;&nbsp;|&nbsp;&nbsp;
+      💰 ดอกเบี้ยเงินกู้สามัญ 11% ต่อปี&nbsp;&nbsp;|&nbsp;&nbsp;
+      📌 เปิดรับสมาชิกใหม่ 2569&nbsp;&nbsp;|&nbsp;&nbsp;
+      🎓 ทุนการศึกษาบุตรสมาชิกเปิดรับสมัครแล้ว&nbsp;&nbsp;|&nbsp;&nbsp;
+      🆕 ข่าวประชาสัมพันธ์ มิถุนายน 2569 →&nbsp;&nbsp;|&nbsp;&nbsp;
+      🏖️ สรุปกิจกรรมทัศนศึกษา ซานโตรินี่ หัวหิน เขาเต่า&nbsp;&nbsp;|&nbsp;&nbsp;
+      💰 ดอกเบี้ยเงินกู้สามัญ 11% ต่อปี&nbsp;&nbsp;|&nbsp;&nbsp;
+    </div></div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1 id="heroTitle">ข่าวประชาสัมพันธ์</h1>
+    <p id="heroDesc">ข่าวสารประกาศ และความเคลื่อนไหวของสหกรณ์</p>
+    <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <a href="news.html">ข่าวประชาสัมพันธ์</a> › <span id="heroCrumb">รายละเอียดข่าว</span></div>
+  </div>
+</div>
+
+<!-- ARTICLE CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="article-layout">
+      <div id="articleArea"></div>
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h4>ข่าวอื่นๆ</h4>
+          <div id="sidebarNews"></div>
+        </div>
+        <div class="sidebar-card">
+          <h4>ติดต่อสอบถาม</h4>
+          <div class="sidebar-contact">
+            <div class="sidebar-contact-row">📞 <a href="tel:021976690">02-197-6690</a></div>
+            <div class="sidebar-contact-row">💬 <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">LINE: @bmta05</a></div>
+            <div class="sidebar-contact-row">🌐 <a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">bmta05.thaicoop.org</a></div>
+            <div class="sidebar-contact-row">🕘 จ–ศ 08:30–16:00 น.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="brand-badge" style="background:#fff;padding:2px"><img src="images/logo-coop.png" alt="logo" style="object-fit:contain"></div>
+        <div class="name">สหกรณ์ออมทรัพย์<br>องค์การขนส่งมวลชนกรุงเทพ จำกัด 05</div>
+      </div>
+      <div class="footer-addr">สำนักงานใหญ่<br>99/55 ถ. บางกรวย-ไทรน้อย<br>ต. บางรักพัฒนา อ. บางบัวทอง นนทบุรี 11110</div>
+    </div>
+    <div>
+      <h4>เมนูลัด</h4>
+      <ul>
+        <li><a href="contact.html">เกี่ยวกับสหกรณ์</a></li>
+        <li><a href="services.html">บริการสมาชิก</a></li>
+        <li><a href="services.html">สวัสดิการสมาชิก</a></li>
+        <li><a href="news.html">ข่าวประชาสัมพันธ์</a></li>
+        <li><a href="contact.html">ทำเนียบผู้บริหาร</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>บริการสมาชิก</h4>
+      <ul>
+        <li><a href="services.html">เงินกู้</a></li>
+        <li><a href="regulations.html">อัตราดอกเบี้ย</a></li>
+        <li><a href="regulations.html">ดาวน์โหลดแบบฟอร์ม</a></li>
+        <li><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">ระบบสมาชิก</a></li>
+        <li><a href="contact.html">ติดต่อเจ้าหน้าที่</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อเรา</h4>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><a href="tel:021976690">02-197-6690</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-globe"/></svg><span><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">bmta05.thaicoop.org</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-line"/></svg><span><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">@bmta05</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-pin"/></svg><span>จ–ศ 08:30–16:00 น.</span></div>
+    </div>
+    <div class="footer-line-box">
+      <div class="qr"><img src="images/qr-05.jpg" alt="QR Code LINE @BMTA05"></div>
+      <div class="label"><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">LINE OA<br>สหกรณ์ 05</a></div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>© 2569 สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด — สงวนลิขสิทธิ์</div>
+    <div>จำนวนผู้เข้าชมเว็บไซต์ : 12,568</div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-wrap">
+  <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" class="fab-btn fab-line" aria-label="LINE OA @BMTA05">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="20" fill="#06C755"/><path d="M20 8C13.37 8 8 12.48 8 17.98c0 4.96 4.4 9.12 10.35 9.9.4.09.95.27 1.09.62.13.32.08.82.04 1.14l-.18 1.06c-.05.32-.25 1.27 1.11.69 1.36-.58 7.35-4.33 10.03-7.41C32.28 21.8 33 19.96 33 18c0-5.52-5.8-10-13-10z" fill="#fff"/></svg>
+  </a>
+  <button class="fab-btn fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับด้านบน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:#fff"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<script>
+var articles = {
+  "jun-69": {
+    cat: "ประชาสัมพันธ์",
+    title: "ประชาสัมพันธ์ มิถุนายน 2569",
+    date: "16 มิ.ย. 2569",
+    author: "ฝ่ายประชาสัมพันธ์",
+    img: "images/news-jun-69.png",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ขอแจ้งข่าวประชาสัมพันธ์ประจำเดือนมิถุนายน 2569 ให้สมาชิกทุกท่านทราบ</p>" +
+      "<h3>ข่าวสำคัญประจำเดือน</h3>" +
+      "<ul><li>อัตราดอกเบี้ยเงินกู้สามัญ ฉุกเฉิน และพิเศษ คงอยู่ที่ 11% ต่อปี</li>" +
+      "<li>เงินกู้ปรับโครงสร้างหนี้ อัตราดอกเบี้ย 9% ต่อปี</li>" +
+      "<li>เปิดรับสมัครทุนการศึกษาบุตรสมาชิก ประจำปีการศึกษา 2569</li>" +
+      "<li>ที่พักรับรองสมาชิก ซานโตรินี่ เขาเต่า เปิดรับจองตลอดปี</li></ul>" +
+      "<p>สมาชิกสามารถติดตามรายละเอียดเพิ่มเติมได้ที่สำนักงานสหกรณ์ หรือ LINE OA: @bmta05</p>"
+  },
+  "may-69": {
+    cat: "ประชาสัมพันธ์",
+    title: "ประชาสัมพันธ์ พฤษภาคม 2569",
+    date: "1 พ.ค. 2569",
+    author: "ฝ่ายประชาสัมพันธ์",
+    img: "images/news-may-69.png",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ขอแจ้งข่าวประชาสัมพันธ์ประจำเดือนพฤษภาคม 2569 ให้สมาชิกทุกท่านทราบ</p>" +
+      "<h3>ข่าวสำคัญประจำเดือน</h3>" +
+      "<ul><li>สรุปผลการดำเนินงานประจำไตรมาส 1/2569</li>" +
+      "<li>ประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก</li>" +
+      "<li>กิจกรรมทัศนศึกษา ซานโตรินี่ หัวหิน เขาเต่า ได้รับการตอบรับอย่างดี</li>" +
+      "<li>ช่องทางการติดต่อสหกรณ์อัปเดตล่าสุด</li></ul>" +
+      "<p>ติดตามรายละเอียดเพิ่มเติมได้ที่สำนักงานสหกรณ์ โทร. 02-197-6690 หรือ LINE OA: @bmta05</p>"
+  },
+  "contact-channels": {
+    cat: "ข่าวสารสหกรณ์",
+    title: "ช่องทางการติดต่อสหกรณ์ออมทรัพย์ ขสมก.",
+    date: "7 พ.ค. 2569",
+    author: "ฝ่ายประชาสัมพันธ์",
+    img: "images/contact-channels.png",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ขอแจ้งช่องทางการติดต่อสำหรับสมาชิกทุกท่าน</p>" +
+      "<h3>ช่องทางการติดต่อ</h3>" +
+      "<ul><li><strong>โทรศัพท์:</strong> 02-197-6690</li>" +
+      "<li><strong>LINE OA:</strong> @bmta05</li>" +
+      "<li><strong>เว็บไซต์:</strong> bmta05.thaicoop.org</li>" +
+      "<li><strong>Facebook:</strong> สหกรณ์ออมทรัพย์ ขสมก. 05</li></ul>" +
+      "<h3>เวลาทำการ</h3>" +
+      "<p>วันจันทร์ – วันศุกร์ เวลา 08:30 – 16:00 น. (ยกเว้นวันหยุดราชการ)</p>" +
+      "<h3>ที่อยู่สำนักงาน</h3>" +
+      "<p>99/55 ถ. บางกรวย-ไทรน้อย ต. บางรักพัฒนา อ. บางบัวทอง นนทบุรี 11110</p>" +
+      ""
+  },
+  "scholarship": {
+    cat: "สวัสดิการ",
+    title: "รายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิก",
+    date: "4 มี.ค. 2569",
+    author: "ฝ่ายสวัสดิการ",
+    emoji: "🎓",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ขอประกาศรายชื่อผู้ได้รับทุนการศึกษาบุตรสมาชิกประจำปี 2569</p>" +
+      "<h3>ประเภททุนการศึกษา</h3>" +
+      "<ul><li><strong>ทุนระดับอนุบาล – ประถมศึกษา:</strong> ทุนละ 2,000 บาท</li>" +
+      "<li><strong>ทุนระดับมัธยมศึกษาตอนต้น:</strong> ทุนละ 3,000 บาท</li>" +
+      "<li><strong>ทุนระดับมัธยมศึกษาตอนปลาย / ปวช.:</strong> ทุนละ 4,000 บาท</li>" +
+      "<li><strong>ทุนระดับอุดมศึกษา / ปวส.:</strong> ทุนละ 5,000 บาท</li></ul>" +
+      "<h3>คุณสมบัติผู้รับทุน</h3>" +
+      "<ul><li>เป็นบุตรสมาชิกสหกรณ์ออมทรัพย์ ขสมก. 05</li>" +
+      "<li>กำลังศึกษาอยู่ในสถานศึกษาที่ทางราชการรับรอง</li>" +
+      "<li>มีความประพฤติเรียบร้อย</li></ul>" +
+      "<p>สมาชิกที่มีรายชื่อสามารถติดต่อรับทุนได้ที่สำนักงานสหกรณ์ โทร. 02-197-6690</p>"
+  },
+  "apr-69": {
+    cat: "ประชาสัมพันธ์",
+    title: "ประชาสัมพันธ์ เมษายน 2569",
+    date: "20 เม.ย. 2569",
+    author: "ฝ่ายประชาสัมพันธ์",
+    img: "images/cover-pr.png",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ขอแจ้งข่าวประชาสัมพันธ์ประจำเดือนเมษายน 2569</p>" +
+      "<h3>ข่าวสำคัญประจำเดือน</h3>" +
+      "<ul><li>สรุปผลการประชุมคณะกรรมการ ครั้งที่ 4/2569</li>" +
+      "<li>โครงการเงินกู้สามัญพิเศษ อัตราดอกเบี้ย 11% ต่อปี</li>" +
+      "<li>เปิดรับสมัครทัศนศึกษา ซานโตรินี่ หัวหิน เขาเต่า</li>" +
+      "<li>อัปเดตช่องทางการติดต่อสหกรณ์</li></ul>" +
+      "<p>ติดตามรายละเอียดเพิ่มเติมได้ที่สำนักงานสหกรณ์ หรือ LINE OA: @bmta05</p>" +
+      ""
+  },
+  "congrats": {
+    cat: "กิจกรรม",
+    title: "ร่วมแสดงความยินดีกับกรรมการสหกรณ์",
+    date: "12 พ.ย. 2568",
+    author: "ฝ่ายประชาสัมพันธ์",
+    emoji: "🤝",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ร่วมแสดงความยินดีกับคณะกรรมการสหกรณ์ในโอกาสพิเศษ</p>" +
+      "<p>คณะกรรมการดำเนินงานสหกรณ์ ชุดที่ 37 ได้รับการแต่งตั้งและเริ่มปฏิบัติหน้าที่อย่างเป็นทางการ โดยมุ่งมั่นพัฒนาสหกรณ์ให้เจริญก้าวหน้า เพื่อประโยชน์สูงสุดของสมาชิกทุกท่าน</p>" +
+      "<h3>วิสัยทัศน์คณะกรรมการชุดใหม่</h3>" +
+      "<ul><li>พัฒนาระบบบริการสมาชิกให้ทันสมัย</li>" +
+      "<li>เพิ่มสิทธิประโยชน์และสวัสดิการสมาชิก</li>" +
+      "<li>บริหารจัดการอย่างโปร่งใส ตรวจสอบได้</li></ul>"
+  },
+  "welcome-nonthaburi": {
+    cat: "กิจกรรม",
+    title: "สหกรณ์ฯ 05 ให้การต้อนรับผู้แทนสหกรณ์จังหวัดนนทบุรี",
+    date: "26 มิ.ย. 2568",
+    author: "ฝ่ายประชาสัมพันธ์",
+    emoji: "🏛️",
+    body: "<p>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด ให้การต้อนรับคณะผู้แทนสหกรณ์ออมทรัพย์จังหวัดนนทบุรีในการศึกษาดูงาน</p>" +
+      "<p>คณะกรรมการและเจ้าหน้าที่ได้นำเสนอข้อมูลการดำเนินงาน ระบบบริหารจัดการ และแนวทางการให้บริการสมาชิกอย่างมีประสิทธิภาพ</p>" +
+      "<h3>หัวข้อการศึกษาดูงาน</h3>" +
+      "<ul><li>ระบบการบริหารจัดการเงินกู้</li>" +
+      "<li>โครงสร้างการบริหารสหกรณ์</li>" +
+      "<li>ระบบสวัสดิการสมาชิก</li>" +
+      "<li>การใช้เทคโนโลยีในการให้บริการ</li></ul>"
+  },
+  "photo-gallery": {
+    cat: "กิจกรรม",
+    title: "ประมวลภาพ สานสัมพันธ์สมาชิก ครั้งที่ 4/2568",
+    date: "23 มิ.ย. 2568",
+    author: "ฝ่ายประชาสัมพันธ์",
+    emoji: "📸",
+    body: "<p>ประมวลภาพกิจกรรมสานสัมพันธ์สมาชิก ครั้งที่ 4/2568 จัดขึ้นเมื่อวันที่ 21–22 มิถุนายน 2568 เต็มไปด้วยรอยยิ้มและความสุข</p>" +
+      "<h3>กิจกรรมภายในงาน</h3>" +
+      "<ul><li>พิธีเปิดงานโดยประธานกรรมการสหกรณ์</li>" +
+      "<li>กิจกรรมสันทนาการ เกม และการแข่งขัน</li>" +
+      "<li>งานเลี้ยงสังสรรค์สมาชิก</li>" +
+      "<li>จับรางวัลพิเศษสำหรับสมาชิกที่เข้าร่วม</li></ul>" +
+      "<p>ขอขอบคุณสมาชิกทุกท่านที่เข้าร่วมกิจกรรม แล้วพบกันในกิจกรรมครั้งต่อไป!</p>"
+  },
+  "newsletter-jun-68": {
+    cat: "วารสาร",
+    title: "วารสารข่าว สหกรณ์ฯ 05 มิถุนายน 2568",
+    date: "12 มิ.ย. 2568",
+    author: "ฝ่ายประชาสัมพันธ์",
+    emoji: "📄",
+    body: "<p>วารสารข่าวประจำเดือนมิถุนายน 2568 รวมข่าวสาร กิจกรรม และประกาศสำคัญของสหกรณ์ออมทรัพย์ ขสมก. 05</p>" +
+      "<h3>เนื้อหาในฉบับ</h3>" +
+      "<ul><li>สรุปผลการดำเนินงานประจำปี 2567</li>" +
+      "<li>ประกาศผลการเลือกตั้งคณะกรรมการชุดใหม่</li>" +
+      "<li>แนะนำบริการเงินกู้และสวัสดิการสมาชิก</li>" +
+      "<li>ปฏิทินกิจกรรมสหกรณ์ครึ่งปีหลัง 2568</li>" +
+      "<li>ข่าวสารจากเครือข่ายสหกรณ์ทั่วประเทศ</li></ul>" +
+      "<p>สมาชิกสามารถรับวารสารได้ที่สำนักงานสหกรณ์ หรือติดตามผ่าน LINE OA: @bmta05</p>"
+  }
+};
+
+var articleKeys = Object.keys(articles);
+
+function getArticleId() {
+  var params = new URLSearchParams(window.location.search);
+  return params.get('id') || '';
+}
+
+function renderArticle(id) {
+  var a = articles[id];
+  if (!a) {
+    document.getElementById('articleArea').innerHTML =
+      '<div class="article-card"><div class="not-found">' +
+      '<h2>ไม่พบข่าวที่ต้องการ</h2>' +
+      '<p>ข่าวนี้อาจถูกลบหรือย้ายไปแล้ว</p>' +
+      '<a href="news.html" class="btn-back">← กลับหน้าข่าวทั้งหมด</a>' +
+      '</div></div>';
+    return;
+  }
+
+  document.title = a.title + ' — สหกรณ์ออมทรัพย์ ขสมก.';
+  document.getElementById('heroTitle').textContent = a.cat;
+  document.getElementById('heroDesc').textContent = a.title;
+  document.getElementById('heroCrumb').textContent = a.title;
+
+  var heroImg = '';
+  if (a.img) {
+    heroImg = '<div class="article-hero-img"><img src="' + a.img + '" alt="' + a.title + '"></div>';
+  } else if (a.emoji) {
+    heroImg = '<div class="article-hero-img"><span class="emoji-hero">' + a.emoji + '</span></div>';
+  }
+
+  var html =
+    '<div class="article-card">' +
+    heroImg +
+    '<div class="article-content">' +
+    '<span class="article-cat">' + a.cat + '</span>' +
+    '<h1 class="article-title">' + a.title + '</h1>' +
+    '<div class="article-meta">' +
+    '<div class="article-meta-item">📅 ' + a.date + '</div>' +
+    '<div class="article-meta-item">✍️ ' + a.author + '</div>' +
+    '<div class="article-meta-item">🏢 สหกรณ์ออมทรัพย์ ขสมก. 05</div>' +
+    '</div>' +
+    '<div class="article-body">' + a.body + '</div>' +
+    '<div class="article-actions">' +
+    '<a href="news.html" class="btn-back">← กลับหน้าข่าวทั้งหมด</a>' +
+    '<button class="btn-share" onclick="shareArticle()">📤 แชร์ข่าว</button>' +
+    '<a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" class="btn-line">💬 สอบถามผ่าน LINE</a>' +
+    '</div>' +
+    '</div></div>';
+
+  document.getElementById('articleArea').innerHTML = html;
+}
+
+function renderSidebar(currentId) {
+  var html = '';
+  var count = 0;
+  for (var i = 0; i < articleKeys.length; i++) {
+    var key = articleKeys[i];
+    if (key === currentId) continue;
+    if (count >= 5) break;
+    count++;
+    var a = articles[key];
+    html += '<a href="news-detail.html?id=' + key + '" class="sidebar-news-item">' +
+      '<span class="sni-num">0' + count + '</span>' +
+      '<div><h5>' + a.title + '</h5><span>📅 ' + a.date + '</span></div></a>';
+  }
+  document.getElementById('sidebarNews').innerHTML = html;
+}
+
+function shareArticle() {
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: window.location.href });
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert('คัดลอกลิงก์แล้ว!');
+  }
+}
+
+function doSearch() {
+  var q = document.getElementById('searchInput').value.trim();
+  if (q) window.location.href = 'news.html';
+}
+
+(function() {
+  var d = new Date();
+  var days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  var months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  var el = document.getElementById('utilDate');
+  if (el) el.textContent = 'วัน' + days[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + (d.getFullYear() + 543);
+
+  var id = getArticleId();
+  renderArticle(id);
+  renderSidebar(id);
+
+  var btn = document.getElementById('fabTop');
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
