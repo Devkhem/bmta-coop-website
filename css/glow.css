@@ -1,0 +1,154 @@
+/* ============================================================
+   CYBER GLOW SYSTEM
+   Multi-layer neon glow — gold brand + cyan cyber accent
+   ============================================================ */
+
+:root {
+  --glow-gold:   #f4b740;
+  --glow-cyan:   rgba(0,229,255,0.12);
+  --glow-trans:  all 0.28s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+/* ── WELFARE / SERVICE ICON TILES (panel-item) ─────────────
+   Dark navy background — full neon glow treatment            */
+.panel-item {
+  transition: var(--glow-trans);
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+.panel-item:hover {
+  background: rgba(244,183,64,0.07) !important;
+  border-color: rgba(244,183,64,0.5) !important;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 2px #f4b740,
+    0 0 10px rgba(244,183,64,0.65),
+    0 0 26px rgba(244,183,64,0.35),
+    0 0 55px rgba(244,183,64,0.15),
+    0 0 100px var(--glow-cyan);
+}
+.panel-item:hover .icon-wrap {
+  background: rgba(244,183,64,0.14) !important;
+  box-shadow:
+    0 0 0 1px rgba(244,183,64,0.8),
+    0 0 10px rgba(244,183,64,0.7),
+    0 0 22px rgba(244,183,64,0.4),
+    0 0 40px rgba(244,183,64,0.15);
+  color: var(--glow-gold) !important;
+}
+
+/* ── SVC IMG CARDS (loan/service regulation icons) ──────────
+   Works on both light and dark backgrounds                   */
+.svc-img-card {
+  transition: var(--glow-trans);
+}
+.svc-img-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--glow-gold) !important;
+  box-shadow:
+    0 0 0 2px rgba(244,183,64,0.75),
+    0 0 12px rgba(244,183,64,0.6),
+    0 0 30px rgba(244,183,64,0.3),
+    0 0 65px rgba(244,183,64,0.12),
+    0 0 100px var(--glow-cyan),
+    0 10px 30px rgba(12,44,84,0.15) !important;
+}
+.svc-img-card:hover .svc-img-icon {
+  filter: drop-shadow(0 0 5px rgba(244,183,64,0.95))
+          drop-shadow(0 0 14px rgba(244,183,64,0.55));
+  transition: filter 0.28s ease;
+}
+
+/* ── VIDEO CARD ─────────────────────────────────────────────*/
+.video-card:hover {
+  background: rgba(244,183,64,0.07) !important;
+  border-color: rgba(244,183,64,0.7) !important;
+  box-shadow:
+    0 0 0 1px rgba(244,183,64,0.55),
+    0 0 12px rgba(244,183,64,0.5),
+    0 0 30px rgba(244,183,64,0.22),
+    0 0 60px rgba(244,183,64,0.08),
+    0 0 90px var(--glow-cyan) !important;
+}
+.video-card:hover .video-card-icon {
+  box-shadow:
+    0 0 0 2px rgba(244,183,64,0.6),
+    0 0 14px rgba(244,183,64,0.65),
+    0 0 28px rgba(244,183,64,0.3);
+}
+.video-card:hover .video-card-arr {
+  color: var(--glow-gold) !important;
+  filter: drop-shadow(0 0 4px rgba(244,183,64,0.8));
+}
+
+/* ── NEWS CARDS ─────────────────────────────────────────────*/
+.news-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(244,183,64,0.55) !important;
+  box-shadow:
+    0 0 0 1px rgba(244,183,64,0.45),
+    0 0 14px rgba(244,183,64,0.32),
+    0 0 35px rgba(244,183,64,0.14),
+    0 0 70px rgba(244,183,64,0.06),
+    0 8px 24px rgba(12,44,84,0.1) !important;
+}
+
+/* ── SERVICE DETAIL CARDS ───────────────────────────────────*/
+.service-detail-card {
+  transition: var(--glow-trans);
+}
+.service-detail-card:hover {
+  box-shadow:
+    0 0 0 2px rgba(244,183,64,0.55),
+    0 0 18px rgba(244,183,64,0.35),
+    0 0 45px rgba(244,183,64,0.15),
+    0 0 80px rgba(244,183,64,0.06),
+    0 6px 20px rgba(12,44,84,0.12) !important;
+}
+
+/* ── BACK / NAV BUTTONS ─────────────────────────────────────*/
+.back-btn {
+  transition: var(--glow-trans);
+}
+.back-btn:hover {
+  background: rgba(244,183,64,0.1) !important;
+  border-color: rgba(244,183,64,0.55) !important;
+  color: var(--glow-gold) !important;
+  box-shadow:
+    0 0 8px rgba(244,183,64,0.45),
+    0 0 20px rgba(244,183,64,0.18);
+}
+
+/* ── SLIDESHOW ARROWS ───────────────────────────────────────*/
+.arrow:hover {
+  background: rgba(244,183,64,0.1) !important;
+  border-color: rgba(244,183,64,0.5) !important;
+  color: var(--glow-gold) !important;
+  box-shadow:
+    0 0 10px rgba(244,183,64,0.5),
+    0 0 24px rgba(244,183,64,0.22);
+}
+
+/* ── DOTS (slideshow) ───────────────────────────────────────*/
+.dot.active {
+  box-shadow: 0 0 7px var(--glow-gold), 0 0 16px rgba(244,183,64,0.5);
+}
+.dot:hover:not(.active) {
+  background: rgba(244,183,64,0.6) !important;
+  box-shadow: 0 0 6px rgba(244,183,64,0.6), 0 0 14px rgba(244,183,64,0.3);
+  transform: scale(1.35);
+}
+
+/* ── ACCESSIBILITY — skip glow animation if reduced-motion ──*/
+@media (prefers-reduced-motion: reduce) {
+  .panel-item, .svc-img-card, .video-card,
+  .news-card, .service-detail-card, .back-btn,
+  .arrow, .dot {
+    transition: box-shadow 0.12s ease, border-color 0.12s ease !important;
+  }
+  .panel-item:hover,
+  .svc-img-card:hover,
+  .news-card:hover {
+    transform: none !important;
+  }
+}
