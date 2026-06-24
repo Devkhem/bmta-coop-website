@@ -185,8 +185,17 @@
   .video-label { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 50px; width: fit-content; }
   .video-section-title { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.5; }
   .video-section-sub { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
-  .video-wrap { position: relative; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
-  .video-wrap video { width: 100%; display: block; max-height: 480px; object-fit: contain; background: #000; }
+  .video-card { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px 20px; cursor:pointer; transition:all .2s; text-decoration:none; }
+  .video-card:hover { background:rgba(255,255,255,0.14); border-color:var(--gold); }
+  .video-card-icon { width:48px; height:48px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--navy); }
+  .video-card-title { font-size:15px; font-weight:600; color:#fff; line-height:1.4; }
+  .video-card-sub { font-size:12px; color:rgba(255,255,255,0.5); margin-top:3px; }
+  .video-card-arr { margin-left:auto; color:rgba(255,255,255,0.35); flex-shrink:0; }
+  .video-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.88); align-items:center; justify-content:center; padding:20px; }
+  .video-modal.open { display:flex; }
+  .video-modal-box { position:relative; width:100%; max-width:760px; background:#000; border-radius:12px; overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,0.6); }
+  .video-modal-box video { width:100%; display:block; max-height:80vh; }
+  .video-modal-close { position:absolute; top:10px; right:10px; z-index:10; background:rgba(0,0,0,0.55); border:none; color:#fff; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
 
   .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 16px; }
   .section-header h2 { font-size: 18px; font-weight: 700; color: var(--navy); position: relative; padding-left: 12px; line-height: 1.7; }
@@ -999,10 +1008,17 @@
       <div class="video-section-title">บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05</div>
       <div class="video-section-sub">กฎระเบียบและข้อมูลการให้บริการสมาชิก</div>
     </div>
-    <div class="video-wrap">
-      <video controls preload="metadata">
-        <source src="videos/finance-guide.mp4" type="video/mp4" />
-      </video>
+    <div class="video-card" onclick="openVideoModal()">
+      <div class="video-card-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div>
+        <div class="video-card-title">บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05</div>
+        <div class="video-card-sub">กดเพื่อดูวิดีโอ • กฎระเบียบและข้อมูลการให้บริการสมาชิก</div>
+      </div>
+      <div class="video-card-arr">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
     </div>
   </div>
 </section>
@@ -1519,7 +1535,31 @@ function closeRegImg() {
   var m = document.getElementById('regModal');
   if (m) { m.style.display = 'none'; document.body.style.overflow = ''; }
 }
+function openVideoModal() {
+  document.getElementById('videoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalVideo').play();
+}
+function closeVideoModal(e) {
+  if (!e || e.target === document.getElementById('videoModal') || e.target.classList.contains('video-modal-close')) {
+    document.getElementById('videoModal').classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('modalVideo').pause();
+    document.getElementById('modalVideo').currentTime = 0;
+  }
+}
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVideoModal(); });
 </script>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal" class="video-modal" onclick="closeVideoModal(event)">
+  <div class="video-modal-box">
+    <button class="video-modal-close" onclick="closeVideoModal(event)" aria-label="ปิด">✕</button>
+    <video id="modalVideo" controls>
+      <source src="videos/finance-guide.mp4" type="video/mp4" />
+    </video>
+  </div>
+</div>
 
 </body>
 </html>
