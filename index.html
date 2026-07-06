@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.5" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด 05</title>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -36,7 +36,6 @@
     --shadow:  0 10px 34px rgba(15,40,80,0.10);
   }
 
-  html { zoom: 1.5; }
   html, body {
     font-family: 'Prompt', -apple-system, sans-serif;
     background: var(--bg);
@@ -566,18 +565,43 @@
   }
   @media (max-width: 640px) {
     .utility-bar { display: none; }
-    .top-header-inner { flex-wrap: wrap; }
+    .top-header-inner { flex-wrap: wrap; gap: 10px; padding: 8px 16px; }
     .search-bar { display: none; }
+    .brand-num { font-size: 22px; }
+    .line-btn { display: none; }
     .hero-media { display: none; }
-    .hero-inner h1 { font-size: 24px; }
-    .quick-actions { grid-template-columns: repeat(2, 1fr); margin-top: -30px; }
-    .qa-item { border-right: none !important; border-bottom: 1px solid var(--border); border-top: none !important; }
+    .hero-inner { padding: 28px 16px 60px; }
+    .hero-inner h1 { font-size: 22px; }
+    .hero-inner p { font-size: 12px; }
+    .hero-actions-row { flex-direction: column; }
+    .btn-wide { min-width: unset; width: 100%; }
+    .quick-actions { grid-template-columns: repeat(4, 1fr); margin-top: -24px; }
+    .qa-item { border-right: none !important; border-bottom: 1px solid var(--border); border-top: none !important; font-size: 10px; padding: 12px 4px 10px; }
+    .qa-item:nth-child(4n) { border-right: none; }
+    .qa-item:nth-child(odd) { border-right: 1px solid var(--border) !important; }
     .news-pane.active { grid-template-columns: 1fr; }
     .panel-grid { grid-template-columns: repeat(2, 1fr); }
     .board-grid { grid-template-columns: repeat(2, 1fr); }
     .footer-grid { grid-template-columns: 1fr; }
     .ql-title { display: none; }
+    .section { padding-top: 28px; }
+    .container { padding: 0 14px; }
+    .section-header h2 { font-size: 16px; }
+    .promo { margin-top: 24px; }
+    .promo-gallery { grid-template-columns: repeat(3, 1fr); grid-template-rows: 90px; }
+    .video-section { padding: 20px 0; }
+    .news-title { font-size: 12px; min-height: 36px; }
+    .footer { padding-top: 24px; }
+    .footer-grid { gap: 16px; padding-bottom: 16px; }
   }
+  @media (max-width: 400px) {
+    .quick-actions { grid-template-columns: repeat(4, 1fr); }
+    .qa-item { font-size: 9px; padding: 10px 2px 8px; }
+    .qa-item .icon { width: 18px; height: 18px; }
+    .hero-inner h1 { font-size: 19px; }
+  }
+  .update-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#e0453c; margin-left:5px; vertical-align:middle; animation:pdot 2s ease-in-out infinite; }
+  @keyframes pdot { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.5); opacity:.7; } }
 </style>
 <link rel="stylesheet" href="css/glow.css">
 </head>
@@ -748,7 +772,7 @@
         <svg class="icon" style="display:none"><use href="#i-emblem"/></svg>
       </div>
       <div>
-        <div class="title">ข่าวสารและโปรโมชั่น</div>
+        <div class="title">ข่าวสารและโปรโมชั่น <span id="splashUpdateBadge" style="display:none;font-size:9px;font-weight:700;background:#e0453c;color:#fff;padding:2px 8px;border-radius:50px;vertical-align:middle;margin-left:4px;animation:pdot 2s ease-in-out infinite">อัพเดท</span></div>
         <div class="sub">สหกรณ์ออมทรัพย์ ขสมก. 05</div>
       </div>
     </div>
@@ -902,7 +926,6 @@
       <div class="social-mini">
         <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
         <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" aria-label="LINE"><svg class="icon"><use href="#i-line"/></svg></a>
-        <a href="contact.html" aria-label="อีเมล"><svg class="icon"><use href="#i-mail"/></svg></a>
       </div>
     </div>
   </div>
@@ -949,6 +972,7 @@
     <a class="nav-link" href="services.html#welfare">สวัสดิการสมาชิก <svg class="icon"><use href="#i-chevron"/></svg></a>
     <a class="nav-link" href="news.html">ข่าวประชาสัมพันธ์ <svg class="icon"><use href="#i-chevron"/></svg></a>
     <a class="nav-link" href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">ระบบสมาชิก</a>
+    <a class="nav-link" href="game.html">🎮 มินิเกม</a>
     <a class="nav-link last" href="contact.html">ติดต่อเรา</a>
   </div>
 </nav>
@@ -994,7 +1018,7 @@
     <a class="qa-item" href="javascript:void(0)" onclick="openRegImg('images/reg-interest.png','อัตราดอกเบี้ย')"><svg class="icon"><use href="#i-percent"/></svg><span>อัตราดอกเบี้ย</span></a>
     <a class="qa-item" href="javascript:void(0)" onclick="openRegImg('images/reg-guarantee.png','สวัสดิการสมาชิก')"><svg class="icon"><use href="#i-gift"/></svg><span>สวัสดิการ<br>สมาชิก</span></a>
     <a class="qa-item" href="javascript:void(0)" onclick="openRegImg('images/reg-shares.png','ระเบียบหุ้น')"><svg class="icon"><use href="#i-download"/></svg><span>ดาวน์โหลด<br>แบบฟอร์ม</span></a>
-    <a class="qa-item" href="contact.html"><svg class="icon"><use href="#i-headset"/></svg><span>ติดต่อ<br>เจ้าหน้าที่</span></a>
+    <a class="qa-item" href="game.html"><svg class="icon" viewBox="0 0 24 24"><path d="M6 11h4m-2-2v4m7-2h.01M17 9h.01M5 5h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg><span>มินิเกม<br>FIN</span></a>
   </div>
 </section>
 
@@ -1286,11 +1310,11 @@
   <div class="board-grid">
     <div class="board-card highlight">
       <img src="images/board-somchai.png" alt="นายสมชาย วิเชียรศรี" loading="lazy">
-      <div class="board-overlay"><div class="role">ผู้จัดการ</div><div class="name">นายสมชาย<br>วิเชียรศรี</div></div>
+      <div class="board-overlay"><div class="role">ประธาน</div><div class="name">นายสมชาย<br>วิเชียรศรี</div></div>
     </div>
     <div class="board-card">
-      <img src="images/board-prakat.png" alt="นายประกาศ วงษ์เจริญ" loading="lazy">
-      <div class="board-overlay"><div class="role">ผู้จัดการสาขา</div><div class="name">นายประกาศ<br>วงษ์เจริญ</div></div>
+      <img src="images/board-chatkaew.jpg" alt="พันตรี ดร.ฉัตรแก้ว โพธิ์ทองนาค" loading="lazy">
+      <div class="board-overlay"><div class="role">รองประธาน</div><div class="name">พันตรี ดร.ฉัตรแก้ว<br>โพธิ์ทองนาค</div></div>
     </div>
   </div>
 </section>
@@ -1348,7 +1372,10 @@
 
     <div>
       <h4>ติดต่อเรา</h4>
-      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><a href="tel:021976690">02-197-6690</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขารังสิต</strong><br><a href="tel:029590774">02-959-0774</a> / Fax. 02-959-1624</span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาบางบัวทอง</strong><br><a href="tel:021976690">02-197-6690-6</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาสวนสยาม</strong><br><a href="tel:029199292">02-919-9292</a> / Fax. 02-919-9282</span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาพระราม 2</strong><br><a href="tel:028958088">02-895-8088</a> / Fax. 02-295-8089</span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-globe"/></svg><span><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">bmta05.thaicoop.org</a></span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-line"/></svg><span><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">@bmta05</a></span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-pin"/></svg><span>จ–ศ 08:30–16:00 น.</span></div>
@@ -1550,6 +1577,84 @@ function closeVideoModal(e) {
   }
 }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVideoModal(); });
+
+// === LIVE NEWS UPDATE CHECK (Firestore) ===
+(function() {
+  var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+
+  function showUpdateBadges() {
+    document.querySelectorAll('a.nav-link[href="news.html"]').forEach(function(el) {
+      if (!el.querySelector('.update-dot')) {
+        var dot = document.createElement('span');
+        dot.className = 'update-dot';
+        el.appendChild(dot);
+      }
+    });
+    var sb = document.getElementById('splashUpdateBadge');
+    if (sb) sb.style.display = 'inline-block';
+  }
+
+  // Check for unseen updates
+  fetch(BASE + '/meta/lastUpdate?key=' + API_KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(doc) {
+      if (!doc.fields) return;
+      var ts = parseInt(doc.fields.timestamp.integerValue || '0');
+      var seen = parseInt(localStorage.getItem('newsLastSeen') || '0');
+      if (ts > seen) showUpdateBadges();
+    })
+    .catch(function() {});
+
+  // Load latest news into splash news list dynamically
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'news' }],
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }],
+        limit: 5
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    var items = [];
+    results.forEach(function(item) {
+      if (item.document) items.push(item.document.fields);
+    });
+    if (items.length === 0) return;
+
+    function fv(f) { return f ? (f.stringValue || f.integerValue || '') : ''; }
+
+    // Update hero banner with latest news
+    var first = items[0];
+    var heroImg = document.querySelector('.sp-hero img');
+    var heroTitle = document.querySelector('.sp-hero-text h2');
+    if (heroImg && fv(first.image)) heroImg.src = fv(first.image);
+    if (heroTitle) heroTitle.textContent = fv(first.title);
+
+    // Replace splash news list
+    var listEl = document.querySelector('.sp-news-list');
+    if (listEl) {
+      var html = '';
+      items.forEach(function(f) {
+        var img = fv(f.image) || 'images/cover-pr.png';
+        html += '<a href="news-detail.html?id=' + fv(f.id) + '" class="sp-news-item">' +
+          '<div class="sp-news-img"><img src="' + img + '" alt="" loading="lazy"></div>' +
+          '<div class="sp-news-body">' +
+          '<span class="sp-news-tag blue">' + fv(f.category) + '</span>' +
+          '<div class="sp-news-title">' + fv(f.title) + '</div>' +
+          '<div class="sp-news-date">' + fv(f.date) + '</div>' +
+          '</div></a>';
+      });
+      listEl.innerHTML = html;
+    }
+    if (window.applyImageOverrides) window.applyImageOverrides();
+  })
+  .catch(function() {});
+})();
 </script>
 
 <!-- VIDEO MODAL -->
@@ -1562,5 +1667,28 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVide
   </div>
 </div>
 
+<script>
+(function() {
+  var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  window.applyImageOverrides = function() {
+  fetch(BASE + '/siteImages?key=' + API_KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      (data.documents || []).forEach(function(doc) {
+        var f = doc.fields;
+        if (!f || !f.originalPath || !f.url) return;
+        var path = f.originalPath.stringValue;
+        var url = f.url.stringValue;
+        document.querySelectorAll('img[src="' + path + '"]').forEach(function(img) {
+          img.src = url;
+        });
+      });
+    })
+    .catch(function() {});
+  };
+  window.applyImageOverrides();
+})();
+</script>
 </body>
 </html>

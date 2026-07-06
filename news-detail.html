@@ -395,6 +395,10 @@
 </div>
 
 <script>
+var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+var PROJECT = 'bmta-coop-05';
+var BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
+
 var articles = {
   "jun-69": {
     cat: "ประชาสัมพันธ์",
@@ -616,6 +620,83 @@ function doSearch() {
   if (q) window.location.href = 'news.html';
 }
 
+function fV(field) { return field ? (field.stringValue || field.integerValue || '') : ''; }
+
+function loadFromDB(id) {
+  fetch(BASE + '/news/' + id + '?key=' + API_KEY)
+  .then(function(r) { if (!r.ok) throw new Error('not found'); return r.json(); })
+  .then(function(doc) {
+    var f = doc.fields;
+    var a = {
+      cat: fV(f.category),
+      title: fV(f.title),
+      date: fV(f.date),
+      author: fV(f.author) || 'ฝ่ายประชาสัมพันธ์',
+      img: fV(f.image),
+      body: fV(f.content)
+    };
+    document.title = a.title + ' — สหกรณ์ออมทรัพย์ ขสมก.';
+    document.getElementById('heroTitle').textContent = a.cat;
+    document.getElementById('heroDesc').textContent = a.title;
+    document.getElementById('heroCrumb').textContent = a.title;
+
+    var heroImg = a.img ? '<div class="article-hero-img"><img src="' + a.img + '" alt="' + a.title + '"></div>' : '';
+
+    document.getElementById('articleArea').innerHTML =
+      '<div class="article-card">' + heroImg +
+      '<div class="article-content">' +
+      '<span class="article-cat">' + a.cat + '</span>' +
+      '<h1 class="article-title">' + a.title + '</h1>' +
+      '<div class="article-meta">' +
+      '<div class="article-meta-item">📅 ' + a.date + '</div>' +
+      '<div class="article-meta-item">✍️ ' + a.author + '</div>' +
+      '<div class="article-meta-item">🏢 สหกรณ์ออมทรัพย์ ขสมก. 05</div>' +
+      '</div>' +
+      '<div class="article-body">' + a.body + '</div>' +
+      '<div class="article-actions">' +
+      '<a href="news.html" class="btn-back">← กลับหน้าข่าวทั้งหมด</a>' +
+      '<button class="btn-share" onclick="shareArticle()">📤 แชร์ข่าว</button>' +
+      '<a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" class="btn-line">💬 สอบถามผ่าน LINE</a>' +
+      '</div></div></div>';
+    applyImageOverrides();
+  })
+  .catch(function() {
+    document.getElementById('articleArea').innerHTML =
+      '<div class="article-card"><div class="not-found">' +
+      '<h2>ไม่พบข่าวที่ต้องการ</h2><p>ข่าวนี้อาจถูกลบหรือย้ายไปแล้ว</p>' +
+      '<a href="news.html" class="btn-back">← กลับหน้าข่าวทั้งหมด</a></div></div>';
+  });
+
+  // Load sidebar
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'news' }],
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }],
+        limit: 6
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    var sideHtml = '', count = 0;
+    results.forEach(function(item) {
+      if (!item.document) return;
+      var f = item.document.fields;
+      var itemId = fV(f.id);
+      if (itemId === id || count >= 5) return;
+      count++;
+      sideHtml += '<a href="news-detail.html?id=' + itemId + '" class="sidebar-news-item">' +
+        '<span class="sni-num">0' + count + '</span>' +
+        '<div><h5>' + fV(f.title) + '</h5><span>📅 ' + fV(f.date) + '</span></div></a>';
+    });
+    if (sideHtml) document.getElementById('sidebarNews').innerHTML = sideHtml;
+  })
+  .catch(function() {});
+}
+
 (function() {
   var d = new Date();
   var days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -624,14 +705,47 @@ function doSearch() {
   if (el) el.textContent = 'วัน' + days[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + (d.getFullYear() + 543);
 
   var id = getArticleId();
-  renderArticle(id);
-  renderSidebar(id);
+
+  if (articles[id]) {
+    renderArticle(id);
+    renderSidebar(id);
+  } else {
+    loadFromDB(id);
+  }
 
   var btn = document.getElementById('fabTop');
   window.addEventListener('scroll', function() {
     btn.classList.toggle('show', window.scrollY > 400);
   }, { passive: true });
 })();
+
+// Apply admin-uploaded image overrides (full quality)
+function applyImageOverrides() {
+  fetch(BASE + '/siteImages?key=' + API_KEY)
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    (data.documents || []).forEach(function(doc) {
+      var f = doc.fields;
+      if (!f || !f.originalPath || !f.url) return;
+      document.querySelectorAll('img[src="' + f.originalPath.stringValue + '"]').forEach(function(img) {
+        img.src = f.url.stringValue;
+      });
+    });
+  })
+  .catch(function() {});
+}
+applyImageOverrides();
+
+// Mark news as seen (clears update badge on other pages)
+fetch(BASE + '/meta/lastUpdate?key=' + API_KEY)
+  .then(function(r) { return r.json(); })
+  .then(function(doc) {
+    if (doc.fields && doc.fields.timestamp) {
+      localStorage.setItem('newsLastSeen', doc.fields.timestamp.integerValue);
+    }
+  })
+  .catch(function() {});
 </script>
+<style>.update-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0453c;margin-left:5px;vertical-align:middle;animation:pdot 2s ease-in-out infinite}@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.7}}</style>
 </body>
 </html>
