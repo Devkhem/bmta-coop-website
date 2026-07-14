@@ -325,6 +325,10 @@
         <div class="svc-img-icon">📥</div>
         <div class="svc-img-title">ดาวน์โหลด<br>แบบฟอร์ม</div>
       </div>
+      <a class="svc-img-card" href="loan-documents.html" style="text-decoration:none;color:inherit;border:2px solid var(--accent)">
+        <div class="svc-img-icon">📋</div>
+        <div class="svc-img-title">เอกสารประกอบ<br>การยื่นกู้สมาชิก</div>
+      </a>
     </div>
 
     <!-- เงินกู้สามัญ -->
@@ -550,6 +554,7 @@
   <div class="container footer-bottom">
     <div>© 2569 สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด — สงวนลิขสิทธิ์</div>
     <div>จำนวนผู้เข้าชมเว็บไซต์ : 12,568</div>
+    <div style="width:100%;text-align:center;margin-top:6px;opacity:.7">Powered by <strong>METSYS</strong></div>
   </div>
 </footer>
 
@@ -598,6 +603,47 @@ function closeSvcImg() {
   var m = document.getElementById('svcModal');
   if (m) { m.style.display = 'none'; document.body.style.overflow = ''; }
 }
+</script>
+<style>.update-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0453c;margin-left:5px;vertical-align:middle;animation:pdot 2s ease-in-out infinite}@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.7}}</style>
+<script>
+(function(){
+  var API_KEY='AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE='https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE+'/meta/lastUpdate?key='+API_KEY).then(function(r){return r.json();}).then(function(doc){
+    if(!doc.fields) return;
+    var ts=parseInt(doc.fields.timestamp.integerValue||'0');
+    var seen=parseInt(localStorage.getItem('newsLastSeen')||'0');
+    if(ts>seen){
+      document.querySelectorAll('a.nav-link[href="news.html"]').forEach(function(el){
+        if(!el.querySelector('.update-dot')){
+          var dot=document.createElement('span');
+          dot.className='update-dot';
+          el.appendChild(dot);
+        }
+      });
+    }
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function() {
+  var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE + '/siteImages?key=' + API_KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      (data.documents || []).forEach(function(doc) {
+        var f = doc.fields;
+        if (!f || !f.originalPath || !f.url) return;
+        var path = f.originalPath.stringValue;
+        var url = f.url.stringValue;
+        document.querySelectorAll('img[src="' + path + '"]').forEach(function(img) {
+          img.src = url;
+        });
+      });
+    })
+    .catch(function() {});
+})();
 </script>
 </body>
 </html>

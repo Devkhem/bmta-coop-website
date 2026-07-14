@@ -164,9 +164,14 @@
   /* ARTICLE LAYOUT */
   .article-layout { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; align-items: start; }
   .article-card { background: var(--bg-card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-  .article-hero-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg, var(--navy), var(--navy-3)); display: flex; align-items: center; justify-content: center; }
-  .article-hero-img img { width: 100%; height: 100%; object-fit: contain; background: #f8fafc; }
-  .article-hero-img .emoji-hero { font-size: 5rem; }
+  .article-hero-img { width: 100%; max-height: 80vh; overflow: hidden; background: linear-gradient(135deg, var(--navy), var(--navy-3)); display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+  .article-hero-img img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: #f8fafc; display: block; }
+  .article-hero-img .emoji-hero { font-size: 5rem; padding: 2.5rem 0; }
+  .article-hero-zoom-hint { text-align: center; font-size: .75rem; color: var(--muted); padding: .5rem 0; background: var(--bg-card); }
+  .img-zoom-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.92); overflow: auto; padding: 20px; }
+  .img-zoom-modal.open { display: block; }
+  .img-zoom-modal img { width: 100%; max-width: 900px; display: block; margin: 0 auto; }
+  .img-zoom-close { position: sticky; top: 0; float: right; background: rgba(255,255,255,0.15); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; margin-bottom: 10px; }
   .article-content { padding: 2rem; }
   .article-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; font-size: .8rem; color: var(--muted); }
   .article-meta-item { display: flex; align-items: center; gap: .35rem; }
@@ -381,6 +386,7 @@
   <div class="container footer-bottom">
     <div>© 2569 สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด — สงวนลิขสิทธิ์</div>
     <div>จำนวนผู้เข้าชมเว็บไซต์ : 12,568</div>
+    <div style="width:100%;text-align:center;margin-top:6px;opacity:.7">Powered by <strong>METSYS</strong></div>
   </div>
 </footer>
 
@@ -393,6 +399,25 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:#fff"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 </div>
+
+<!-- IMAGE ZOOM MODAL (full resolution, no downscale) -->
+<div class="img-zoom-modal" id="imgZoomModal" onclick="if(event.target===this) closeImgZoom()">
+  <button class="img-zoom-close" onclick="closeImgZoom()" aria-label="ปิด">✕</button>
+  <img id="imgZoomTarget" src="" alt="" />
+</div>
+
+<script>
+function openImgZoom(src) {
+  document.getElementById('imgZoomTarget').src = src;
+  document.getElementById('imgZoomModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeImgZoom() {
+  document.getElementById('imgZoomModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeImgZoom(); });
+</script>
 
 <script>
 var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
@@ -563,7 +588,8 @@ function renderArticle(id) {
 
   var heroImg = '';
   if (a.img) {
-    heroImg = '<div class="article-hero-img"><img src="' + a.img + '" alt="' + a.title + '"></div>';
+    heroImg = '<div class="article-hero-img" onclick="openImgZoom(\'' + a.img.replace(/'/g, "\\'") + '\')"><img src="' + a.img + '" alt="' + a.title + '"></div>' +
+      '<div class="article-hero-zoom-hint">🔍 แตะที่รูปเพื่อขยายดูขนาดเต็ม</div>';
   } else if (a.emoji) {
     heroImg = '<div class="article-hero-img"><span class="emoji-hero">' + a.emoji + '</span></div>';
   }
@@ -640,7 +666,10 @@ function loadFromDB(id) {
     document.getElementById('heroDesc').textContent = a.title;
     document.getElementById('heroCrumb').textContent = a.title;
 
-    var heroImg = a.img ? '<div class="article-hero-img"><img src="' + a.img + '" alt="' + a.title + '"></div>' : '';
+    var heroImg = a.img
+      ? '<div class="article-hero-img" onclick="openImgZoom(\'' + a.img.replace(/'/g, "\\'") + '\')"><img src="' + a.img + '" alt="' + a.title + '"></div>' +
+        '<div class="article-hero-zoom-hint">🔍 แตะที่รูปเพื่อขยายดูขนาดเต็ม</div>'
+      : '';
 
     document.getElementById('articleArea').innerHTML =
       '<div class="article-card">' + heroImg +

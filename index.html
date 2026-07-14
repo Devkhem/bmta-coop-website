@@ -184,6 +184,7 @@
   .video-label { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 50px; width: fit-content; }
   .video-section-title { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.5; }
   .video-section-sub { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+  #videoCardList { display:flex; flex-direction:column; gap:12px; }
   .video-card { display:flex; align-items:center; gap:16px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:14px; padding:16px 20px; cursor:pointer; transition:all .2s; text-decoration:none; }
   .video-card:hover { background:rgba(255,255,255,0.14); border-color:var(--gold); }
   .video-card-icon { width:48px; height:48px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--navy); }
@@ -1030,19 +1031,21 @@
       วิดีโอให้ความรู้
     </div>
     <div>
-      <div class="video-section-title">บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05</div>
+      <div class="video-section-title">วิดีโอให้ความรู้แก่สมาชิก</div>
       <div class="video-section-sub">กฎระเบียบและข้อมูลการให้บริการสมาชิก</div>
     </div>
-    <div class="video-card" onclick="openVideoModal()">
-      <div class="video-card-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      </div>
-      <div>
-        <div class="video-card-title">บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05</div>
-        <div class="video-card-sub">กดเพื่อดูวิดีโอ • กฎระเบียบและข้อมูลการให้บริการสมาชิก</div>
-      </div>
-      <div class="video-card-arr">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <div id="videoCardList">
+      <div class="video-card" onclick="openVideoModal('videos/finance-guide.mp4')">
+        <div class="video-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div>
+          <div class="video-card-title">บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05</div>
+          <div class="video-card-sub">กดเพื่อดูวิดีโอ • กฎระเบียบและข้อมูลการให้บริการสมาชิก</div>
+        </div>
+        <div class="video-card-arr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
       </div>
     </div>
   </div>
@@ -1114,22 +1117,6 @@
         <span class="news-tag tag-green">กิจกรรม</span>
         <div class="news-title">สหกรณ์จัดโครงการสานสัมพันธ์สมาชิก ประจำปี 2569</div>
         <div class="news-date"><svg class="icon"><use href="#i-calendar"/></svg> 28 เม.ย. 2569</div>
-      </div>
-    </a>
-    <a href="activities.html" class="news-card">
-      <div class="news-img" style="background:linear-gradient(135deg,#064e3b,#16a34a);display:flex;align-items:center;justify-content:center;font-size:3rem">📚</div>
-      <div class="news-body">
-        <span class="news-tag tag-green">กิจกรรม</span>
-        <div class="news-title">อบรมการออมเพื่อวัยเกษียณ รุ่นที่ 3</div>
-        <div class="news-date"><svg class="icon"><use href="#i-calendar"/></svg> 5 ก.ค. 2569</div>
-      </div>
-    </a>
-    <a href="activities.html" class="news-card">
-      <div class="news-img" style="background:linear-gradient(135deg,#065f46,#22c55e);display:flex;align-items:center;justify-content:center;font-size:3rem">🚌</div>
-      <div class="news-body">
-        <span class="news-tag tag-green">กิจกรรม</span>
-        <div class="news-title">ทัศนศึกษาเชียงใหม่ 3 วัน 2 คืน</div>
-        <div class="news-date"><svg class="icon"><use href="#i-calendar"/></svg> 10–12 ส.ค. 2569</div>
       </div>
     </a>
   </div>
@@ -1372,10 +1359,10 @@
 
     <div>
       <h4>ติดต่อเรา</h4>
-      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขารังสิต</strong><br><a href="tel:029590774">02-959-0774</a> / Fax. 02-959-1624</span></div>
-      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาบางบัวทอง</strong><br><a href="tel:021976690">02-197-6690-6</a></span></div>
-      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาสวนสยาม</strong><br><a href="tel:029199292">02-919-9292</a> / Fax. 02-919-9282</span></div>
-      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาพระราม 2</strong><br><a href="tel:028958088">02-895-8088</a> / Fax. 02-295-8089</span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สำนักงานใหญ่ บางบัวทอง</strong><br><a href="tel:021976690">02-197-6690</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขารังสิต</strong><br><a href="tel:029590774">02-959-0774</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาสวนสยาม</strong><br><a href="tel:029199292">02-919-9292</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><strong style="color:var(--gold)">สาขาพระราม 2</strong><br><a href="tel:028958088">02-895-8088-9</a></span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-globe"/></svg><span><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">bmta05.thaicoop.org</a></span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-line"/></svg><span><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">@bmta05</a></span></div>
       <div class="footer-contact-item"><svg class="icon"><use href="#i-pin"/></svg><span>จ–ศ 08:30–16:00 น.</span></div>
@@ -1390,6 +1377,7 @@
   <div class="container footer-bottom">
     <div>© 2569 สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด — สงวนลิขสิทธิ์</div>
     <div>จำนวนผู้เข้าชมเว็บไซต์ : 12,568</div>
+    <div style="width:100%;text-align:center;margin-top:6px;opacity:.7">Powered by <strong>METSYS</strong></div>
   </div>
 </footer>
 
@@ -1516,7 +1504,6 @@
     splash.classList.add('closing');
     setTimeout(function () {
       splash.style.display = 'none';
-      openPopup();
     }, 650);
   };
 })();
@@ -1563,10 +1550,13 @@ function closeRegImg() {
   var m = document.getElementById('regModal');
   if (m) { m.style.display = 'none'; document.body.style.overflow = ''; }
 }
-function openVideoModal() {
+function openVideoModal(src) {
+  var modalVideo = document.getElementById('modalVideo');
+  if (src) modalVideo.querySelector('source').src = src;
+  modalVideo.load();
   document.getElementById('videoModal').classList.add('open');
   document.body.style.overflow = 'hidden';
-  document.getElementById('modalVideo').play();
+  modalVideo.play();
 }
 function closeVideoModal(e) {
   if (!e || e.target === document.getElementById('videoModal') || e.target.classList.contains('video-modal-close')) {
@@ -1606,22 +1596,21 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVide
     })
     .catch(function() {});
 
-  // Load latest news into splash news list dynamically
+  // Load latest news dynamically — used for splash list AND the homepage news tabs below
   fetch(BASE + ':runQuery?key=' + API_KEY, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       structuredQuery: {
         from: [{ collectionId: 'news' }],
-        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }],
-        limit: 5
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }]
       }
     })
   })
   .then(function(r) { return r.json(); })
   .then(function(results) {
     var items = [];
-    results.forEach(function(item) {
+    (results || []).forEach(function(item) {
       if (item.document) items.push(item.document.fields);
     });
     if (items.length === 0) return;
@@ -1635,11 +1624,11 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVide
     if (heroImg && fv(first.image)) heroImg.src = fv(first.image);
     if (heroTitle) heroTitle.textContent = fv(first.title);
 
-    // Replace splash news list
+    // Replace splash news list (latest 5, newest first)
     var listEl = document.querySelector('.sp-news-list');
     if (listEl) {
       var html = '';
-      items.forEach(function(f) {
+      items.slice(0, 5).forEach(function(f) {
         var img = fv(f.image) || 'images/cover-pr.png';
         html += '<a href="news-detail.html?id=' + fv(f.id) + '" class="sp-news-item">' +
           '<div class="sp-news-img"><img src="' + img + '" alt="" loading="lazy"></div>' +
@@ -1651,7 +1640,79 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVide
       });
       listEl.innerHTML = html;
     }
+
+    // Replace homepage "ข่าวประชาสัมพันธ์" tab panes with the latest news per category
+    // (newest published news always replaces older ones, in order)
+    var TAB_CATS = {
+      ntAnn:  { cats: ['ประชาสัมพันธ์', 'ข่าวสารสหกรณ์'], tag: 'tag-blue' },
+      ntAct:  { cats: ['กิจกรรม'], tag: 'tag-green' },
+      ntWel:  { cats: ['สวัสดิการ'], tag: 'tag-orange' },
+      ntProj: { cats: ['การเงิน', 'ผลการดำเนินงาน'], tag: 'tag-purple' },
+      ntJour: { cats: ['วารสาร'], tag: 'tag-purple' }
+    };
+    Object.keys(TAB_CATS).forEach(function(paneId) {
+      var conf = TAB_CATS[paneId];
+      var matched = items.filter(function(f) { return conf.cats.indexOf(fv(f.category)) !== -1; });
+      if (matched.length === 0) return; // keep existing static fallback cards
+      var pane = document.getElementById(paneId);
+      if (!pane) return;
+      var html = '';
+      matched.slice(0, 4).forEach(function(f) {
+        var imgHtml = fv(f.image)
+          ? '<div class="news-img"><img src="' + fv(f.image) + '" alt="" loading="lazy"></div>'
+          : '<div class="news-img" style="display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#0c2c54,#123a6b)">📰</div>';
+        html += '<a href="news-detail.html?id=' + fv(f.id) + '" class="news-card">' +
+          imgHtml +
+          '<div class="news-body">' +
+          '<span class="news-tag ' + conf.tag + '">' + fv(f.category) + '</span>' +
+          '<div class="news-title">' + fv(f.title) + '</div>' +
+          '<div class="news-date"><svg class="icon"><use href="#i-calendar"/></svg> ' + fv(f.date) + '</div>' +
+          '</div></a>';
+      });
+      pane.innerHTML = html;
+    });
+
     if (window.applyImageOverrides) window.applyImageOverrides();
+  })
+  .catch(function() {});
+
+  // Load videos into video section dynamically
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'videos' }],
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }]
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    var items = [];
+    (results || []).forEach(function(item) {
+      if (item.document) items.push(item.document.fields);
+    });
+    if (items.length === 0) return;
+
+    function fv(f) { return f ? (f.stringValue || f.integerValue || '') : ''; }
+
+    var listEl = document.getElementById('videoCardList');
+    if (!listEl) return;
+    var html = '';
+    items.forEach(function(f) {
+      var title = fv(f.title);
+      var sub = fv(f.description) || fv(f.category);
+      var url = fv(f.url);
+      if (!url) return;
+      html += '<div class="video-card" onclick="openVideoModal(\'' + url.replace(/'/g, "\\'") + '\')">' +
+        '<div class="video-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>' +
+        '<div><div class="video-card-title">' + title.replace(/</g,'&lt;') + '</div>' +
+        '<div class="video-card-sub">กดเพื่อดูวิดีโอ • ' + sub.replace(/</g,'&lt;') + '</div></div>' +
+        '<div class="video-card-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>' +
+        '</div>';
+    });
+    listEl.innerHTML = html + listEl.innerHTML;
   })
   .catch(function() {});
 })();

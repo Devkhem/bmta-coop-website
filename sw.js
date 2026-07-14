@@ -2,8 +2,8 @@
    Service Worker — สหกรณ์ออมทรัพย์ ขสมก.
    Offline-first + Cache strategy
 ═══════════════════════════════════════ */
-const CACHE_NAME = 'bmtacoop-v1';
-const CACHE_STATIC = 'bmtacoop-static-v1';
+const CACHE_NAME = 'bmtacoop-v2';
+const CACHE_STATIC = 'bmtacoop-static-v2';
 
 // Files to cache immediately on install
 const PRECACHE = [
@@ -48,7 +48,10 @@ self.addEventListener('activate', event => {
   );
 });
 
-/* ── Fetch: Cache first, fallback to network ── */
+/* ── Fetch strategy ──
+   HTML pages (navigations): network-first, so users always get the latest
+   published content — cache is only a fallback when offline.
+   Static assets (css/js/json/images): cache-first for speed. */
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
 
@@ -57,27 +60,38 @@ self.addEventListener('fetch', event => {
   if (url.hostname === 'api.anthropic.com') return;
   if (url.protocol === 'chrome-extension:') return;
 
+  const isHtmlNav = event.request.mode === 'navigate' ||
+    (event.request.headers.get('accept') || '').includes('text/html');
+
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => caches.match(event.request).then(cached => cached || caches.match('/index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
 
       return fetch(event.request).then(response => {
-        // Cache successful HTML/CSS/JS/JSON responses
+        // Cache successful JS/CSS/JSON/image responses
         if (response && response.status === 200) {
           const ct = response.headers.get('content-type') || '';
-          if (ct.includes('text/html') || ct.includes('javascript') ||
-              ct.includes('css') || ct.includes('json') || ct.includes('image')) {
+          if (ct.includes('javascript') || ct.includes('css') ||
+              ct.includes('json') || ct.includes('image')) {
             const clone = response.clone();
             caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
           }
         }
         return response;
-      }).catch(() => {
-        // Offline fallback
-        if (event.request.headers.get('accept')?.includes('text/html')) {
-          return caches.match('/index.html');
-        }
-      });
+      }).catch(() => {});
     })
   );
 });

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เอกสารประกอบการยื่นกู้สมาชิก — สหกรณ์ออมทรัพย์ ขสมก.</title>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0c2c54"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="apple-touch-icon" href="/images/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/images/icon-96.png"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0c2c54;
+    --navy-2:  #123a6b;
+    --navy-3:  #1d4a86;
+    --gold:    #f4b740;
+    --gold-2:  #ffd166;
+    --gold-dk: #c9890a;
+    --bg:      #eef2f6;
+    --card:    #ffffff;
+    --text:    #1b2b40;
+    --muted:   #6b7a8d;
+    --border:  #e3e8ef;
+    --blue:    #2f6fed;
+    --green:   #2bb673;
+    --green-dk:#1a8a56;
+    --orange:  #f5901e;
+    --purple:  #8a63d2;
+    --r:       12px;
+    --r-sm:    8px;
+    --shadow:  0 10px 34px rgba(15,40,80,0.10);
+    --text-muted: #6b7a8d;
+    --primary: #123a6b;
+    --primary-light: #2f6fed;
+    --primary-dark: #0c2c54;
+    --success: #2bb673;
+    --accent: #f4b740;
+    --accent-dark: #c9890a;
+    --radius: 12px;
+    --shadow-lg: 0 20px 50px rgba(15,40,80,0.15);
+    --bg-card: #ffffff;
+  }
+
+  html, body { font-family: 'Prompt', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* UTILITY BAR */
+  .utility-bar { background: #081d3a; color: rgba(255,255,255,0.62); font-size: 11px; }
+  .utility-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 5px 24px; }
+  .utility-date { display: flex; align-items: center; gap: 5px; }
+  .utility-date .icon { width: 12px; height: 12px; opacity: .7; }
+  .utility-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+  .lang-switch a { transition: color .2s; }
+  .lang-switch a.active { color: var(--gold); font-weight: 600; }
+  .lang-switch span { color: rgba(255,255,255,0.25); }
+  .social-mini { display: flex; align-items: center; gap: 6px; }
+  .social-mini a { width: 21px; height: 21px; border-radius: 50%; background: rgba(255,255,255,0.07); display: grid; place-items: center; color: rgba(255,255,255,0.7); transition: all .2s; }
+  .social-mini a:hover { background: var(--gold); color: var(--navy); }
+  .social-mini .icon { width: 11px; height: 11px; }
+
+  /* TOP HEADER */
+  .top-header { position: relative; color: #fff; background: linear-gradient(100deg, var(--navy) 0%, var(--navy-2) 100%); }
+  .top-header-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .brand-badge { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: #fff; display: grid; place-items: center; color: var(--navy); box-shadow: 0 0 0 1px var(--gold), 0 0 0 3px rgba(244,183,64,0.18), 0 6px 14px rgba(0,0,0,0.28); overflow: hidden; }
+  .brand-badge img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+  .brand-text { line-height: 1.35; }
+  .brand-text .line1 { font-size: 13.5px; font-weight: 600; letter-spacing: .2px; }
+  .brand-text .line2 { font-size: 10.5px; font-weight: 300; color: rgba(255,255,255,0.65); }
+  .brand-num { flex-shrink: 0; margin-left: 6px; font-size: 30px; font-weight: 800; line-height: 1; color: var(--gold-2); }
+  .top-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .search-bar { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 100px; padding: 4px 4px 4px 14px; width: 190px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+  .search-bar input { border: none; outline: none; background: transparent; flex: 1; font-family: inherit; font-size: 12px; color: var(--text); }
+  .search-bar button { width: 26px; height: 26px; border-radius: 50%; border: none; flex-shrink: 0; background: var(--navy); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .search-bar button .icon { width: 13px; height: 13px; }
+  .line-btn { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); padding: 6px 13px; border-radius: 100px; font-size: 11.5px; font-weight: 500; color: #fff; transition: all .2s; }
+  .line-btn:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+  .line-dot { width: 18px; height: 18px; border-radius: 50%; background: #06C755; display: grid; place-items: center; flex-shrink: 0; }
+  .line-dot .icon { width: 10px; height: 10px; stroke: #fff; }
+  .login-btn { display: flex; align-items: center; gap: 6px; white-space: nowrap; background: #fff; color: var(--navy); padding: 8px 15px; border-radius: 100px; font-size: 11.5px; font-weight: 600; transition: all .2s; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+  .login-btn:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(244,183,64,0.4); }
+  .login-btn .icon { width: 13px; height: 13px; }
+
+  /* NAV */
+  .navbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60; }
+  .navbar-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .navbar-inner::-webkit-scrollbar { display: none; }
+  .nav-link { display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 14px 12px 11px; font-size: 12.5px; font-weight: 500; color: var(--text); border-bottom: 3px solid transparent; transition: all .2s; line-height: 1.6; }
+  .nav-link:hover, .nav-link.active { color: var(--navy-2); border-bottom-color: var(--gold); }
+  .nav-link .icon { width: 11px; height: 11px; opacity: .55; }
+  .nav-link.last { margin-left: auto; }
+
+  /* TICKER */
+  .ticker { background: rgba(244,183,64,0.08); border-bottom: 1px solid rgba(244,183,64,0.15); padding: .4rem 0; }
+  .ticker-inner { display: flex; align-items: center; gap: 1rem; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .t-pill { background: var(--gold); color: var(--navy); font-size: .65rem; font-weight: 800; padding: .15rem .65rem; border-radius: 3px; flex-shrink: 0; letter-spacing: .06em; }
+  .ticker-track { flex: 1; overflow: hidden; min-width: 0; }
+  .ticker-text { white-space: nowrap; display: inline-block; animation: tick 36s linear infinite; font-size: .78rem; color: var(--muted); }
+  @keyframes tick { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+
+  /* FOOTER */
+  .footer { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: rgba(255,255,255,0.85); padding-top: 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr 1fr; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand { display: flex; flex-direction: column; gap: 12px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo .brand-badge { width: 38px; height: 38px; }
+  .footer-brand .name { font-size: 12px; font-weight: 600; color: #fff; line-height: 1.6; }
+  .footer-addr { font-size: 11px; line-height: 1.8; color: rgba(255,255,255,0.6); }
+  .footer h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+  .footer ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer ul li a { font-size: 11px; color: rgba(255,255,255,0.62); transition: color .2s; }
+  .footer ul li a:hover { color: var(--gold); }
+  .footer-contact-item { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: rgba(255,255,255,0.65); margin-bottom: 10px; }
+  .footer-contact-item .icon { width: 13px; height: 13px; flex-shrink: 0; margin-top: 1px; color: var(--gold); }
+  .footer-contact-item a { color: rgba(255,255,255,0.65); transition: color .2s; }
+  .footer-contact-item a:hover { color: var(--gold); }
+  .footer-line-box { background: #fff; border-radius: 14px; padding: 12px; text-align: center; color: var(--navy); }
+  .footer-line-box .qr { width: 100%; aspect-ratio: 1; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+  .footer-line-box .qr img { width: 100%; height: 100%; object-fit: cover; }
+  .footer-line-box .label { font-size: 11px; font-weight: 600; }
+  .footer-line-box .label a { color: var(--navy-2); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 11px; color: rgba(255,255,255,0.5); flex-wrap: wrap; gap: 8px; }
+
+  /* FLOATING BUTTONS */
+  .fab-wrap { position: fixed; right: 1.25rem; bottom: 1.5rem; z-index: 8000; display: flex; flex-direction: column; align-items: flex-end; gap: .65rem; }
+  .fab-btn { width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: transform .2s, box-shadow .2s; text-decoration: none; }
+  .fab-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+  .fab-line { background: #06C755; }
+  .fab-line svg { width: 28px; height: 28px; }
+  .fab-top { background: var(--navy); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .fab-top.show { opacity: 1; pointer-events: auto; }
+  .fab-top svg { width: 20px; height: 20px; color: #fff; }
+
+  .icon-sprite { display: none; }
+
+  @media (max-width: 640px) {
+    .utility-bar { display: none; }
+    .search-bar { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1100px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ========== PAGE HERO ========== */
+  .page-hero { background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff; padding: 32px 24px 28px; }
+  .page-hero h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+  .page-hero p { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .page-hero .breadcrumb { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+  .page-hero .breadcrumb a { color: rgba(255,255,255,0.6); }
+
+  /* ========== LOAN TYPES TABS ========== */
+  .section { padding: 40px 0; }
+
+  .loan-tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .loan-tab {
+    padding: 10px 24px; border-radius: 50px;
+    font-size: 14px; font-weight: 600;
+    border: 2px solid var(--border); background: #fff;
+    color: var(--muted); cursor: pointer;
+    transition: all .2s; font-family: inherit;
+  }
+  .loan-tab:hover { border-color: var(--navy-2); color: var(--navy); }
+  .loan-tab.active-blue { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .loan-tab.active-green { background: var(--green); color: #fff; border-color: var(--green); }
+  .loan-tab.active-gold { background: var(--gold-dk); color: #fff; border-color: var(--gold-dk); }
+
+  /* ========== 3-COLUMN GRID ========== */
+  .loans-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; align-items: start;
+  }
+  @media (max-width: 900px) { .loans-grid { grid-template-columns: 1fr; } }
+
+  /* ========== LOAN CARD ========== */
+  .loan-card {
+    background: #fff; border-radius: 16px;
+    box-shadow: var(--shadow); overflow: hidden;
+    transition: transform .2s;
+  }
+  .loan-card:hover { transform: translateY(-4px); }
+
+  .loan-card-header {
+    padding: 20px 20px 16px; color: #fff; text-align: center;
+    position: relative;
+  }
+  .loan-card-header .lc-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 8px;
+  }
+  .loan-card-header h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .loan-card-header .lc-sub { font-size: 13px; opacity: .85; font-weight: 400; }
+
+  .header-blue { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-3) 100%); }
+  .header-green { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+  .header-gold { background: linear-gradient(135deg, var(--gold-dk) 0%, var(--gold) 100%); }
+
+  .loan-card-body { padding: 20px; }
+
+  /* Section headers */
+  .doc-section-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 700; color: var(--navy);
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .doc-section-title .dst-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .guarantor-section { margin-top: 20px; }
+
+  /* Doc items */
+  .doc-list { display: flex; flex-direction: column; gap: 8px; }
+  .doc-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    background: #f8fafc; border: 1px solid #eef2f6;
+    transition: all .2s;
+  }
+  .doc-item:hover { background: #f0f4f8; border-color: #dde4ee; }
+  .doc-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; flex-shrink: 0;
+    font-size: 12px; font-weight: 800; color: #fff;
+  }
+  .num-blue { background: var(--navy-2); }
+  .num-green { background: var(--green); }
+  .num-gold { background: var(--gold-dk); }
+  .doc-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .doc-text { font-size: 13px; color: var(--text); line-height: 1.5; flex: 1; }
+
+  /* ========== NOTES ========== */
+  .notes-card {
+    background: #fff; border-radius: 16px;
+    box-shadow: var(--shadow); padding: 24px;
+    margin-top: 32px; border-left: 4px solid var(--navy);
+  }
+  .notes-card h3 {
+    font-size: 16px; font-weight: 700; color: var(--navy);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .notes-list { display: flex; flex-direction: column; gap: 10px; }
+  .note-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text); line-height: 1.6;
+  }
+  .note-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(43,182,115,0.12); color: var(--green);
+    display: grid; place-items: center; flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .note-check svg { width: 14px; height: 14px; }
+
+  /* ========== CTA ========== */
+  .cta-bar {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+    padding: 32px 0; margin-top: 40px;
+  }
+  .cta-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; flex-wrap: wrap; text-align: center;
+  }
+  .cta-inner p { color: rgba(255,255,255,0.8); font-size: 14px; }
+  .cta-inner p strong { color: #fff; }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    transition: all .25s;
+  }
+  .cta-btn-line {
+    background: #06C755; color: #fff;
+    box-shadow: 0 6px 20px rgba(6,199,85,0.35);
+  }
+  .cta-btn-line:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(6,199,85,0.5); }
+  .cta-btn-phone {
+    background: rgba(255,255,255,0.1); color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .cta-btn-phone:hover { background: rgba(255,255,255,0.2); }
+  .cta-btn svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg class="icon-sprite">
+  <symbol id="i-emblem" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 22 8H2Z"/><rect x="4" y="9" width="2.4" height="9"/><rect x="10.8" y="9" width="2.4" height="9"/><rect x="17.6" y="9" width="2.4" height="9"/><rect x="2" y="19" width="20" height="2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><line x1="20" y1="20" x2="15.8" y2="15.8"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="6"/><path d="M8 17v3l4-3"/></symbol>
+  <symbol id="i-user-lock" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 19c0-3.4 3-5.3 7-5.3s7 1.9 7 5.3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 8.5 12 15l7-6.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2C9.5 20 4 14.5 4 7a2 2 0 0 1 1-3Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/><path d="M14 8h-1.5C11.7 8 11 8.6 11 9.7V11h3l-.4 3H11v6H8v-6H6v-3h2V9.5C8 7.1 9.4 5.6 11.7 5.6H14Z" fill="#fff"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+</svg>
+
+<!-- UTILITY BAR -->
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <div class="utility-date"><svg class="icon"><use href="#i-calendar"/></svg> วันพุธที่ 25 มิถุนายน 2569</div>
+    <div class="utility-right">
+      <div class="lang-switch"><a class="active" href="#">TH</a><span>/</span><a href="#">EN</a></div>
+      <div class="social-mini">
+        <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
+        <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" aria-label="LINE"><svg class="icon"><use href="#i-line"/></svg></a>
+        <a href="contact.html" aria-label="อีเมล"><svg class="icon"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-badge">
+        <img src="images/logo-coop.png" alt="ตราสหกรณ์" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+        <svg class="icon" style="display:none"><use href="#i-emblem"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="line1">สหกรณ์ออมทรัพย์</div>
+        <div class="line2">องค์การขนส่งมวลชนกรุงเทพ จำกัด</div>
+      </div>
+      <div class="brand-num">05</div>
+    </a>
+    <div class="top-actions">
+      <div class="search-bar">
+        <input type="text" placeholder="ค้นหาข้อมูล..." id="searchInput" onkeydown="if(event.key==='Enter')doSearch()"/>
+        <button type="button" aria-label="ค้นหา" onclick="doSearch()"><svg class="icon"><use href="#i-search"/></svg></button>
+      </div>
+      <a class="line-btn" href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">
+        <span class="line-dot"><svg class="icon"><use href="#i-line"/></svg></span>
+        LINE OA
+      </a>
+      <a class="login-btn" href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-user-lock"/></svg>
+        เข้าสู่ระบบสมาชิก
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-link" href="index.html">หน้าแรก</a>
+    <a class="nav-link" href="contact.html">เกี่ยวกับสหกรณ์ <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="contact.html#executives">ทำเนียบผู้บริหาร <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link active" href="services.html">บริการสมาชิก <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="services.html#welfare">สวัสดิการสมาชิก <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="news.html">ข่าวประชาสัมพันธ์ <svg class="icon"><use href="#i-chevron"/></svg></a>
+    <a class="nav-link" href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">ระบบสมาชิก</a>
+    <a class="nav-link last" href="contact.html">ติดต่อเรา</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="t-pill">ล่าสุด</span>
+    <div class="ticker-track"><div class="ticker-text">
+      🆕 ข่าวประชาสัมพันธ์ มิถุนายน 2569 →&nbsp;&nbsp;|&nbsp;&nbsp;
+      💰 ดอกเบี้ยเงินกู้สามัญ 11% ต่อปี&nbsp;&nbsp;|&nbsp;&nbsp;
+      📌 เปิดรับสมาชิกใหม่ 2569&nbsp;&nbsp;|&nbsp;&nbsp;
+      📋 เอกสารประกอบการยื่นกู้ — ตรวจสอบก่อนยื่นคำขอ&nbsp;&nbsp;|&nbsp;&nbsp;
+      🆕 ข่าวประชาสัมพันธ์ มิถุนายน 2569 →&nbsp;&nbsp;|&nbsp;&nbsp;
+      💰 ดอกเบี้ยเงินกู้สามัญ 11% ต่อปี&nbsp;&nbsp;|&nbsp;&nbsp;
+    </div></div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1>เอกสารประกอบการยื่นกู้สมาชิก</h1>
+    <p>เงินกู้สามัญ · เงินกู้ฉุกเฉิน · เงินกู้พิเศษ — สหกรณ์ออมทรัพย์องค์การขนส่งมวลชนกรุงเทพ จำกัด (สหกรณ์ฯ05)</p>
+    <div class="breadcrumb"><a href="index.html">หน้าแรก</a> › <a href="services.html">บริการสมาชิก</a> › เอกสารประกอบการยื่นกู้</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="text-align:center">
+    <img src="images/loan-docs-poster.png.jpg" alt="เอกสารประกอบการยื่นกู้สมาชิก — เงินกู้สามัญ เงินกู้ฉุกเฉิน เงินกู้พิเศษ" style="max-width:800px;width:100%;margin:0 auto;border-radius:16px;box-shadow:0 20px 60px rgba(15,40,80,0.15)">
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-bar">
+  <div class="container cta-inner">
+    <p><strong>สอบถามข้อมูลเพิ่มเติม</strong> — ติดต่อสหกรณ์ฯ05</p>
+    <a class="cta-btn cta-btn-line" href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 4C10.6 4 3 10.2 3 17.73c0 6.84 6.07 12.57 14.27 13.66.55.12 1.3.37 1.5.85.18.44.12 1.13.06 1.57l-.24 1.46c-.08.44-.34 1.75 1.53.95 1.87-.8 10.13-5.97 13.82-10.22C36.45 23.26 37 20.73 37 17.73 37 10.2 29.4 4 20 4z" fill="#fff"/></svg>
+      LINE @BMTA05
+    </a>
+    <a class="cta-btn cta-btn-phone" href="tel:021976690">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2C9.5 20 4 14.5 4 7a2 2 0 0 1 1-3Z"/></svg>
+      02-197-6690
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="brand-badge" style="background:#fff;padding:2px"><img src="images/logo-coop.png" alt="logo" style="object-fit:contain"></div>
+        <div class="name">สหกรณ์ออมทรัพย์<br>องค์การขนส่งมวลชนกรุงเทพ จำกัด 05</div>
+      </div>
+      <div class="footer-addr">
+        สำนักงานใหญ่<br>
+        99/55 ถ. บางกรวย-ไทรน้อย<br>
+        ต. บางรักพัฒนา อ. บางบัวทอง นนทบุรี 11110
+      </div>
+    </div>
+    <div>
+      <h4>เมนูลัด</h4>
+      <ul>
+        <li><a href="contact.html">เกี่ยวกับสหกรณ์</a></li>
+        <li><a href="services.html">บริการสมาชิก</a></li>
+        <li><a href="services.html">สวัสดิการสมาชิก</a></li>
+        <li><a href="news.html">ข่าวประชาสัมพันธ์</a></li>
+        <li><a href="contact.html">ทำเนียบผู้บริหาร</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>บริการสมาชิก</h4>
+      <ul>
+        <li><a href="services.html">เงินกู้</a></li>
+        <li><a href="regulations.html">อัตราดอกเบี้ย</a></li>
+        <li><a href="regulations.html">ดาวน์โหลดแบบฟอร์ม</a></li>
+        <li><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">ระบบสมาชิก</a></li>
+        <li><a href="contact.html">ติดต่อเจ้าหน้าที่</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อเรา</h4>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-phone"/></svg><span><a href="tel:021976690">02-197-6690</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-globe"/></svg><span><a href="https://bmta05.thaicoop.org" target="_blank" rel="noopener">bmta05.thaicoop.org</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-line"/></svg><span><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">@bmta05</a></span></div>
+      <div class="footer-contact-item"><svg class="icon"><use href="#i-pin"/></svg><span>จ–ศ 08:30–16:00 น.</span></div>
+    </div>
+    <div class="footer-line-box">
+      <div class="qr"><img src="images/qr-05.jpg" alt="QR Code LINE @BMTA05"></div>
+      <div class="label"><a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener">LINE OA<br>สหกรณ์ 05</a></div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>&copy; 2569 สหกรณ์ออมทรัพย์ องค์การขนส่งมวลชนกรุงเทพ จำกัด — สงวนลิขสิทธิ์</div>
+    <div>จำนวนผู้เข้าชมเว็บไซต์ : 12,568</div>
+    <div style="width:100%;text-align:center;margin-top:6px;opacity:.7">Powered by <strong>METSYS</strong></div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-wrap">
+  <a href="https://line.me/R/ti/p/@bmta05" target="_blank" rel="noopener" class="fab-btn fab-line" aria-label="LINE OA @BMTA05">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="20" fill="#06C755"/><path d="M20 8C13.37 8 8 12.48 8 17.98c0 4.96 4.4 9.12 10.35 9.9.4.09.95.27 1.09.62.13.32.08.82.04 1.14l-.18 1.06c-.05.32-.25 1.27 1.11.69 1.36-.58 7.35-4.33 10.03-7.41C32.28 21.8 33 19.96 33 18c0-5.52-5.8-10-13-10z" fill="#fff"/></svg>
+  </a>
+  <button class="fab-btn fab-top" id="fabTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="กลับด้านบน">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:#fff"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<script>
+function doSearch() {
+  var q = document.getElementById('searchInput').value.trim();
+  if (q) window.location.href = 'news.html';
+}
+(function () {
+  var btn = document.getElementById('fabTop');
+  window.addEventListener('scroll', function () {
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+})();
+function scrollToLoan(id) {
+  var el = document.getElementById('loan-' + id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+<style>.update-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0453c;margin-left:5px;vertical-align:middle;animation:pdot 2s ease-in-out infinite}@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.7}}</style>
+<script>
+(function(){
+  var API_KEY='AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE='https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE+'/meta/lastUpdate?key='+API_KEY).then(function(r){return r.json();}).then(function(doc){
+    if(!doc.fields) return;
+    var ts=parseInt(doc.fields.timestamp.integerValue||'0');
+    var seen=parseInt(localStorage.getItem('newsLastSeen')||'0');
+    if(ts>seen){
+      document.querySelectorAll('a.nav-link[href="news.html"]').forEach(function(el){
+        if(!el.querySelector('.update-dot')){
+          var dot=document.createElement('span');
+          dot.className='update-dot';
+          el.appendChild(dot);
+        }
+      });
+    }
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function() {
+  var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE = 'https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE + '/siteImages?key=' + API_KEY)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      (data.documents || []).forEach(function(doc) {
+        var f = doc.fields;
+        if (!f || !f.originalPath || !f.url) return;
+        var path = f.originalPath.stringValue;
+        var url = f.url.stringValue;
+        document.querySelectorAll('img[src="' + path + '"]').forEach(function(img) {
+          img.src = url;
+        });
+      });
+    })
+    .catch(function() {});
+})();
+</script>
+</body>
+</html>

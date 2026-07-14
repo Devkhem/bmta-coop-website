@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin Chatbot | สหกรณ์ออมทรัพย์ฯ 05</title>
+<title>Admin CMS | สหกรณ์ออมทรัพย์ฯ 05</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --navy: #0c2c54; --navy-2: #123a6b; --gold: #f4b740;
-    --bg: #eef2f6; --card: #fff; --text: #1b2b40; --muted: #6b7a8d;
+    --bg: #f0f3f7; --card: #fff; --text: #1b2b40; --muted: #6b7a8d;
     --border: #e3e8ef; --green: #2bb673; --red: #e0453c; --r: 12px;
   }
   html, body { font-family: 'Prompt', sans-serif; background: var(--bg); color: var(--text); height: 100%; }
 
-  /* LOGIN */
   .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--navy),var(--navy-2)); padding:20px; }
   .login-box { background:var(--card); border-radius:var(--r); padding:36px 32px; width:100%; max-width:360px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.3); }
   .login-box h1 { font-size:18px; font-weight:700; margin-bottom:4px; }
@@ -25,55 +24,93 @@
   .login-box button:hover { background:var(--navy-2); }
   .login-error { color:var(--red); font-size:12.5px; margin-top:10px; min-height:16px; }
 
-  /* CHAT LAYOUT */
-  .chat-app { display:none; flex-direction:column; height:100vh; }
-  .chat-app.show { display:flex; }
-  .chat-topbar { background:var(--navy); color:#fff; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
-  .chat-topbar h1 { font-size:15px; font-weight:600; display:flex; align-items:center; gap:8px; }
-  .chat-topbar .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
-  .chat-topbar-actions { display:flex; gap:8px; }
-  .chat-topbar-actions a, .chat-topbar-actions button { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:50px; font-size:11.5px; font-family:inherit; font-weight:500; cursor:pointer; text-decoration:none; }
-  .chat-topbar-actions a:hover, .chat-topbar-actions button:hover { background:rgba(255,255,255,0.2); }
+  .admin-panel { display:none; min-height:100vh; }
+  .admin-panel.show { display:block; }
+  .admin-topbar { background:var(--navy); color:#fff; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+  .admin-topbar h1 { font-size:15px; font-weight:600; display:flex; align-items:center; gap:8px; }
+  .admin-topbar .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
+  .admin-topbar-actions { display:flex; gap:8px; align-items:center; }
+  .admin-topbar-actions a, .admin-topbar-actions button { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:6px 14px; border-radius:50px; font-size:11.5px; font-family:inherit; font-weight:500; cursor:pointer; text-decoration:none; }
+  .admin-topbar-actions a:hover, .admin-topbar-actions button:hover { background:rgba(255,255,255,0.2); }
 
-  .chat-messages { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px; background:#f8fafc; }
-  .msg { display:flex; gap:10px; max-width:85%; animation:fadeIn .3s; }
-  .msg.bot { align-self:flex-start; }
-  .msg.user { align-self:flex-end; flex-direction:row-reverse; }
-  .msg-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-  .msg.bot .msg-avatar { background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff; }
-  .msg.user .msg-avatar { background:var(--gold); }
-  .msg-bubble { padding:12px 16px; border-radius:16px; font-size:13.5px; line-height:1.7; }
-  .msg.bot .msg-bubble { background:#fff; border:1px solid var(--border); border-top-left-radius:4px; }
-  .msg.user .msg-bubble { background:var(--navy); color:#fff; border-top-right-radius:4px; }
-  .msg-bubble code { background:rgba(0,0,0,0.06); padding:2px 6px; border-radius:4px; font-size:12px; }
-  .msg-bubble strong { color:var(--navy); }
-  .msg.user .msg-bubble strong { color:var(--gold); }
+  .admin-tabs { background:#fff; border-bottom:1px solid var(--border); display:flex; gap:0; padding:0 24px; position:sticky; top:49px; z-index:99; }
+  .admin-tab { padding:14px 20px; font-size:13px; font-weight:600; color:var(--muted); border-bottom:3px solid transparent; cursor:pointer; transition:all .2s; font-family:inherit; background:none; border-top:none; border-left:none; border-right:none; }
+  .admin-tab:hover { color:var(--navy); }
+  .admin-tab.active { color:var(--navy); border-bottom-color:var(--gold); }
 
-  .quick-btns { display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 12px; flex-shrink:0; background:#f8fafc; }
-  .quick-btn { padding:7px 14px; border-radius:50px; border:1.5px solid var(--border); background:#fff; font-family:inherit; font-size:12px; font-weight:500; color:var(--navy); cursor:pointer; transition:all .2s; }
-  .quick-btn:hover { border-color:var(--navy); background:rgba(12,44,84,0.05); }
+  .admin-content { max-width:1000px; margin:0 auto; padding:24px; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
 
-  .chat-input-wrap { display:flex; gap:8px; padding:12px 20px; background:#fff; border-top:1px solid var(--border); flex-shrink:0; align-items:center; }
-  .chat-input-wrap input { flex:1; border:1.5px solid var(--border); border-radius:50px; padding:10px 18px; font-family:inherit; font-size:13.5px; outline:none; }
-  .chat-input-wrap input:focus { border-color:var(--gold); }
-  .chat-input-wrap button { width:42px; height:42px; border-radius:50%; border:none; background:var(--navy); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .chat-input-wrap button:hover { background:var(--navy-2); }
-  .img-upload-btn { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--border); background:#fff; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
-  .img-upload-btn:hover { border-color:var(--navy); color:var(--navy); background:rgba(12,44,84,0.05); }
-  .img-upload-btn.has-img { border-color:var(--green); color:var(--green); background:rgba(43,182,115,0.08); }
-  .img-preview-bar { display:none; align-items:center; gap:10px; padding:8px 20px; background:#f0f9f4; border-top:1px solid #c8edd9; flex-shrink:0; }
-  .img-preview-bar.show { display:flex; }
-  .img-preview-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; border:1.5px solid #c8edd9; flex-shrink:0; }
-  .img-preview-info { flex:1; min-width:0; }
-  .img-preview-info span { display:block; font-size:12px; color:var(--green); font-weight:600; }
-  .img-preview-info small { display:block; font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .img-preview-remove { width:28px; height:28px; border-radius:50%; border:none; background:rgba(224,69,60,0.1); color:var(--red); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s; }
-  .img-preview-remove:hover { background:rgba(224,69,60,0.2); }
-  .msg-img { max-width:220px; border-radius:12px; margin-top:6px; border:1px solid var(--border); cursor:pointer; }
+  .form-card { background:var(--card); border-radius:var(--r); padding:28px; box-shadow:0 4px 20px rgba(0,0,0,0.06); margin-bottom:24px; }
+  .form-card h2 { font-size:16px; font-weight:700; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+  .form-row { margin-bottom:16px; }
+  .form-row label { display:block; font-size:12.5px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .form-row input, .form-row select, .form-row textarea { width:100%; border:1.5px solid var(--border); border-radius:8px; padding:10px 14px; font-family:inherit; font-size:13.5px; outline:none; transition:border .2s; }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color:var(--gold); }
+  .form-row textarea { resize:vertical; min-height:100px; }
+  .form-row-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-row small { display:block; margin-top:4px; font-size:11px; color:var(--muted); }
 
-  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-  .typing .msg-bubble::after { content:'...'; animation:dots 1s infinite; }
-  @keyframes dots { 0%,20% { content:'.'; } 40% { content:'..'; } 60%,100% { content:'...'; } }
+  .img-upload-area { border:2px dashed var(--border); border-radius:var(--r); padding:24px; text-align:center; cursor:pointer; transition:all .2s; position:relative; }
+  .img-upload-area:hover { border-color:var(--gold); background:rgba(244,183,64,0.03); }
+  .img-upload-area.has-img { border-color:var(--green); background:rgba(43,182,115,0.03); }
+  .img-upload-area input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .img-upload-area .upload-icon { font-size:2rem; margin-bottom:8px; }
+  .img-upload-area .upload-text { font-size:12.5px; color:var(--muted); }
+  .img-upload-area .upload-text strong { color:var(--navy); }
+  .img-preview { max-width:200px; max-height:150px; border-radius:8px; margin:10px auto 0; object-fit:cover; }
+
+  .btn-publish { width:100%; padding:13px; border:none; border-radius:8px; background:var(--green); color:#fff; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+  .btn-publish:hover { background:#249e63; transform:translateY(-1px); box-shadow:0 6px 20px rgba(43,182,115,0.3); }
+  .btn-publish:disabled { background:var(--muted); cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .news-item { background:var(--card); border-radius:var(--r); padding:16px 20px; margin-bottom:12px; display:flex; align-items:center; gap:16px; box-shadow:0 2px 10px rgba(0,0,0,0.04); transition:all .2s; }
+  .news-item:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .news-item-img { width:60px; height:60px; border-radius:8px; object-fit:cover; flex-shrink:0; background:var(--bg); }
+  .news-item-placeholder { width:60px; height:60px; border-radius:8px; flex-shrink:0; background:linear-gradient(135deg,var(--navy),var(--navy-2)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; }
+  .news-item-body { flex:1; min-width:0; }
+  .news-item-body h4 { font-size:13.5px; font-weight:600; margin-bottom:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .news-item-body .meta { font-size:11.5px; color:var(--muted); display:flex; gap:12px; }
+  .btn-del { width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(224,69,60,0.2); background:rgba(224,69,60,0.05); color:var(--red); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; flex-shrink:0; }
+  .btn-del:hover { background:rgba(224,69,60,0.15); border-color:var(--red); }
+
+  .empty-state { text-align:center; padding:48px 24px; color:var(--muted); }
+  .empty-state .icon { font-size:3rem; margin-bottom:12px; }
+
+  .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+  .stat-card { background:var(--card); border-radius:var(--r); padding:18px 20px; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+  .stat-card .num { font-size:24px; font-weight:700; color:var(--navy); }
+  .stat-card .label { font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+  .toast { position:fixed; bottom:24px; right:24px; padding:12px 20px; border-radius:8px; color:#fff; font-size:13px; font-weight:500; z-index:9999; transform:translateY(100px); opacity:0; transition:all .3s; }
+  .toast.show { transform:translateY(0); opacity:1; }
+  .toast.success { background:var(--green); }
+  .toast.error { background:var(--red); }
+
+  @media(max-width:600px) {
+    .form-row-2col { grid-template-columns:1fr; }
+    .stats-row { grid-template-columns:1fr; }
+    .admin-content { padding:16px; }
+  }
+
+  /* IMAGE MANAGER */
+  .img-cat-block { margin-bottom:28px; }
+  .img-cat-title { font-size:13.5px; font-weight:700; color:var(--navy); margin-bottom:12px; padding-bottom:8px; border-bottom:2px solid var(--border); }
+  .img-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; }
+  .img-slot { background:var(--card); border-radius:var(--r); overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.05); transition:all .2s; position:relative; }
+  .img-slot:hover { box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+  .img-slot-thumb { width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--bg); display:block; }
+  .img-slot-body { padding:10px 12px; }
+  .img-slot-label { font-size:11.5px; font-weight:600; line-height:1.4; margin-bottom:8px; min-height:32px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .img-slot-btn { width:100%; padding:7px; border:1.5px solid var(--navy); border-radius:6px; background:#fff; color:var(--navy); font-family:inherit; font-size:11px; font-weight:600; cursor:pointer; position:relative; overflow:hidden; transition:all .2s; }
+  .img-slot-btn:hover { background:var(--navy); color:#fff; }
+  .img-slot-btn input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .img-slot.overridden::after { content:'✓ อัปเดตแล้ว'; position:absolute; top:8px; left:8px; background:var(--green); color:#fff; font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:50px; }
+  .img-slot.uploading .img-slot-thumb { opacity:0.4; }
+  .img-slot-progress { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); color:#fff; font-size:11px; font-weight:600; }
+  .img-slot.uploading .img-slot-progress { display:flex; }
+  .img-note { background:rgba(244,183,64,0.1); border:1px solid rgba(244,183,64,0.3); border-radius:8px; padding:12px 16px; font-size:12px; color:var(--navy); margin-bottom:20px; line-height:1.6; }
 </style>
 </head>
 <body>
@@ -81,188 +118,709 @@
 <!-- LOGIN -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-box">
-    <div style="font-size:2.5rem;margin-bottom:12px">🤖</div>
-    <h1>Admin Chatbot</h1>
-    <p>สหกรณ์ออมทรัพย์ ขสมก. 05</p>
+    <div style="font-size:2.5rem;margin-bottom:12px">🔐</div>
+    <h1>Admin CMS</h1>
+    <p>สหกรณ์ออมทรัพย์ ขสมก. 05 — จัดการเนื้อหาเว็บไซต์</p>
     <input type="password" id="passInput" placeholder="รหัสผ่านผู้ดูแลระบบ" autocomplete="off" />
     <button type="button" id="loginBtn">เข้าสู่ระบบ</button>
     <div class="login-error" id="loginError"></div>
   </div>
 </div>
 
-<!-- CHAT APP -->
-<div id="chatApp" class="chat-app">
-  <div class="chat-topbar">
-    <h1><span class="dot"></span> Admin Chatbot — สหกรณ์ 05</h1>
-    <div class="chat-topbar-actions">
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-panel">
+  <div class="admin-topbar">
+    <h1><span class="dot"></span> Admin CMS — สหกรณ์ 05</h1>
+    <div class="admin-topbar-actions">
       <a href="index.html" target="_blank">ดูเว็บไซต์</a>
+      <a href="news.html" target="_blank">ดูหน้าข่าว</a>
       <button onclick="logout()">ออกจากระบบ</button>
     </div>
   </div>
 
-  <div class="chat-messages" id="chatMessages">
-    <div class="msg bot">
-      <div class="msg-avatar">🤖</div>
-      <div class="msg-bubble">สวัสดีครับ! ผมเป็น <strong>Admin Bot</strong> ของสหกรณ์ออมทรัพย์ ขสมก. 05<br><br>พี่สามารถสั่งแก้ไขเว็บได้เลย เช่น:<br>• "แก้ดอกเบี้ยเป็น 10%"<br>• "เปลี่ยนเบอร์โทร"<br>• "เพิ่มข่าวใหม่"<br>• "เปลี่ยนรูปผู้บริหาร"<br><br>หรือกดปุ่มด่วนด้านล่างได้เลยครับ</div>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="switchTab('add')">เพิ่มข่าวใหม่</button>
+    <button class="admin-tab" onclick="switchTab('list')">รายการข่าว</button>
+    <button class="admin-tab" onclick="switchTab('videos')">วิดีโอ</button>
+    <button class="admin-tab" onclick="switchTab('images')">รูปภาพเว็บไซต์</button>
+  </div>
+
+  <div class="admin-content">
+    <!-- TAB: ADD NEWS -->
+    <div id="tabAdd" class="tab-content active">
+      <div class="form-card">
+        <h2>📝 เพิ่มข่าวใหม่</h2>
+        <div class="form-row">
+          <label>หัวข้อข่าว *</label>
+          <input type="text" id="newsTitle" placeholder="เช่น ประชาสัมพันธ์ กรกฎาคม 2569" />
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>หมวดหมู่ *</label>
+            <select id="newsCat">
+              <option value="ประชาสัมพันธ์">ประชาสัมพันธ์</option>
+              <option value="สวัสดิการ">สวัสดิการ</option>
+              <option value="กิจกรรม">กิจกรรม</option>
+              <option value="การเงิน">การเงิน</option>
+              <option value="ผลการดำเนินงาน">ผลการดำเนินงาน</option>
+              <option value="วารสาร">วารสาร</option>
+              <option value="ข่าวสารสหกรณ์">ข่าวสารสหกรณ์</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>วันที่เผยแพร่ *</label>
+            <input type="date" id="newsDate" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>เนื้อหาย่อ (แสดงในหน้ารวมข่าว)</label>
+          <textarea id="newsExcerpt" rows="2" placeholder="สรุปสั้นๆ 1-2 บรรทัด"></textarea>
+        </div>
+        <div class="form-row">
+          <label>เนื้อหาเต็ม (แสดงในหน้ารายละเอียด)</label>
+          <textarea id="newsContent" rows="6" placeholder="พิมพ์เนื้อหาข่าว...&#10;&#10;แต่ละย่อหน้าคั่นด้วยบรรทัดว่าง&#10;บรรทัดที่เริ่มด้วย • หรือ - จะเป็นรายการ&#10;บรรทัดที่เริ่มด้วย ## จะเป็นหัวข้อย่อย"></textarea>
+          <small>Tips: บรรทัดว่าง = ย่อหน้าใหม่ | เริ่มด้วย • = รายการ | เริ่มด้วย ## = หัวข้อย่อย</small>
+        </div>
+        <div class="form-row">
+          <label>รูปภาพประกอบ</label>
+          <div class="img-upload-area" id="imgUploadArea">
+            <input type="file" id="newsImage" accept="image/*" onchange="handleImageUpload(this)" />
+            <div id="uploadPlaceholder">
+              <div class="upload-icon">🖼️</div>
+              <div class="upload-text"><strong>คลิกเพื่อเลือกรูป</strong> หรือลากไฟล์มาวาง<br>รองรับ JPG, PNG (แนะนำ 800x400px)</div>
+            </div>
+            <img id="imgPreview" class="img-preview" style="display:none" />
+          </div>
+        </div>
+        <button class="btn-publish" id="btnPublish" onclick="publishNews()">🚀 เผยแพร่ข่าว</button>
+      </div>
     </div>
-  </div>
 
-  <div class="quick-btns" id="quickBtns">
-    <button class="quick-btn" onclick="sendQuick(this)">ดูข้อมูลเว็บปัจจุบัน</button>
-    <button class="quick-btn" onclick="sendQuick(this)">แก้ไขอัตราดอกเบี้ย</button>
-    <button class="quick-btn" onclick="sendQuick(this)">แก้ไขเวลาทำการ</button>
-    <button class="quick-btn" onclick="sendQuick(this)">แก้ไขที่อยู่สำนักงาน</button>
-    <button class="quick-btn" onclick="sendQuick(this)">แก้ไขรายชื่อผู้บริหาร</button>
-    <button class="quick-btn" onclick="sendQuick(this)">เพิ่มข่าวประชาสัมพันธ์</button>
-    <button class="quick-btn" onclick="sendQuick(this)">แก้ไขเบอร์โทร/LINE</button>
-    <button class="quick-btn" onclick="sendQuick(this)">ดู deploy ล่าสุด</button>
-  </div>
-
-  <!-- IMAGE PREVIEW BAR -->
-  <div class="img-preview-bar" id="imgPreviewBar">
-    <img class="img-preview-thumb" id="imgPreviewThumb" src="" alt="preview" />
-    <div class="img-preview-info">
-      <span>รูปภาพพร้อมส่ง</span>
-      <small id="imgPreviewName"></small>
+    <!-- TAB: NEWS LIST -->
+    <div id="tabList" class="tab-content">
+      <div class="stats-row">
+        <div class="stat-card"><div class="num" id="statTotal">-</div><div class="label">ข่าวทั้งหมด</div></div>
+        <div class="stat-card"><div class="num" id="statMonth">-</div><div class="label">เดือนนี้</div></div>
+        <div class="stat-card"><div class="num" id="statCat">-</div><div class="label">หมวดหมู่</div></div>
+      </div>
+      <div id="newsList"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
     </div>
-    <button class="img-preview-remove" onclick="clearImage()" title="ลบรูป" aria-label="ลบรูปภาพ">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
 
-  <div class="chat-input-wrap">
-    <input type="file" id="imgFileInput" accept="image/*" style="display:none" onchange="handleImageSelect(this)" />
-    <button class="img-upload-btn" id="imgUploadBtn" onclick="document.getElementById('imgFileInput').click()" title="แนบรูปภาพ" aria-label="เลือกรูปภาพจากเครื่อง">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="3"/>
-        <circle cx="8.5" cy="8.5" r="1.5"/>
-        <polyline points="21 15 16 10 5 21"/>
-      </svg>
-    </button>
-    <input type="text" id="chatInput" placeholder="พิมพ์คำสั่งแก้ไขเว็บ..." onkeypress="if(event.key==='Enter')sendMsg()" />
-    <button onclick="sendMsg()" aria-label="ส่ง">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2 21L23 12 2 3v7l15 2-15 2v7z"/></svg>
-    </button>
+    <!-- TAB: VIDEOS -->
+    <div id="tabVideos" class="tab-content">
+      <div class="form-card">
+        <h2>🎬 เพิ่มวิดีโอใหม่</h2>
+        <div class="form-row">
+          <label>ชื่อวิดีโอ *</label>
+          <input type="text" id="vidTitle" placeholder="เช่น บริการทางการเงิน สหกรณ์ออมทรัพย์ ขสมก. 05" />
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>หมวดหมู่ *</label>
+            <select id="vidCat">
+              <option value="ความรู้ทางการเงิน">ความรู้ทางการเงิน</option>
+              <option value="ประชาสัมพันธ์">ประชาสัมพันธ์</option>
+              <option value="กิจกรรม">กิจกรรม</option>
+              <option value="สวัสดิการ">สวัสดิการ</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>วันที่เผยแพร่ *</label>
+            <input type="date" id="vidDate" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>คำอธิบายสั้นๆ</label>
+          <textarea id="vidDesc" rows="2" placeholder="สรุปเนื้อหาวิดีโอ 1-2 บรรทัด"></textarea>
+        </div>
+        <div class="form-row">
+          <label>ไฟล์วิดีโอ *</label>
+          <div class="img-upload-area" id="vidUploadArea">
+            <input type="file" id="vidFile" accept="video/*" onchange="handleVideoUpload(this)" />
+            <div id="vidUploadPlaceholder">
+              <div class="upload-icon">🎬</div>
+              <div class="upload-text"><strong>คลิกเพื่อเลือกไฟล์วิดีโอ</strong> หรือลากไฟล์มาวาง<br>รองรับ MP4 (ไม่เกิน 200MB)</div>
+            </div>
+            <video id="vidPreview" class="img-preview" style="display:none" controls></video>
+          </div>
+        </div>
+        <button class="btn-publish" id="btnPublishVideo" onclick="publishVideo()">🚀 เผยแพร่วิดีโอ</button>
+      </div>
+
+      <div class="form-card">
+        <h2>📺 วิดีโอทั้งหมด</h2>
+        <div id="videoList"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
+      </div>
+    </div>
+
+    <!-- TAB: IMAGE MANAGER -->
+    <div id="tabImages" class="tab-content">
+      <div class="img-note">
+        🖼️ <strong>จัดการรูปภาพเว็บไซต์</strong> — คลิกรูปไหนก็ได้เพื่ออัปโหลดรูปใหม่แทนที่ รูปจะถูกบันทึกแบบ<strong>คุณภาพเต็ม ไม่บีบอัด</strong> และอัปเดตบนเว็บไซต์ทันทีทุกหน้าที่ใช้รูปนี้
+      </div>
+      <div id="imageManager"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
+    </div>
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
+var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+var PROJECT = 'bmta-coop-05';
+var BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
 var PASS = 'BMTACOOP1234';
+var GCS_BUCKET = 'bmta-coop-05-images';
+var allNews = [];
+var selectedNewsImageFile = null;
+var imageOverrides = {};
+var allVideos = [];
+var selectedVideoFile = null;
 
-var siteInfo = {
-  url: 'https://bmta-coop-05.netlify.app',
-  admin: 'https://bmta-coop-05.netlify.app/admin.html',
-  netlify: 'https://app.netlify.com/projects/bmta-coop-05',
-  address: '99/55 ถ. บางกรวย-ไทรน้อย ต. บางรักพัฒนา อ. บางบัวทอง นนทบุรี 11110',
-  phone: '02-197-6690',
-  line: '@bmta05',
-  website: 'bmta05.thaicoop.org',
-  hours: '08:30–16:00 น. (จ–ศ)',
-  interest: 'เงินกู้สามัญ/ฉุกเฉิน/พิเศษ: 11% ต่อปี, ปรับโครงสร้างหนี้: 9% ต่อปี',
-  savings: 'ออมทรัพย์พิเศษ: 3.50% ต่อปี, ออมทรัพย์ผู้เกษียณ: 3.50% ต่อปี',
-  board: [
-    'นายคมสัน โชติประดิษฐ์ — ประธานกรรมการ',
-    'นางสาวสุรัตน์ เหลือประเสริฐ — รองประธานกรรมการ',
-    'นายบุญยงค์ ชัยศรี — รองประธานกรรมการ',
-    'นายสมชาย วิเชียรศรี — ผู้จัดการ',
-    'พ.ต. ดร. ฉัตรแก้ว โพธิ์ทองนาค — รองผู้จัดการ',
-    'นายธวัชชัย ทัศนแทน — ผู้จัดการสาขา',
-    'นายสมชาย พงศ์สรฤทธิ์ — ผู้จัดการสาขา',
-    'นายประกาศ วงษ์เจริญ — ผู้จัดการสาขา',
-    'นายไชยา อยู่อ่อน — ผู้จัดการสาขา'
-  ]
-};
-
-function findResponse(q) {
-  var lower = q.toLowerCase();
-
-  if (lower.match(/ข้อมูล|สถานะ|ปัจจุบัน|สรุป/)) {
-    return '📊 <strong>ข้อมูลเว็บปัจจุบัน</strong><br><br>' +
-      '🌐 URL: <code>' + siteInfo.url + '</code><br>' +
-      '📍 ที่อยู่: ' + siteInfo.address + '<br>' +
-      '📞 โทร: ' + siteInfo.phone + '<br>' +
-      '💬 LINE: ' + siteInfo.line + '<br>' +
-      '🕘 เวลาทำการ: ' + siteInfo.hours + '<br>' +
-      '📈 ดอกเบี้ยเงินกู้: ' + siteInfo.interest + '<br>' +
-      '🏦 ดอกเบี้ยเงินฝาก: ' + siteInfo.savings;
-  }
-
-  if (lower.match(/ดอกเบี้ย|interest/)) {
-    return '📈 <strong>อัตราดอกเบี้ยปัจจุบัน</strong><br><br>' +
-      '💼 เงินกู้: ' + siteInfo.interest + '<br>' +
-      '🏦 เงินฝาก: ' + siteInfo.savings + '<br><br>' +
-      '✏️ ต้องการแก้ไข? พิมพ์แบบนี้:<br>' +
-      '• "เปลี่ยนดอกเบี้ยเงินกู้เป็น 10%"<br>' +
-      '• "เปลี่ยนดอกเบี้ยเงินฝากเป็น 4%"<br><br>' +
-      '⚠️ การแก้ไขจริงต้องใช้ <strong>Claude Code</strong> deploy ให้ — บอก Claude ว่า "แก้ดอกเบี้ยเป็น X%"';
-  }
-
-  if (lower.match(/เวลา|ทำการ|เปิด|ปิด/)) {
-    return '🕘 <strong>เวลาทำการปัจจุบัน</strong><br><br>' +
-      siteInfo.hours + '<br><br>' +
-      '✏️ ต้องการเปลี่ยน? บอก Claude Code: "เปลี่ยนเวลาทำการเป็น XX:XX–XX:XX"';
-  }
-
-  if (lower.match(/ที่อยู่|สำนักงาน|address/)) {
-    return '📍 <strong>ที่อยู่สำนักงานปัจจุบัน</strong><br><br>' +
-      siteInfo.address + '<br><br>' +
-      '✏️ ต้องการเปลี่ยน? บอก Claude Code: "เปลี่ยนที่อยู่เป็น ..."';
-  }
-
-  if (lower.match(/ผู้บริหาร|กรรมการ|board|ทำเนียบ/)) {
-    var list = siteInfo.board.map(function(b, i) { return (i+1) + '. ' + b; }).join('<br>');
-    return '👥 <strong>รายชื่อผู้บริหารปัจจุบัน</strong><br><br>' + list + '<br><br>' +
-      '✏️ ต้องการแก้ไข? บอก Claude Code:<br>• "เปลี่ยนชื่อผู้บริหาร ..."<br>• "เปลี่ยนรูปผู้บริหาร" (ส่งรูปให้ Claude)';
-  }
-
-  if (lower.match(/ข่าว|ประชาสัมพันธ์|news|เพิ่มข่าว/)) {
-    return '📰 <strong>จัดการข่าวประชาสัมพันธ์</strong><br><br>' +
-      'ข่าวปัจจุบัน 9 รายการ อยู่ในหน้า:<br>' +
-      '• <code>news.html</code> — หน้ารวมข่าว<br>' +
-      '• <code>news-detail.html</code> — รายละเอียดข่าว<br><br>' +
-      '✏️ ต้องการเพิ่มข่าวใหม่? บอก Claude Code:<br>' +
-      '"เพิ่มข่าว [หัวข้อ] วันที่ [วันที่] เนื้อหา [...]"';
-  }
-
-  if (lower.match(/เบอร์|โทร|line|ไลน์|ติดต่อ/)) {
-    return '📞 <strong>ข้อมูลติดต่อปัจจุบัน</strong><br><br>' +
-      '📞 โทร: ' + siteInfo.phone + '<br>' +
-      '💬 LINE: ' + siteInfo.line + '<br>' +
-      '🌐 เว็บ: ' + siteInfo.website + '<br><br>' +
-      '✏️ ต้องการเปลี่ยน? บอก Claude Code: "เปลี่ยนเบอร์โทรเป็น ..."';
-  }
-
-  if (lower.match(/deploy|อัพเดท|อัปเดต|ล่าสุด/)) {
-    return '🚀 <strong>ข้อมูล Deploy</strong><br><br>' +
-      '🌐 เว็บ: <code>' + siteInfo.url + '</code><br>' +
-      '⚙️ Netlify: <code>' + siteInfo.netlify + '</code><br>' +
-      '🔐 Admin: <code>' + siteInfo.admin + '</code><br><br>' +
-      'ทุกครั้งที่แก้ไขผ่าน Claude Code จะ deploy อัตโนมัติ';
-  }
-
-  if (lower.match(/help|ช่วย|ทำอะไร|คำสั่ง/)) {
-    return '🤖 <strong>คำสั่งที่ใช้ได้</strong><br><br>' +
-      '📊 "ดูข้อมูลเว็บ" — ดูสรุปข้อมูลทั้งหมด<br>' +
-      '📈 "ดอกเบี้ย" — ดู/แก้อัตราดอกเบี้ย<br>' +
-      '🕘 "เวลาทำการ" — ดู/แก้เวลาทำการ<br>' +
-      '📍 "ที่อยู่" — ดู/แก้ที่อยู่สำนักงาน<br>' +
-      '👥 "ผู้บริหาร" — ดูรายชื่อผู้บริหาร<br>' +
-      '📰 "ข่าว" — จัดการข่าวประชาสัมพันธ์<br>' +
-      '📞 "เบอร์โทร" — ดู/แก้ข้อมูลติดต่อ<br>' +
-      '🚀 "deploy" — ดูข้อมูล deploy<br><br>' +
-      '💡 การแก้ไขจริงให้บอก <strong>Claude Code</strong> ในแชท จะแก้ไข + deploy ให้ทันที';
-  }
-
-  return '🤔 ขออภัยครับ ไม่เข้าใจคำสั่งนี้<br><br>ลองพิมพ์ "help" เพื่อดูคำสั่งที่ใช้ได้ หรือกดปุ่มด่วนด้านล่างครับ<br><br>💡 <strong>Tip:</strong> ถ้าต้องการแก้ไขเว็บจริง ให้เปิด Claude Code แล้วพิมพ์สิ่งที่ต้องการแก้ไขได้เลย';
+// Uploads a file to Cloud Storage at full quality (no resize/compression) and returns its public URL
+function uploadFileToGCS(file, pathPrefix) {
+  var ext = (file.name.match(/\.[^.]+$/) || ['.jpg'])[0];
+  var objectName = pathPrefix + '_' + Date.now() + ext;
+  var uploadUrl = 'https://storage.googleapis.com/upload/storage/v1/b/' + GCS_BUCKET + '/o?uploadType=media&name=' + encodeURIComponent(objectName);
+  return fetch(uploadUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    body: file
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ (HTTP ' + r.status + ')');
+    return r.json();
+  })
+  .then(function(obj) {
+    return 'https://storage.googleapis.com/' + GCS_BUCKET + '/' + obj.name;
+  });
 }
 
-// LOGIN
+var IMAGE_INVENTORY = [
+  { cat: 'โลโก้และข้อมูลทั่วไป', items: [
+    { path: 'images/logo-coop.png', label: 'ตราสหกรณ์ (โลโก้)' },
+    { path: 'images/S__32137241_0.jpg', label: 'รูปหน้าปก / อาคารสหกรณ์' },
+    { path: 'images/maps.jpg', label: 'แผนที่สำนักงาน' },
+    { path: 'images/qr-05.jpg', label: 'QR Code LINE OA' },
+    { path: 'images/line-finance.png', label: 'LINE การเงิน' },
+    { path: 'images/welfare.png', label: 'สวัสดิการ' }
+  ]},
+  { cat: 'ปกข่าว / บทความ', items: [
+    { path: 'images/cover-pr.png', label: 'ปกข่าวประชาสัมพันธ์' },
+    { path: 'images/cover-welfare.png', label: 'ปกทุนการศึกษา/สวัสดิการ' },
+    { path: 'images/cover-activities.png', label: 'ปกกิจกรรม' },
+    { path: 'images/cover-newsletter.png', label: 'ปกวารสาร' },
+    { path: 'images/contact-channels.png', label: 'ช่องทางติดต่อ' },
+    { path: 'images/news-jun-69.png', label: 'ข่าวมิถุนายน 2569' },
+    { path: 'images/news-may-69.png', label: 'ข่าวพฤษภาคม 2569' }
+  ]},
+  { cat: 'กิจกรรม / ที่พักตากอากาศ', items: [
+    { path: 'images/santorini.png', label: 'ซานโตรินี่ (ที่พัก)' },
+    { path: 'images/santorini2.png', label: 'จองที่พัก' },
+    { path: 'images/santorini-main.jpg', label: 'สานสัมพันธ์สมาชิก ครั้งที่ 4' },
+    { path: 'images/santorini-pic1.jpg', label: 'วัดถ้ำแจง' },
+    { path: 'images/santorini-pic2.jpg', label: 'วนอุทยานปราณบุรี' },
+    { path: 'images/santorini-pic3.jpg', label: 'ตลาดน้ำอัมพวา' }
+  ]},
+  { cat: 'เอกสาร / อัตราดอกเบี้ย', items: [
+    { path: 'images/loan-docs-poster.png.jpg', label: 'โปสเตอร์เอกสารยื่นกู้' },
+    { path: 'images/reg-general-new.png', label: 'เงินกู้สามัญ' },
+    { path: 'images/reg-emergency.png', label: 'เงินกู้ฉุกเฉิน' },
+    { path: 'images/reg-special.png', label: 'เงินกู้พิเศษ' },
+    { path: 'images/reg-guarantee.png', label: 'วงเงินค้ำประกัน' },
+    { path: 'images/reg-interest.png', label: 'อัตราดอกเบี้ย' },
+    { path: 'images/reg-shares.png', label: 'เพิ่มหุ้น' }
+  ]},
+  { cat: 'คณะกรรมการสหกรณ์', items: [
+    { path: 'images/board-komsan.jpg', label: 'นายคมสัน โชติประดิษฐ์ (ประธาน)' },
+    { path: 'images/board-surat.jpg', label: 'นางสาวสุรัตน์ เหลือประเสริฐ' },
+    { path: 'images/board-boonyong.jpg', label: 'นายบุญยงค์ ชัยศรี' },
+    { path: 'images/board-somchai.png', label: 'นายสมชาย วิเชียรศรี (ผู้จัดการ)' },
+    { path: 'images/board-chatkaew.jpg', label: 'พ.ต. ดร. ฉัตรแก้ว โพธิ์ทองนาค' },
+    { path: 'images/board-tawatchai.jpg', label: 'นายธวัชชัย ทัศนแทน' },
+    { path: 'images/board-somchai2.jpeg', label: 'นายสมชาย พงศ์สรฤทธิ์' },
+    { path: 'images/board-prakat.png', label: 'นายประกาศ วงษ์เจริญ' },
+    { path: 'images/board-chaiya.jpeg', label: 'นายไชยา อยู่อ่อน' }
+  ]}
+];
+
+// === FIRESTORE API ===
+function apiUrl(path) { return BASE + path + '?key=' + API_KEY; }
+
+function loadNews() {
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'news' }],
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }]
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    allNews = [];
+    results.forEach(function(item) {
+      if (item.document) {
+        var f = item.document.fields;
+        var docPath = item.document.name.split('/');
+        allNews.push({
+          _docId: docPath[docPath.length - 1],
+          id: fVal(f.id),
+          title: fVal(f.title),
+          category: fVal(f.category),
+          date: fVal(f.date),
+          timestamp: fVal(f.timestamp),
+          excerpt: fVal(f.excerpt),
+          content: fVal(f.content),
+          image: fVal(f.image),
+          author: fVal(f.author)
+        });
+      }
+    });
+    renderNewsList();
+    updateStats();
+  })
+  .catch(function(e) { console.error('Load error:', e); });
+}
+
+function fVal(field) {
+  if (!field) return '';
+  return field.stringValue || field.integerValue || field.doubleValue || '';
+}
+
+function publishNews() {
+  var title = document.getElementById('newsTitle').value.trim();
+  var category = document.getElementById('newsCat').value;
+  var dateVal = document.getElementById('newsDate').value;
+  var excerpt = document.getElementById('newsExcerpt').value.trim();
+  var content = document.getElementById('newsContent').value.trim();
+
+  if (!title) { showToast('กรุณากรอกหัวข้อข่าว', 'error'); return; }
+  if (!dateVal) { showToast('กรุณาเลือกวันที่', 'error'); return; }
+
+  var btn = document.getElementById('btnPublish');
+  btn.disabled = true;
+  btn.textContent = selectedNewsImageFile ? 'กำลังอัปโหลดรูป...' : 'กำลังเผยแพร่...';
+
+  var timestamp = new Date(dateVal).getTime();
+  var docId = 'news_' + timestamp + '_' + Math.random().toString(36).substr(2, 5);
+
+  var imageUploadPromise = selectedNewsImageFile
+    ? uploadFileToGCS(selectedNewsImageFile, 'news/' + docId)
+    : Promise.resolve('');
+
+  imageUploadPromise
+  .then(function(imageUrl) {
+    btn.textContent = 'กำลังเผยแพร่...';
+    var body = {
+      fields: {
+        id: { stringValue: docId },
+        title: { stringValue: title },
+        category: { stringValue: category },
+        date: { stringValue: formatThaiDate(dateVal) },
+        timestamp: { integerValue: String(timestamp) },
+        excerpt: { stringValue: excerpt || title },
+        content: { stringValue: textToHtml(content) },
+        image: { stringValue: imageUrl },
+        author: { stringValue: 'ฝ่ายประชาสัมพันธ์' }
+      }
+    };
+    return fetch(BASE + '/news/' + docId + '?key=' + API_KEY, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(function() {
+    btn.disabled = false;
+    btn.textContent = '🚀 เผยแพร่ข่าว';
+    showToast('เผยแพร่ข่าวเรียบร้อย! (รูปคุณภาพเต็ม ไม่บีบอัด)', 'success');
+    clearForm();
+    loadNews();
+    markSiteUpdated(title);
+  })
+  .catch(function(e) {
+    btn.disabled = false;
+    btn.textContent = '🚀 เผยแพร่ข่าว';
+    showToast('เกิดข้อผิดพลาด: ' + e.message, 'error');
+  });
+}
+
+function markSiteUpdated(title) {
+  fetch(BASE + '/meta/lastUpdate?key=' + API_KEY, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fields: {
+        timestamp: { integerValue: String(Date.now()) },
+        title: { stringValue: title }
+      }
+    })
+  }).catch(function() {});
+}
+
+function deleteNews(docId, title) {
+  if (!confirm('ลบข่าว "' + title + '" หรือไม่?')) return;
+  fetch(BASE + '/news/' + docId + '?key=' + API_KEY, { method: 'DELETE' })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showToast('ลบข่าวเรียบร้อย', 'success');
+    loadNews();
+  })
+  .catch(function(e) { showToast('ลบไม่สำเร็จ: ' + e.message, 'error'); });
+}
+
+// === VIDEOS ===
+function handleVideoUpload(input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 200 * 1024 * 1024) { showToast('ไฟล์วิดีโอใหญ่เกิน 200MB', 'error'); input.value = ''; return; }
+  selectedVideoFile = file;
+  var previewUrl = URL.createObjectURL(file);
+  var preview = document.getElementById('vidPreview');
+  preview.src = previewUrl;
+  preview.style.display = 'block';
+  document.getElementById('vidUploadPlaceholder').style.display = 'none';
+  document.getElementById('vidUploadArea').classList.add('has-img');
+}
+
+function loadVideos() {
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'videos' }],
+        orderBy: [{ field: { fieldPath: 'timestamp' }, direction: 'DESCENDING' }]
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    allVideos = [];
+    (results || []).forEach(function(item) {
+      if (item.document) {
+        var f = item.document.fields;
+        var docPath = item.document.name.split('/');
+        allVideos.push({
+          _docId: docPath[docPath.length - 1],
+          id: fVal(f.id),
+          title: fVal(f.title),
+          category: fVal(f.category),
+          date: fVal(f.date),
+          timestamp: fVal(f.timestamp),
+          description: fVal(f.description),
+          url: fVal(f.url)
+        });
+      }
+    });
+    renderVideoList();
+  })
+  .catch(function(e) { console.error('Load videos error:', e); });
+}
+
+function publishVideo() {
+  var title = document.getElementById('vidTitle').value.trim();
+  var category = document.getElementById('vidCat').value;
+  var dateVal = document.getElementById('vidDate').value;
+  var description = document.getElementById('vidDesc').value.trim();
+
+  if (!title) { showToast('กรุณากรอกชื่อวิดีโอ', 'error'); return; }
+  if (!dateVal) { showToast('กรุณาเลือกวันที่', 'error'); return; }
+  if (!selectedVideoFile) { showToast('กรุณาเลือกไฟล์วิดีโอ', 'error'); return; }
+
+  var btn = document.getElementById('btnPublishVideo');
+  btn.disabled = true;
+  btn.textContent = 'กำลังอัปโหลดวิดีโอ...';
+
+  var timestamp = new Date(dateVal).getTime();
+  var docId = 'vid_' + timestamp + '_' + Math.random().toString(36).substr(2, 5);
+
+  uploadFileToGCS(selectedVideoFile, 'videos/' + docId)
+  .then(function(videoUrl) {
+    btn.textContent = 'กำลังเผยแพร่...';
+    var body = {
+      fields: {
+        id: { stringValue: docId },
+        title: { stringValue: title },
+        category: { stringValue: category },
+        date: { stringValue: formatThaiDate(dateVal) },
+        timestamp: { integerValue: String(timestamp) },
+        description: { stringValue: description || title },
+        url: { stringValue: videoUrl }
+      }
+    };
+    return fetch(BASE + '/videos/' + docId + '?key=' + API_KEY, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(function() {
+    btn.disabled = false;
+    btn.textContent = '🚀 เผยแพร่วิดีโอ';
+    showToast('เผยแพร่วิดีโอเรียบร้อย!', 'success');
+    clearVideoForm();
+    loadVideos();
+    markSiteUpdated(title);
+  })
+  .catch(function(e) {
+    btn.disabled = false;
+    btn.textContent = '🚀 เผยแพร่วิดีโอ';
+    showToast('เกิดข้อผิดพลาด: ' + e.message, 'error');
+  });
+}
+
+function deleteVideo(docId, title) {
+  if (!confirm('ลบวิดีโอ "' + title + '" หรือไม่?')) return;
+  fetch(BASE + '/videos/' + docId + '?key=' + API_KEY, { method: 'DELETE' })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showToast('ลบวิดีโอเรียบร้อย', 'success');
+    loadVideos();
+  })
+  .catch(function(e) { showToast('ลบไม่สำเร็จ: ' + e.message, 'error'); });
+}
+
+function renderVideoList() {
+  var container = document.getElementById('videoList');
+  if (allVideos.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">🎬</div><p>ยังไม่มีวิดีโอ เพิ่มวิดีโอด้านบนเพื่อเริ่มต้น</p></div>';
+    return;
+  }
+  var html = '';
+  allVideos.forEach(function(item) {
+    html += '<div class="news-item">' +
+      '<div class="news-item-placeholder">🎬</div>' +
+      '<div class="news-item-body"><h4>' + esc(item.title) + '</h4>' +
+      '<div class="meta"><span>📅 ' + esc(item.date) + '</span><span>📁 ' + esc(item.category) + '</span></div></div>' +
+      '<button class="btn-del" onclick="deleteVideo(\'' + item._docId + '\',\'' + esc(item.title).replace(/'/g,"\\'") + '\')" title="ลบ">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>' +
+      '</button></div>';
+  });
+  container.innerHTML = html;
+}
+
+function clearVideoForm() {
+  document.getElementById('vidTitle').value = '';
+  document.getElementById('vidDesc').value = '';
+  document.getElementById('vidFile').value = '';
+  document.getElementById('vidPreview').style.display = 'none';
+  document.getElementById('vidUploadPlaceholder').style.display = '';
+  document.getElementById('vidUploadArea').classList.remove('has-img');
+  selectedVideoFile = null;
+  document.getElementById('vidDate').value = new Date().toISOString().split('T')[0];
+}
+
+// === RENDER ===
+function renderNewsList() {
+  var container = document.getElementById('newsList');
+  if (allNews.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>ยังไม่มีข่าว กดแท็บ "เพิ่มข่าวใหม่" เพื่อเริ่มต้น</p></div>';
+    return;
+  }
+  var html = '';
+  allNews.forEach(function(item) {
+    var imgHtml = item.image
+      ? '<img class="news-item-img" src="' + item.image + '" alt="" />'
+      : '<div class="news-item-placeholder">📰</div>';
+    html += '<div class="news-item">' + imgHtml +
+      '<div class="news-item-body"><h4>' + esc(item.title) + '</h4>' +
+      '<div class="meta"><span>📅 ' + esc(item.date) + '</span><span>📁 ' + esc(item.category) + '</span></div></div>' +
+      '<button class="btn-del" onclick="deleteNews(\'' + item._docId + '\',\'' + esc(item.title).replace(/'/g,"\\'") + '\')" title="ลบ">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>' +
+      '</button></div>';
+  });
+  container.innerHTML = html;
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = allNews.length;
+  var now = new Date();
+  var thisMonth = allNews.filter(function(n) {
+    var ts = parseInt(n.timestamp);
+    return ts && new Date(ts).getMonth() === now.getMonth() && new Date(ts).getFullYear() === now.getFullYear();
+  }).length;
+  document.getElementById('statMonth').textContent = thisMonth;
+  var cats = {};
+  allNews.forEach(function(n) { if(n.category) cats[n.category] = true; });
+  document.getElementById('statCat').textContent = Object.keys(cats).length;
+}
+
+// === IMAGE (full quality, no resize/compression — uploaded to Cloud Storage on publish) ===
+function handleImageUpload(input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 15MB', 'error'); return; }
+  selectedNewsImageFile = file;
+  var previewUrl = URL.createObjectURL(file);
+  document.getElementById('imgPreview').src = previewUrl;
+  document.getElementById('imgPreview').style.display = 'block';
+  document.getElementById('uploadPlaceholder').style.display = 'none';
+  document.getElementById('imgUploadArea').classList.add('has-img');
+}
+
+// === IMAGE MANAGER (full quality, no compression) ===
+function pathToDocId(path) { return path.replace(/[\/\.]/g, '_'); }
+
+function loadImageOverrides() {
+  fetch(BASE + '/siteImages?key=' + API_KEY)
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    imageOverrides = {};
+    (data.documents || []).forEach(function(doc) {
+      var f = doc.fields;
+      if (f && f.originalPath && f.url) {
+        imageOverrides[f.originalPath.stringValue] = f.url.stringValue;
+      }
+    });
+    renderImageManager();
+  })
+  .catch(function() { renderImageManager(); });
+}
+
+function renderImageManager() {
+  var container = document.getElementById('imageManager');
+  var html = '';
+  IMAGE_INVENTORY.forEach(function(group) {
+    html += '<div class="img-cat-block"><div class="img-cat-title">' + group.cat + '</div><div class="img-grid">';
+    group.items.forEach(function(item) {
+      var docId = pathToDocId(item.path);
+      var thumbSrc = imageOverrides[item.path] || item.path;
+      var isOverridden = !!imageOverrides[item.path];
+      html += '<div class="img-slot' + (isOverridden ? ' overridden' : '') + '" id="slot-' + docId + '">' +
+        '<img class="img-slot-thumb" src="' + thumbSrc + '" alt="" onerror="this.style.opacity=0.2" />' +
+        '<div class="img-slot-progress">กำลังอัปโหลด...</div>' +
+        '<div class="img-slot-body">' +
+        '<div class="img-slot-label">' + esc(item.label) + '</div>' +
+        '<button class="img-slot-btn">📤 เปลี่ยนรูป<input type="file" accept="image/*" onchange="uploadImageOverride(\'' + item.path.replace(/'/g, "\\'") + '\',this)" /></button>' +
+        '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function uploadImageOverride(path, input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 15MB', 'error'); return; }
+
+  var docId = pathToDocId(path);
+  var slot = document.getElementById('slot-' + docId);
+  slot.classList.add('uploading');
+
+  uploadFileToGCS(file, 'overrides/' + docId)
+  .then(function(publicUrl) {
+    return fetch(BASE + '/siteImages/' + docId + '?key=' + API_KEY, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          originalPath: { stringValue: path },
+          url: { stringValue: publicUrl },
+          updatedAt: { integerValue: String(Date.now()) }
+        }
+      })
+    });
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('บันทึกข้อมูลไม่สำเร็จ');
+    showToast('อัปเดตรูปภาพเรียบร้อย! คุณภาพเต็ม ไม่บีบอัด', 'success');
+    loadImageOverrides();
+  })
+  .catch(function(e) {
+    slot.classList.remove('uploading');
+    showToast(e.message, 'error');
+  });
+}
+
+// === HELPERS ===
+function textToHtml(text) {
+  if (!text) return '';
+  var lines = text.split('\n');
+  var html = '', inList = false;
+  lines.forEach(function(line) {
+    line = line.trim();
+    if (!line) { if (inList) { html += '</ul>'; inList = false; } return; }
+    if (line.startsWith('## ')) {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += '<h3>' + esc(line.substring(3)) + '</h3>';
+    } else if (line.startsWith('• ') || line.startsWith('- ')) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += '<li>' + esc(line.substring(2)) + '</li>';
+    } else {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += '<p>' + esc(line) + '</p>';
+    }
+  });
+  if (inList) html += '</ul>';
+  return html;
+}
+
+function formatThaiDate(dateStr) {
+  var d = new Date(dateStr);
+  var months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + (d.getFullYear() + 543);
+}
+
+function esc(str) { var d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
+
+function clearForm() {
+  document.getElementById('newsTitle').value = '';
+  document.getElementById('newsExcerpt').value = '';
+  document.getElementById('newsContent').value = '';
+  document.getElementById('newsImage').value = '';
+  document.getElementById('imgPreview').style.display = 'none';
+  document.getElementById('uploadPlaceholder').style.display = '';
+  document.getElementById('imgUploadArea').classList.remove('has-img');
+  selectedNewsImageFile = null;
+  document.getElementById('newsDate').value = new Date().toISOString().split('T')[0];
+}
+
+function showToast(msg, type) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + type + ' show';
+  setTimeout(function() { el.classList.remove('show'); }, 3000);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+  if (tab === 'add') {
+    document.querySelectorAll('.admin-tab')[0].classList.add('active');
+    document.getElementById('tabAdd').classList.add('active');
+  } else if (tab === 'list') {
+    document.querySelectorAll('.admin-tab')[1].classList.add('active');
+    document.getElementById('tabList').classList.add('active');
+  } else if (tab === 'videos') {
+    document.querySelectorAll('.admin-tab')[2].classList.add('active');
+    document.getElementById('tabVideos').classList.add('active');
+  } else {
+    document.querySelectorAll('.admin-tab')[3].classList.add('active');
+    document.getElementById('tabImages').classList.add('active');
+  }
+}
+
+// === LOGIN ===
 document.getElementById('loginBtn').addEventListener('click', function() {
-  var key = document.getElementById('passInput').value.trim();
-  if (key === PASS) {
-    sessionStorage.setItem('adminKey', key);
+  if (document.getElementById('passInput').value.trim() === PASS) {
+    sessionStorage.setItem('adminKey', PASS);
     document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('chatApp').classList.add('show');
+    document.getElementById('adminPanel').classList.add('show');
+    startAdmin();
   } else {
     document.getElementById('loginError').textContent = 'รหัสผ่านไม่ถูกต้อง';
   }
@@ -273,94 +831,24 @@ document.getElementById('passInput').addEventListener('keypress', function(e) {
 
 if (sessionStorage.getItem('adminKey') === PASS) {
   document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('chatApp').classList.add('show');
+  document.getElementById('adminPanel').classList.add('show');
+  startAdmin();
+}
+
+function startAdmin() {
+  document.getElementById('newsDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('vidDate').value = new Date().toISOString().split('T')[0];
+  loadNews();
+  loadVideos();
+  loadImageOverrides();
 }
 
 function logout() {
   sessionStorage.removeItem('adminKey');
-  document.getElementById('chatApp').classList.remove('show');
+  document.getElementById('adminPanel').classList.remove('show');
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('passInput').value = '';
   document.getElementById('loginError').textContent = '';
-}
-
-function addMsg(text, isUser) {
-  var wrap = document.getElementById('chatMessages');
-  var div = document.createElement('div');
-  div.className = 'msg ' + (isUser ? 'user' : 'bot');
-  div.innerHTML = '<div class="msg-avatar">' + (isUser ? '👤' : '🤖') + '</div>' +
-    '<div class="msg-bubble">' + text + '</div>';
-  wrap.appendChild(div);
-  wrap.scrollTop = wrap.scrollHeight;
-}
-
-var selectedImage = null;
-
-function handleImageSelect(input) {
-  var file = input.files[0];
-  if (!file) return;
-  selectedImage = file;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    document.getElementById('imgPreviewThumb').src = e.target.result;
-    document.getElementById('imgPreviewName').textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB)';
-    document.getElementById('imgPreviewBar').classList.add('show');
-    document.getElementById('imgUploadBtn').classList.add('has-img');
-  };
-  reader.readAsDataURL(file);
-}
-
-function clearImage() {
-  selectedImage = null;
-  document.getElementById('imgFileInput').value = '';
-  document.getElementById('imgPreviewBar').classList.remove('show');
-  document.getElementById('imgUploadBtn').classList.remove('has-img');
-}
-
-function addMsgWithImage(text, imgSrc, imgName, isUser) {
-  var wrap = document.getElementById('chatMessages');
-  var div = document.createElement('div');
-  div.className = 'msg ' + (isUser ? 'user' : 'bot');
-  div.innerHTML = '<div class="msg-avatar">' + (isUser ? '👤' : '🤖') + '</div>' +
-    '<div class="msg-bubble">' +
-    (text ? text + '<br>' : '') +
-    '<img class="msg-img" src="' + imgSrc + '" alt="' + imgName + '" onclick="window.open(this.src)" />' +
-    '<small style="font-size:11px;opacity:.7;margin-top:4px;display:block">' + imgName + '</small>' +
-    '</div>';
-  wrap.appendChild(div);
-  wrap.scrollTop = wrap.scrollHeight;
-}
-
-function sendMsg() {
-  var input = document.getElementById('chatInput');
-  var q = input.value.trim();
-  if (!q && !selectedImage) return;
-  input.value = '';
-
-  if (selectedImage) {
-    var reader = new FileReader();
-    var file = selectedImage;
-    reader.onload = function(e) {
-      addMsgWithImage(q || 'แนบรูปภาพ', e.target.result, file.name, true);
-      clearImage();
-      setTimeout(function() {
-        var reply = q ? findResponse(q) : '🖼️ ได้รับรูปภาพ <strong>' + file.name + '</strong> แล้วครับ<br><br>ต้องการใช้รูปนี้ทำอะไร? เช่น:<br>• "ใช้รูปนี้เป็นรูปผู้บริหาร"<br>• "ใช้รูปนี้เป็นรูปหน้าปก"<br>• "ใช้รูปนี้เป็นรูปข่าว"';
-        addMsg(reply, false);
-      }, 400);
-    };
-    reader.readAsDataURL(file);
-    return;
-  }
-
-  addMsg(q, true);
-  setTimeout(function() {
-    addMsg(findResponse(q), false);
-  }, 400);
-}
-
-function sendQuick(btn) {
-  document.getElementById('chatInput').value = btn.textContent;
-  sendMsg();
 }
 </script>
 </body>
