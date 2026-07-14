@@ -143,6 +143,7 @@
     <button class="admin-tab" onclick="switchTab('list')">รายการข่าว</button>
     <button class="admin-tab" onclick="switchTab('videos')">วิดีโอ</button>
     <button class="admin-tab" onclick="switchTab('images')">รูปภาพเว็บไซต์</button>
+    <button class="admin-tab" onclick="switchTab('ticker')">ข้อความวิ่ง</button>
   </div>
 
   <div class="admin-content">
@@ -260,6 +261,19 @@
         🖼️ <strong>จัดการรูปภาพเว็บไซต์</strong> — คลิกรูปไหนก็ได้เพื่ออัปโหลดรูปใหม่แทนที่ รูปจะถูกบันทึกแบบ<strong>คุณภาพเต็ม ไม่บีบอัด</strong> และอัปเดตบนเว็บไซต์ทันทีทุกหน้าที่ใช้รูปนี้
       </div>
       <div id="imageManager"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
+    </div>
+
+    <!-- TAB: TICKER -->
+    <div id="tabTicker" class="tab-content">
+      <div class="form-card">
+        <h2>📢 ข้อความวิ่ง (Ticker)</h2>
+        <p style="color:#6b7a8d;font-size:.85rem;margin:-8px 0 14px">ข้อความแถบวิ่งใต้เมนู แสดงบนหน้า หน้าแรก, ข่าวสาร, ข่าวรายวัน, กิจกรรม, บริการ, หุ้น, ติดต่อ (รวม 7 หน้า) — หนึ่งบรรทัด = หนึ่งข้อความ</p>
+        <div class="form-row">
+          <label>รายการข้อความ</label>
+          <textarea id="tickerText" rows="8" placeholder="🆕 ข่าวประชาสัมพันธ์ มิถุนายน 2569 →&#10;🏖️ สรุปกิจกรรมทัศนศึกษา ซานโตรินี่ หัวหิน เขาเต่า&#10;💰 ดอกเบี้ยเงินกู้สามัญ 11% ต่อปี"></textarea>
+        </div>
+        <button class="btn-publish" id="btnSaveTicker" onclick="saveTicker()">💾 บันทึกข้อความวิ่ง</button>
+      </div>
     </div>
   </div>
 </div>
@@ -746,6 +760,47 @@ function uploadImageOverride(path, input) {
   });
 }
 
+function loadTicker() {
+  fetch(BASE + '/meta/ticker?key=' + API_KEY)
+  .then(function(r) { return r.json(); })
+  .then(function(doc) {
+    var text = doc && doc.fields && doc.fields.text ? doc.fields.text.stringValue : '';
+    document.getElementById('tickerText').value = text || '';
+  })
+  .catch(function() {});
+}
+
+function saveTicker() {
+  var text = document.getElementById('tickerText').value.trim();
+  if (!text) { showToast('กรุณากรอกข้อความอย่างน้อย 1 บรรทัด', 'error'); return; }
+
+  var btn = document.getElementById('btnSaveTicker');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  fetch(BASE + '/meta/ticker?key=' + API_KEY, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fields: {
+        text: { stringValue: text },
+        updatedAt: { integerValue: String(Date.now()) }
+      }
+    })
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    btn.disabled = false;
+    btn.textContent = '💾 บันทึกข้อความวิ่ง';
+    showToast('บันทึกข้อความวิ่งเรียบร้อย! อัปเดตบนเว็บไซต์ทันที', 'success');
+  })
+  .catch(function(e) {
+    btn.disabled = false;
+    btn.textContent = '💾 บันทึกข้อความวิ่ง';
+    showToast('เกิดข้อผิดพลาด: ' + e.message, 'error');
+  });
+}
+
 // === HELPERS ===
 function textToHtml(text) {
   if (!text) return '';
@@ -808,9 +863,12 @@ function switchTab(tab) {
   } else if (tab === 'videos') {
     document.querySelectorAll('.admin-tab')[2].classList.add('active');
     document.getElementById('tabVideos').classList.add('active');
-  } else {
+  } else if (tab === 'images') {
     document.querySelectorAll('.admin-tab')[3].classList.add('active');
     document.getElementById('tabImages').classList.add('active');
+  } else {
+    document.querySelectorAll('.admin-tab')[4].classList.add('active');
+    document.getElementById('tabTicker').classList.add('active');
   }
 }
 
@@ -841,6 +899,7 @@ function startAdmin() {
   loadNews();
   loadVideos();
   loadImageOverrides();
+  loadTicker();
 }
 
 function logout() {

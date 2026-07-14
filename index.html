@@ -1751,5 +1751,21 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeVide
   window.applyImageOverrides();
 })();
 </script>
+<script>
+(function(){
+  var API_KEY='AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE='https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE+'/meta/ticker?key='+API_KEY).then(function(r){return r.json();}).then(function(doc){
+    var text=doc&&doc.fields&&doc.fields.text?doc.fields.text.stringValue:'';
+    if(!text) return;
+    var items=text.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    if(!items.length) return;
+    var sep='&nbsp;&nbsp;|&nbsp;&nbsp;';
+    var html=items.join(sep)+sep;
+    var el=document.querySelector('.ticker-text');
+    if(el) el.innerHTML=html+html;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
