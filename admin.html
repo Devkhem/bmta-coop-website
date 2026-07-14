@@ -284,7 +284,7 @@
 var API_KEY = 'AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
 var PROJECT = 'bmta-coop-05';
 var BASE = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
-var PASS = 'BMTACOOP1234';
+var SESSION_KEY = 'adminSession';
 var GCS_BUCKET = 'bmta-coop-05-images';
 var allNews = [];
 var selectedNewsImageFile = null;
@@ -872,26 +872,65 @@ function switchTab(tab) {
   }
 }
 
-// === LOGIN ===
+// === LOGIN (verified server-side via Netlify Function) ===
+function showAdminPanel() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminPanel').classList.add('show');
+  startAdmin();
+}
+
 document.getElementById('loginBtn').addEventListener('click', function() {
-  if (document.getElementById('passInput').value.trim() === PASS) {
-    sessionStorage.setItem('adminKey', PASS);
-    document.getElementById('loginScreen').style.display = 'none';
-    document.getElementById('adminPanel').classList.add('show');
-    startAdmin();
-  } else {
-    document.getElementById('loginError').textContent = 'รหัสผ่านไม่ถูกต้อง';
-  }
+  var pass = document.getElementById('passInput').value.trim();
+  var btn = document.getElementById('loginBtn');
+  var errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'กำลังตรวจสอบ...';
+
+  fetch('/.netlify/functions/admin-login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pass })
+  })
+  .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+  .then(function(res) {
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+    if (!res.ok) { errEl.textContent = 'รหัสผ่านไม่ถูกต้อง'; return; }
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(res.data));
+    showAdminPanel();
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = 'เข้าสู่ระบบ';
+    errEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ลองใหม่อีกครั้ง';
+  });
 });
 document.getElementById('passInput').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') document.getElementById('loginBtn').click();
 });
 
-if (sessionStorage.getItem('adminKey') === PASS) {
-  document.getElementById('loginScreen').style.display = 'none';
-  document.getElementById('adminPanel').classList.add('show');
-  startAdmin();
-}
+(function() {
+  var raw = sessionStorage.getItem(SESSION_KEY);
+  if (!raw) return;
+  var session;
+  try { session = JSON.parse(raw); } catch (e) { sessionStorage.removeItem(SESSION_KEY); return; }
+  if (!session || !session.token || session.expires < Date.now()) {
+    sessionStorage.removeItem(SESSION_KEY);
+    return;
+  }
+  fetch('/.netlify/functions/admin-verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token: session.token })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data && data.valid) showAdminPanel();
+    else sessionStorage.removeItem(SESSION_KEY);
+  })
+  .catch(function() {});
+})();
 
 function startAdmin() {
   document.getElementById('newsDate').value = new Date().toISOString().split('T')[0];
@@ -903,7 +942,7 @@ function startAdmin() {
 }
 
 function logout() {
-  sessionStorage.removeItem('adminKey');
+  sessionStorage.removeItem(SESSION_KEY);
   document.getElementById('adminPanel').classList.remove('show');
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('passInput').value = '';
