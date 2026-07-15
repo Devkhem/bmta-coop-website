@@ -309,23 +309,23 @@
 
     <div class="grid-3">
 
-      <div class="act-card" style="border:2px solid var(--accent);position:relative">
+      <div class="act-card" style="border:2px solid var(--accent);position:relative" id="ssCardWrap">
         <div class="act-banner" style="overflow:hidden;padding:0">
-          <img src="images/santorini-main.jpg" alt="สานสัมพันธ์สมาชิก ครั้งที่ 4" style="width:100%;height:100%;object-fit:cover">
-          <span class="act-status status-open" style="position:absolute;top:.75rem;right:.75rem">เปิดรับสมัคร</span>
-          <span style="position:absolute;top:.75rem;left:.75rem;background:var(--accent);color:var(--primary-dark);padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:800">เหลือ 10 ที่!</span>
+          <img src="images/santorini-main.jpg" alt="สานสัมพันธ์สมาชิก ครั้งที่ 4" style="width:100%;height:100%;object-fit:cover" id="ssCardImg">
+          <span class="act-status status-open" style="position:absolute;top:.75rem;right:.75rem" id="ssStatusBadge">เปิดรับสมัคร</span>
+          <span style="position:absolute;top:.75rem;left:.75rem;background:var(--accent);color:var(--primary-dark);padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:800" id="ssSpotsBadge">เหลือ 10 ที่!</span>
         </div>
         <div class="act-body">
           <span class="act-tag">ท่องเที่ยว</span>
-          <h3>โครงการสานสัมพันธ์สมาชิก ครั้งที่ 4/2569</h3>
-          <p>เชื่อมความสัมพันธ์ สร้างความทรงจำที่ดี ไปด้วยกัน ณ ซานโตรีนี เขาเต่า ประจวบคีรีขันธ์</p>
+          <h3 id="ssTitle">โครงการสานสัมพันธ์สมาชิก ครั้งที่ 4/2569</h3>
+          <p id="ssDesc">เชื่อมความสัมพันธ์ สร้างความทรงจำที่ดี ไปด้วยกัน ณ ซานโตรีนี เขาเต่า ประจวบคีรีขันธ์</p>
           <div class="act-meta">
-            <span>📅 4 – 5 กรกฎาคม 2569</span>
-            <span>📍 ซานโตรีนี เขาเต่า ประจวบคีรีขันธ์</span>
+            <span id="ssDate">📅 4 – 5 กรกฎาคม 2569</span>
+            <span id="ssLocation">📍 ซานโตรีนี เขาเต่า ประจวบคีรีขันธ์</span>
             <span>👥 สมาชิกสหกรณ์ฯ05 เท่านั้น</span>
             <span>🆓 เข้าร่วมฟรี! ไม่มีค่าใช้จ่าย</span>
           </div>
-          <a class="register-btn" href="activity-sansampan4.html">ดูรายละเอียด &amp; สมัคร →</a>
+          <a class="register-btn" href="activity-sansampan4.html" id="ssRegisterBtn">ดูรายละเอียด &amp; สมัคร →</a>
         </div>
       </div>
 
@@ -487,6 +487,46 @@ document.querySelectorAll('.f-btn').forEach(function(btn) {
     var html=items.join(sep)+sep;
     var el=document.querySelector('.ticker-text');
     if(el) el.innerHTML=html+html;
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var API_KEY='AIzaSyD9Ic_fKZjnctqhldua1cFM52kDM1uKN3s';
+  var BASE='https://firestore.googleapis.com/v1/projects/bmta-coop-05/databases/(default)/documents';
+  fetch(BASE+'/meta/santorini?key='+API_KEY).then(function(r){return r.json();}).then(function(doc){
+    var f = doc && doc.fields;
+    if (!f) return;
+    function fv(field) { return field ? (field.stringValue || field.integerValue || '') : ''; }
+
+    var title = document.getElementById('ssTitle');
+    if (title && fv(f.title)) title.textContent = fv(f.title);
+    var desc = document.getElementById('ssDesc');
+    if (desc && fv(f.cardDesc)) desc.textContent = fv(f.cardDesc);
+    var dateEl = document.getElementById('ssDate');
+    if (dateEl && fv(f.dateRange)) dateEl.textContent = '📅 ' + fv(f.dateRange);
+    var locEl = document.getElementById('ssLocation');
+    if (locEl && fv(f.location)) locEl.textContent = '📍 ' + fv(f.location) + (fv(f.locationSub) ? ' ' + fv(f.locationSub) : '');
+    var img = document.getElementById('ssCardImg');
+    if (img && fv(f.coverImage)) img.src = fv(f.coverImage);
+
+    var isOpen = fv(f.status) !== 'closed';
+    var statusBadge = document.getElementById('ssStatusBadge');
+    var spotsBadge = document.getElementById('ssSpotsBadge');
+    var registerBtn = document.getElementById('ssRegisterBtn');
+    if (statusBadge) {
+      statusBadge.textContent = isOpen ? 'เปิดรับสมัคร' : 'เสร็จสิ้นแล้ว';
+      statusBadge.className = 'act-status ' + (isOpen ? 'status-open' : 'status-full');
+    }
+    if (spotsBadge) spotsBadge.style.display = isOpen ? '' : 'none';
+    if (spotsBadge && fv(f.spotsRemaining) !== '') spotsBadge.textContent = 'เหลือ ' + fv(f.spotsRemaining) + ' ที่!';
+    if (registerBtn && !isOpen) {
+      var closedBtn = document.createElement('button');
+      closedBtn.className = 'register-btn';
+      closedBtn.disabled = true;
+      closedBtn.textContent = 'กิจกรรมผ่านไปแล้ว';
+      registerBtn.replaceWith(closedBtn);
+    }
   }).catch(function(){});
 })();
 </script>

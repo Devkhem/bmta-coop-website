@@ -145,6 +145,7 @@
     <button class="admin-tab" onclick="switchTab('videos')">วิดีโอ</button>
     <button class="admin-tab" onclick="switchTab('images')">รูปภาพเว็บไซต์</button>
     <button class="admin-tab" onclick="switchTab('board')">ผู้บริหาร</button>
+    <button class="admin-tab" onclick="switchTab('santorini')">ซานโตรินี่</button>
     <button class="admin-tab" onclick="switchTab('ticker')">ข้อความวิ่ง</button>
   </div>
 
@@ -272,6 +273,94 @@
       </div>
       <button class="btn-publish" style="max-width:220px;margin-bottom:16px" onclick="addBoardMember()">➕ เพิ่มผู้บริหาร</button>
       <div id="boardManager" class="img-grid"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
+    </div>
+
+    <!-- TAB: SANTORINI EVENT -->
+    <div id="tabSantorini" class="tab-content">
+      <div class="img-note">
+        🏖️ <strong>จัดการโครงการสานสัมพันธ์สมาชิก (ซานโตรินี่)</strong> — แก้ไขได้ทั้งการ์ดในหน้ากิจกรรม และหน้ารายละเอียดเต็ม แก้เสร็จกด "บันทึกทั้งหมด" ด้านล่างครั้งเดียว
+      </div>
+
+      <div class="form-card">
+        <h2>สถานะ & ข้อมูลหลัก</h2>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>สถานะ</label>
+            <select id="stStatus">
+              <option value="open">เปิดรับสมัคร</option>
+              <option value="closed">ปิดรับสมัคร / เสร็จสิ้นแล้ว</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>จำนวนที่เหลือ</label>
+            <input type="number" id="stSpotsRemaining" placeholder="10" />
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>ช่วงวันที่จัดกิจกรรม</label>
+            <input type="text" id="stDateRange" placeholder="4 – 5 กรกฎาคม 2569" />
+          </div>
+          <div class="form-row">
+            <label>ระยะเวลา</label>
+            <input type="text" id="stDuration" placeholder="2 วัน 1 คืน" />
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>สถานที่</label>
+            <input type="text" id="stLocation" placeholder="ซานโตรีนี เขาเต่า" />
+          </div>
+          <div class="form-row">
+            <label>สถานที่ (บรรทัดรอง)</label>
+            <input type="text" id="stLocationSub" placeholder="ประจวบคีรีขันธ์" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label>วันปิดรับสมัคร</label>
+          <input type="text" id="stDeadline" placeholder="27 มิถุนายน 2569" />
+        </div>
+        <div class="form-row">
+          <label>ชื่อโครงการ (หัวข้อใหญ่)</label>
+          <input type="text" id="stTitle" placeholder="โครงการสานสัมพันธ์สมาชิก ครั้งที่ 4/2569" />
+        </div>
+        <div class="form-row">
+          <label>คำโปรย (subtitle)</label>
+          <input type="text" id="stSubtitle" placeholder="เชื่อมความสัมพันธ์ สร้างความทรงจำที่ดี ไปด้วยกัน" />
+        </div>
+        <div class="form-row">
+          <label>คำอธิบายรอง (tagline) — แสดงในหน้ารายละเอียด</label>
+          <textarea id="stTagline" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <label>คำอธิบายสั้น — แสดงในการ์ดหน้ากิจกรรม</label>
+          <textarea id="stCardDesc" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <label>รูปหลัก (การ์ด + พื้นหลังหน้ารายละเอียด)</label>
+          <div style="display:flex;align-items:center;gap:12px">
+            <img id="stCoverPreview" src="images/santorini-main.jpg" style="width:80px;height:60px;object-fit:cover;border-radius:8px;flex-shrink:0" />
+            <button type="button" class="img-slot-btn" style="max-width:180px">📤 เปลี่ยนรูป<input type="file" accept="image/*" onchange="selectSantoriniImage('coverImage','stCoverPreview',this)" /></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>สถานที่ท่องเที่ยวไฮไลต์ (4 จุด)</h2>
+        <div id="stHighlightsForm"></div>
+      </div>
+
+      <div class="form-card">
+        <h2>สิทธิประโยชน์สมาชิก (4 ข้อ)</h2>
+        <div id="stBenefitsForm"></div>
+      </div>
+
+      <div class="form-card">
+        <h2>เงื่อนไขการสมัคร (2 ข้อ)</h2>
+        <div id="stConditionsForm"></div>
+      </div>
+
+      <button class="btn-publish" id="btnSaveSantorini" onclick="saveSantorini()">💾 บันทึกทั้งหมด</button>
     </div>
 
     <!-- TAB: TICKER -->
@@ -927,6 +1016,170 @@ function deleteBoardMember(docId, name) {
   .catch(function(e) { showToast('ลบไม่สำเร็จ: ' + e.message, 'error'); });
 }
 
+// === SANTORINI EVENT (single doc meta/santorini — card + full detail page) ===
+var santoriniPhotoFiles = {};
+var STORINI_HIGHLIGHT_DEFAULTS = [
+  { title: 'วัดถ้ำแจง', img: 'images/santorini-pic1.jpg' },
+  { title: 'วนอุทยานปราณบุรี', img: 'images/santorini-pic2.jpg' },
+  { title: 'ตลาดน้ำอัมพวา', img: 'images/santorini-pic3.jpg' },
+  { title: 'ที่พักซานโตรีนี เขาเต่า', img: 'images/santorini-main.jpg' }
+];
+
+function buildSantoriniForm() {
+  var hlHtml = '';
+  for (var i = 1; i <= 4; i++) {
+    hlHtml += '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;padding-bottom:18px;' + (i < 4 ? 'border-bottom:1px solid var(--border)' : '') + '">' +
+      '<div style="flex-shrink:0;text-align:center">' +
+      '<img id="stHl' + i + 'Preview" src="' + STORINI_HIGHLIGHT_DEFAULTS[i-1].img + '" style="width:80px;height:60px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px" />' +
+      '<button type="button" class="img-slot-btn" style="font-size:10px;padding:5px">📤 เปลี่ยนรูป<input type="file" accept="image/*" onchange="selectSantoriniImage(\'highlight' + i + 'Image\',\'stHl' + i + 'Preview\',this)" /></button>' +
+      '</div>' +
+      '<div style="flex:1">' +
+      '<div class="form-row" style="margin-bottom:8px"><label>ชื่อสถานที่ ' + i + '</label><input type="text" id="stHl' + i + 'Title" /></div>' +
+      '<div class="form-row" style="margin-bottom:0"><label>คำอธิบาย</label><input type="text" id="stHl' + i + 'Desc" /></div>' +
+      '</div></div>';
+  }
+  document.getElementById('stHighlightsForm').innerHTML = hlHtml;
+
+  var bnHtml = '';
+  for (var j = 1; j <= 4; j++) {
+    bnHtml += '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;' + (j < 4 ? 'padding-bottom:18px;border-bottom:1px solid var(--border)' : '') + '">' +
+      '<div class="form-row" style="width:70px;flex-shrink:0;margin-bottom:0"><label>ไอคอน</label><input type="text" id="stBn' + j + 'Icon" style="text-align:center;font-size:18px" /></div>' +
+      '<div style="flex:1">' +
+      '<div class="form-row" style="margin-bottom:8px"><label>หัวข้อ ' + j + '</label><input type="text" id="stBn' + j + 'Title" /></div>' +
+      '<div class="form-row" style="margin-bottom:0"><label>คำอธิบาย</label><input type="text" id="stBn' + j + 'Desc" /></div>' +
+      '</div></div>';
+  }
+  document.getElementById('stBenefitsForm').innerHTML = bnHtml;
+
+  var cdHtml = '';
+  for (var k = 1; k <= 2; k++) {
+    cdHtml += '<div style="margin-bottom:' + (k < 2 ? '18px;padding-bottom:18px;border-bottom:1px solid var(--border)' : '0') + '">' +
+      '<div class="form-row" style="margin-bottom:8px"><label>เงื่อนไขข้อ ' + k + '</label><input type="text" id="stCd' + k + 'Title" /></div>' +
+      '<div class="form-row" style="margin-bottom:0"><label>คำอธิบาย</label><input type="text" id="stCd' + k + 'Desc" /></div>' +
+      '</div>';
+  }
+  document.getElementById('stConditionsForm').innerHTML = cdHtml;
+}
+
+function loadSantorini() {
+  buildSantoriniForm();
+  fetch(BASE + '/meta/santorini?key=' + API_KEY)
+  .then(function(r) { return r.json(); })
+  .then(function(doc) {
+    var f = doc && doc.fields;
+    if (!f) return;
+    function setVal(id, val) { var el = document.getElementById(id); if (el && val !== undefined && val !== '') el.value = val; }
+    function setImgSrc(id, val) { var el = document.getElementById(id); if (el && val) el.src = val; }
+
+    var sel = document.getElementById('stStatus');
+    if (sel && fVal(f.status)) sel.value = fVal(f.status);
+    setVal('stSpotsRemaining', fVal(f.spotsRemaining));
+    setVal('stDateRange', fVal(f.dateRange));
+    setVal('stDuration', fVal(f.duration));
+    setVal('stLocation', fVal(f.location));
+    setVal('stLocationSub', fVal(f.locationSub));
+    setVal('stDeadline', fVal(f.deadline));
+    setVal('stTitle', fVal(f.title));
+    setVal('stSubtitle', fVal(f.subtitle));
+    setVal('stTagline', fVal(f.tagline));
+    setVal('stCardDesc', fVal(f.cardDesc));
+    setImgSrc('stCoverPreview', fVal(f.coverImage));
+
+    for (var i = 1; i <= 4; i++) {
+      setVal('stHl' + i + 'Title', fVal(f['highlight' + i + 'Title']));
+      setVal('stHl' + i + 'Desc', fVal(f['highlight' + i + 'Desc']));
+      setImgSrc('stHl' + i + 'Preview', fVal(f['highlight' + i + 'Image']));
+    }
+    for (var j = 1; j <= 4; j++) {
+      setVal('stBn' + j + 'Icon', fVal(f['benefit' + j + 'Icon']));
+      setVal('stBn' + j + 'Title', fVal(f['benefit' + j + 'Title']));
+      setVal('stBn' + j + 'Desc', fVal(f['benefit' + j + 'Desc']));
+    }
+    for (var k = 1; k <= 2; k++) {
+      setVal('stCd' + k + 'Title', fVal(f['condition' + k + 'Title']));
+      setVal('stCd' + k + 'Desc', fVal(f['condition' + k + 'Desc']));
+    }
+  })
+  .catch(function(e) { console.error('Load santorini error:', e); });
+}
+
+function selectSantoriniImage(fieldName, previewId, input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 15MB', 'error'); return; }
+  santoriniPhotoFiles[fieldName] = file;
+  document.getElementById(previewId).src = URL.createObjectURL(file);
+  showToast('เลือกรูปแล้ว — กด "บันทึกทั้งหมด" เพื่ออัปเดต', 'success');
+}
+
+function saveSantorini() {
+  var btn = document.getElementById('btnSaveSantorini');
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  var uploadKeys = Object.keys(santoriniPhotoFiles);
+  var uploadPromises = uploadKeys.map(function(key) {
+    return uploadFileToGCS(santoriniPhotoFiles[key], 'santorini/' + key);
+  });
+
+  Promise.all(uploadPromises).then(function(urls) {
+    var uploaded = {};
+    uploadKeys.forEach(function(key, idx) { uploaded[key] = urls[idx]; });
+
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+    function strField(v) { return { stringValue: v }; }
+
+    var fields = {
+      status: strField(val('stStatus')),
+      spotsRemaining: { integerValue: String(parseInt(val('stSpotsRemaining'), 10) || 0) },
+      dateRange: strField(val('stDateRange')),
+      duration: strField(val('stDuration')),
+      location: strField(val('stLocation')),
+      locationSub: strField(val('stLocationSub')),
+      deadline: strField(val('stDeadline')),
+      title: strField(val('stTitle')),
+      subtitle: strField(val('stSubtitle')),
+      tagline: strField(val('stTagline')),
+      cardDesc: strField(val('stCardDesc')),
+      coverImage: strField(uploaded.coverImage || document.getElementById('stCoverPreview').src),
+      updatedAt: { integerValue: String(Date.now()) }
+    };
+    for (var i = 1; i <= 4; i++) {
+      fields['highlight' + i + 'Title'] = strField(val('stHl' + i + 'Title'));
+      fields['highlight' + i + 'Desc'] = strField(val('stHl' + i + 'Desc'));
+      fields['highlight' + i + 'Image'] = strField(uploaded['highlight' + i + 'Image'] || document.getElementById('stHl' + i + 'Preview').src);
+    }
+    for (var j = 1; j <= 4; j++) {
+      fields['benefit' + j + 'Icon'] = strField(val('stBn' + j + 'Icon'));
+      fields['benefit' + j + 'Title'] = strField(val('stBn' + j + 'Title'));
+      fields['benefit' + j + 'Desc'] = strField(val('stBn' + j + 'Desc'));
+    }
+    for (var k = 1; k <= 2; k++) {
+      fields['condition' + k + 'Title'] = strField(val('stCd' + k + 'Title'));
+      fields['condition' + k + 'Desc'] = strField(val('stCd' + k + 'Desc'));
+    }
+
+    return fetch(BASE + '/meta/santorini?key=' + API_KEY, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields })
+    });
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    btn.disabled = false;
+    btn.textContent = '💾 บันทึกทั้งหมด';
+    showToast('บันทึกข้อมูลซานโตรินี่เรียบร้อย!', 'success');
+    santoriniPhotoFiles = {};
+    markSiteUpdated('โครงการสานสัมพันธ์สมาชิก');
+  })
+  .catch(function(e) {
+    btn.disabled = false;
+    btn.textContent = '💾 บันทึกทั้งหมด';
+    showToast('บันทึกไม่สำเร็จ: ' + e.message, 'error');
+  });
+}
+
 function loadTicker() {
   fetch(BASE + '/meta/ticker?key=' + API_KEY)
   .then(function(r) { return r.json(); })
@@ -1036,8 +1289,11 @@ function switchTab(tab) {
   } else if (tab === 'board') {
     document.querySelectorAll('.admin-tab')[4].classList.add('active');
     document.getElementById('tabBoard').classList.add('active');
-  } else {
+  } else if (tab === 'santorini') {
     document.querySelectorAll('.admin-tab')[5].classList.add('active');
+    document.getElementById('tabSantorini').classList.add('active');
+  } else {
+    document.querySelectorAll('.admin-tab')[6].classList.add('active');
     document.getElementById('tabTicker').classList.add('active');
   }
 }
@@ -1172,6 +1428,7 @@ function startAdmin() {
   loadVideos();
   loadImageOverrides();
   loadBoardMembers();
+  loadSantorini();
   loadTicker();
 }
 
