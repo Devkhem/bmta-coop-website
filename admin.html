@@ -144,6 +144,7 @@
     <button class="admin-tab" onclick="switchTab('list')">รายการข่าว</button>
     <button class="admin-tab" onclick="switchTab('videos')">วิดีโอ</button>
     <button class="admin-tab" onclick="switchTab('images')">รูปภาพเว็บไซต์</button>
+    <button class="admin-tab" onclick="switchTab('board')">ผู้บริหาร</button>
     <button class="admin-tab" onclick="switchTab('ticker')">ข้อความวิ่ง</button>
   </div>
 
@@ -262,6 +263,15 @@
         🖼️ <strong>จัดการรูปภาพเว็บไซต์</strong> — คลิกรูปไหนก็ได้เพื่ออัปโหลดรูปใหม่แทนที่ รูปจะถูกบันทึกแบบ<strong>คุณภาพเต็ม ไม่บีบอัด</strong> และอัปเดตบนเว็บไซต์ทันทีทุกหน้าที่ใช้รูปนี้
       </div>
       <div id="imageManager"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
+    </div>
+
+    <!-- TAB: BOARD MEMBERS -->
+    <div id="tabBoard" class="tab-content">
+      <div class="img-note">
+        👤 <strong>จัดการทำเนียบผู้บริหาร</strong> — รายการนี้แสดงเป็นสไลด์ในหน้าแรก เรียงตามเลข "ลำดับ" จากน้อยไปมาก แก้ไขชื่อ/ตำแหน่ง/รูป/ลำดับแล้วกด "บันทึก" ในแต่ละช่องเพื่ออัปเดต
+      </div>
+      <button class="btn-publish" style="max-width:220px;margin-bottom:16px" onclick="addBoardMember()">➕ เพิ่มผู้บริหาร</button>
+      <div id="boardManager" class="img-grid"><div class="empty-state"><div class="icon">⏳</div><p>กำลังโหลด...</p></div></div>
     </div>
 
     <!-- TAB: TICKER -->
@@ -761,6 +771,162 @@ function uploadImageOverride(path, input) {
   });
 }
 
+// === BOARD MEMBERS (executives — full CRUD: photo + name + role) ===
+var allBoardMembers = [];
+var boardPhotoFiles = {};
+
+function loadBoardMembers() {
+  fetch(BASE + ':runQuery?key=' + API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'boardMembers' }],
+        orderBy: [{ field: { fieldPath: 'order' }, direction: 'ASCENDING' }]
+      }
+    })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(results) {
+    allBoardMembers = [];
+    (results || []).forEach(function(item) {
+      if (item.document) {
+        var f = item.document.fields;
+        var docPath = item.document.name.split('/');
+        allBoardMembers.push({
+          _docId: docPath[docPath.length - 1],
+          name: fVal(f.name),
+          role: fVal(f.role),
+          photo: fVal(f.photo),
+          order: fVal(f.order),
+          highlight: !!(f.highlight && f.highlight.booleanValue)
+        });
+      }
+    });
+    renderBoardManager();
+  })
+  .catch(function(e) { console.error('Load board members error:', e); });
+}
+
+function renderBoardManager() {
+  var container = document.getElementById('boardManager');
+  if (allBoardMembers.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">👤</div><p>ยังไม่มีผู้บริหาร กด "เพิ่มผู้บริหาร" ด้านบนเพื่อเริ่มต้น</p></div>';
+    return;
+  }
+  var html = '';
+  allBoardMembers.forEach(function(m) {
+    html += '<div class="img-slot" id="board-' + m._docId + '">' +
+      '<img class="img-slot-thumb" src="' + esc(m.photo) + '" alt="" onerror="this.style.opacity=0.2" />' +
+      '<div class="img-slot-progress">กำลังบันทึก...</div>' +
+      '<div class="img-slot-body">' +
+      '<input type="text" placeholder="ชื่อ-นามสกุล" value="' + esc(m.name) + '" id="board-name-' + m._docId + '" style="width:100%;margin-bottom:6px;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:11.5px" />' +
+      '<input type="text" placeholder="ตำแหน่ง" value="' + esc(m.role) + '" id="board-role-' + m._docId + '" style="width:100%;margin-bottom:6px;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:11.5px" />' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+      '<input type="number" value="' + esc(m.order) + '" id="board-order-' + m._docId + '" title="ลำดับการแสดง" style="width:56px;padding:6px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:11.5px" />' +
+      '<label style="display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);cursor:pointer"><input type="checkbox" id="board-hl-' + m._docId + '" ' + (m.highlight ? 'checked' : '') + ' style="width:auto"/>ไฮไลต์ (ประธาน)</label>' +
+      '</div>' +
+      '<button class="img-slot-btn" style="margin-bottom:6px">📤 เปลี่ยนรูป<input type="file" accept="image/*" onchange="selectBoardPhoto(\'' + m._docId + '\',this)" /></button>' +
+      '<div style="display:flex;gap:6px">' +
+      '<button class="img-slot-btn" style="border-color:var(--green);color:var(--green)" onclick="saveBoardMember(\'' + m._docId + '\')">💾 บันทึก</button>' +
+      '<button class="img-slot-btn" style="border-color:var(--red);color:var(--red)" onclick="deleteBoardMember(\'' + m._docId + '\',\'' + esc(m.name).replace(/'/g,"\\'") + '\')">🗑️ ลบ</button>' +
+      '</div>' +
+      '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function selectBoardPhoto(docId, input) {
+  var file = input.files[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('ไฟล์ใหญ่เกิน 15MB', 'error'); return; }
+  boardPhotoFiles[docId] = file;
+  var slot = document.getElementById('board-' + docId);
+  slot.querySelector('.img-slot-thumb').src = URL.createObjectURL(file);
+  showToast('เลือกรูปแล้ว — กด "บันทึก" เพื่ออัปเดต', 'success');
+}
+
+function saveBoardMember(docId) {
+  var name = document.getElementById('board-name-' + docId).value.trim();
+  var role = document.getElementById('board-role-' + docId).value.trim();
+  var order = parseInt(document.getElementById('board-order-' + docId).value, 10) || 0;
+  var highlight = document.getElementById('board-hl-' + docId).checked;
+  if (!name) { showToast('กรุณากรอกชื่อ', 'error'); return; }
+
+  var slot = document.getElementById('board-' + docId);
+  slot.classList.add('uploading');
+
+  var photoFile = boardPhotoFiles[docId];
+  var photoPromise = photoFile ? uploadFileToGCS(photoFile, 'board/' + docId) : Promise.resolve(null);
+
+  photoPromise.then(function(newUrl) {
+    var existing = allBoardMembers.filter(function(x) { return x._docId === docId; })[0];
+    var photo = newUrl || (existing ? existing.photo : '');
+    return fetch(BASE + '/boardMembers/' + docId + '?key=' + API_KEY, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          name: { stringValue: name },
+          role: { stringValue: role },
+          photo: { stringValue: photo },
+          order: { integerValue: String(order) },
+          highlight: { booleanValue: highlight },
+          updatedAt: { integerValue: String(Date.now()) }
+        }
+      })
+    });
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showToast('บันทึกข้อมูลผู้บริหารเรียบร้อย', 'success');
+    delete boardPhotoFiles[docId];
+    loadBoardMembers();
+    markSiteUpdated(name);
+  })
+  .catch(function(e) {
+    slot.classList.remove('uploading');
+    showToast('บันทึกไม่สำเร็จ: ' + e.message, 'error');
+  });
+}
+
+function addBoardMember() {
+  var docId = 'board_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+  var maxOrder = 0;
+  allBoardMembers.forEach(function(m) { var o = parseInt(m.order, 10) || 0; if (o > maxOrder) maxOrder = o; });
+
+  fetch(BASE + '/boardMembers/' + docId + '?key=' + API_KEY, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fields: {
+        name: { stringValue: 'ชื่อ-นามสกุล' },
+        role: { stringValue: 'ตำแหน่ง' },
+        photo: { stringValue: 'images/logo-coop.png' },
+        order: { integerValue: String(maxOrder + 1) },
+        highlight: { booleanValue: false }
+      }
+    })
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showToast('เพิ่มผู้บริหารใหม่แล้ว — แก้ไขข้อมูลด้านล่างแล้วกดบันทึก', 'success');
+    loadBoardMembers();
+  })
+  .catch(function(e) { showToast('เพิ่มไม่สำเร็จ: ' + e.message, 'error'); });
+}
+
+function deleteBoardMember(docId, name) {
+  if (!confirm('ลบ "' + name + '" ออกจากทำเนียบผู้บริหาร?')) return;
+  fetch(BASE + '/boardMembers/' + docId + '?key=' + API_KEY, { method: 'DELETE' })
+  .then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    showToast('ลบเรียบร้อย', 'success');
+    loadBoardMembers();
+  })
+  .catch(function(e) { showToast('ลบไม่สำเร็จ: ' + e.message, 'error'); });
+}
+
 function loadTicker() {
   fetch(BASE + '/meta/ticker?key=' + API_KEY)
   .then(function(r) { return r.json(); })
@@ -867,8 +1033,11 @@ function switchTab(tab) {
   } else if (tab === 'images') {
     document.querySelectorAll('.admin-tab')[3].classList.add('active');
     document.getElementById('tabImages').classList.add('active');
-  } else {
+  } else if (tab === 'board') {
     document.querySelectorAll('.admin-tab')[4].classList.add('active');
+    document.getElementById('tabBoard').classList.add('active');
+  } else {
+    document.querySelectorAll('.admin-tab')[5].classList.add('active');
     document.getElementById('tabTicker').classList.add('active');
   }
 }
@@ -1002,6 +1171,7 @@ function startAdmin() {
   loadNews();
   loadVideos();
   loadImageOverrides();
+  loadBoardMembers();
   loadTicker();
 }
 
