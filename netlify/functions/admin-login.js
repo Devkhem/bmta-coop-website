@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-const SESSION_MS = 8 * 60 * 60 * 1000; // 8 hours
+const PENDING_MS = 5 * 60 * 1000; // 5 minutes to enter the Authenticator code
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
@@ -9,7 +9,8 @@ exports.handler = async function (event) {
 
   const expected = process.env.ADMIN_PASSWORD || '';
   const secret = process.env.ADMIN_TOKEN_SECRET || '';
-  if (!expected || !secret) {
+  const totpSecret = process.env.ADMIN_TOTP_SECRET || '';
+  if (!expected || !secret || !totpSecret) {
     return { statusCode: 500, body: JSON.stringify({ error: 'Server not configured' }) };
   }
 
@@ -29,12 +30,12 @@ exports.handler = async function (event) {
     return { statusCode: 401, body: JSON.stringify({ error: 'Invalid password' }) };
   }
 
-  const expires = Date.now() + SESSION_MS;
-  const sig = crypto.createHmac('sha256', secret).update('admin:' + expires).digest('hex');
+  const expires = Date.now() + PENDING_MS;
+  const sig = crypto.createHmac('sha256', secret).update('pending:' + expires).digest('hex');
 
   return {
     statusCode: 200,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token: expires + '.' + sig, expires })
+    body: JSON.stringify({ pending: expires + '.' + sig, expires })
   };
 };

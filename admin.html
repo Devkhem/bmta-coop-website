@@ -122,6 +122,7 @@
     <h1>Admin CMS</h1>
     <p>สหกรณ์ออมทรัพย์ ขสมก. 05 — จัดการเนื้อหาเว็บไซต์</p>
     <input type="password" id="passInput" placeholder="รหัสผ่านผู้ดูแลระบบ" autocomplete="off" />
+    <input type="text" id="totpInput" placeholder="รหัส 6 หลักจากแอป Authenticator" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" style="display:none;letter-spacing:6px;text-align:center;font-size:18px;" />
     <button type="button" id="loginBtn">เข้าสู่ระบบ</button>
     <div class="login-error" id="loginError"></div>
   </div>
@@ -879,7 +880,28 @@ function showAdminPanel() {
   startAdmin();
 }
 
+var pendingTicket = null;
+
+function resetLoginForm() {
+  pendingTicket = null;
+  document.getElementById('passInput').style.display = 'block';
+  document.getElementById('passInput').value = '';
+  document.getElementById('totpInput').style.display = 'none';
+  document.getElementById('totpInput').value = '';
+  document.getElementById('loginBtn').textContent = 'เข้าสู่ระบบ';
+}
+
 document.getElementById('loginBtn').addEventListener('click', function() {
+  if (pendingTicket) { submitTotp(); } else { submitPassword(); }
+});
+document.getElementById('passInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+document.getElementById('totpInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+
+function submitPassword() {
   var pass = document.getElementById('passInput').value.trim();
   var btn = document.getElementById('loginBtn');
   var errEl = document.getElementById('loginError');
@@ -895,20 +917,62 @@ document.getElementById('loginBtn').addEventListener('click', function() {
   .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
   .then(function(res) {
     btn.disabled = false;
-    btn.textContent = 'เข้าสู่ระบบ';
-    if (!res.ok) { errEl.textContent = 'รหัสผ่านไม่ถูกต้อง'; return; }
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(res.data));
-    showAdminPanel();
+    if (!res.ok) {
+      btn.textContent = 'เข้าสู่ระบบ';
+      errEl.textContent = 'รหัสผ่านไม่ถูกต้อง';
+      return;
+    }
+    pendingTicket = res.data.pending;
+    document.getElementById('passInput').style.display = 'none';
+    var totpEl = document.getElementById('totpInput');
+    totpEl.style.display = 'block';
+    totpEl.focus();
+    btn.textContent = 'ยืนยันรหัส';
   })
   .catch(function() {
     btn.disabled = false;
     btn.textContent = 'เข้าสู่ระบบ';
     errEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ลองใหม่อีกครั้ง';
   });
-});
-document.getElementById('passInput').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') document.getElementById('loginBtn').click();
-});
+}
+
+function submitTotp() {
+  var code = document.getElementById('totpInput').value.trim();
+  var btn = document.getElementById('loginBtn');
+  var errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'กำลังตรวจสอบ...';
+
+  fetch('/.netlify/functions/admin-totp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pending: pendingTicket, code: code })
+  })
+  .then(function(r) { return r.json().then(function(data) { return { ok: r.ok, data: data }; }); })
+  .then(function(res) {
+    btn.disabled = false;
+    btn.textContent = 'ยืนยันรหัส';
+    if (!res.ok) {
+      if (res.data && res.data.error === 'Login expired, please start over') {
+        errEl.textContent = 'หมดเวลา กรุณาเข้าสู่ระบบใหม่';
+        resetLoginForm();
+      } else {
+        errEl.textContent = 'รหัสไม่ถูกต้อง';
+        document.getElementById('totpInput').value = '';
+      }
+      return;
+    }
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(res.data));
+    resetLoginForm();
+    showAdminPanel();
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = 'ยืนยันรหัส';
+    errEl.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ลองใหม่อีกครั้ง';
+  });
+}
 
 (function() {
   var raw = sessionStorage.getItem(SESSION_KEY);
@@ -945,8 +1009,8 @@ function logout() {
   sessionStorage.removeItem(SESSION_KEY);
   document.getElementById('adminPanel').classList.remove('show');
   document.getElementById('loginScreen').style.display = 'flex';
-  document.getElementById('passInput').value = '';
   document.getElementById('loginError').textContent = '';
+  resetLoginForm();
 }
 </script>
 </body>
